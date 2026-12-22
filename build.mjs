@@ -3,25 +3,26 @@ import { dirname, join } from "node:path";
 
 const base = process.env.BASE ?? "";
 const github = "https://github.com/EdinstvoAI/edinstvo-glass";
-const engineSource = process.env.GLASS_SOURCE ?? "node_modules/@edinstvo/glass";
+const localEngine = "../edinstvo-glass";
+const engineSource = process.env.GLASS_SOURCE ?? (existsSync(join(localEngine, "dist/index.js")) ? localEngine : "node_modules/@edinstvo/glass");
 const version = JSON.parse(readFileSync(join(engineSource, "package.json"), "utf8")).version;
 
 const nav = [
-  ["Getting started", [["", "Introduction"], ["installation", "Installation"], ["first", "Your first glass"], ["frameworks", "Frameworks"]]],
-  ["Concepts", [["how", "How glass works"], ["web-components", "Web components"], ["backdrop", "Backdrop"], ["layers", "Layers"]]],
-  ["Settings", [["material", "Material"], ["optics", "Optics"], ["adaptation", "Adaptation"], ["geometry", "Geometry"], ["lighting", "Lighting"], ["motion", "Motion"], ["merge", "Merge"]]],
+  ["Getting started", [["", "Introduction"], ["installation", "Installation"], ["first", "Your first glass"], ["frameworks", "Frameworks"], ["ai", "AI & Agents"]]],
+  ["Interactive", [["examples", "Examples"], ["playground", "Playground"], ["performance", "Load test"]]],
+  ["Architecture", [["how", "How glass works"], ["web-components", "Web components"], ["backdrop", "Backdrop"], ["layers", "Layers"]]],
+  ["Optics & Physics", [["material", "Material"], ["optics", "Optics"], ["lighting", "Lighting"], ["geometry", "Geometry"], ["motion", "Motion"], ["merge", "Merge"], ["adaptation", "Adaptation"]]],
   ["Guides", [["text-on-glass", "Text on glass"], ["text-behind-glass", "Text behind glass"], ["gradients", "CSS gradients"], ["cross-origin", "Images from other domains"], ["figma", "Figma"]]],
-  ["Try it", [["playground", "Playground"], ["examples", "Examples"], ["performance", "Load test"]]],
   ["Reference", [["reference", "API"]]],
 ];
 
 const ru = JSON.parse(readFileSync("content/ru.json", "utf8"));
 const icons = {
   "Getting started": '<path d="M5 19c2-6 6-10 14-14-4 8-8 12-14 14Zm0 0 3-1M9 11l4 4"/>',
-  Concepts: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+  Interactive: '<path d="M8 6v12l10-6Z"/>',
+  Architecture: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+  "Optics & Physics": '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4Zm16 0h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6Z"/>',
   Guides: '<path d="M6 4h12v16l-6-4-6 4Z"/>',
-  Settings: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4Zm16 0h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6Z"/>',
-  "Try it": '<path d="M8 6v12l10-6Z"/>',
   Reference: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14"/>',
 };
 const icon = (group) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[group]}</svg>`;
@@ -61,6 +62,48 @@ function highlight(text) {
 const plain = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").trim();
 const anchor = (text) => plain(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
 
+const origin = "https://glass.makark.ru";
+const ogImage = `${origin}/bg-nature.jpg`;
+const buildDate = new Date().toISOString().slice(0, 10);
+
+function seoMeta({ title, description, pathEn, pathRu, language, type = "website", jsonLd }) {
+  const canonicalPath = language === "ru" ? pathRu : pathEn;
+  const canonical = `${origin}${canonicalPath}`;
+  const altEn = `${origin}${pathEn}`;
+  const altRu = `${origin}${pathRu}`;
+  const locale = language === "ru" ? "ru_RU" : "en_US";
+  const altLocale = language === "ru" ? "en_US" : "ru_RU";
+  const desc = escape(description.slice(0, 165));
+  const safeTitle = escape(title);
+  const keywords = language === "ru"
+    ? "Glassy, @edinstvo/glass, жидкое стекло, liquid glass, WebGL2, веб-компонент, преломление, дисперсия, glassmorphism, эффект стекла"
+    : "Glassy, @edinstvo/glass, liquid glass, WebGL2 glass, refractive glass web component, glassmorphism, dispersion, frost, zero dependencies";
+  return `<meta name="description" content="${desc}">
+<meta name="keywords" content="${keywords}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="${canonical}">
+<link rel="alternate" hreflang="en" href="${altEn}">
+<link rel="alternate" hreflang="ru" href="${altRu}">
+<link rel="alternate" hreflang="x-default" href="${altEn}">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="Glassy (@edinstvo/glass)">
+<meta property="og:locale" content="${locale}">
+<meta property="og:locale:alternate" content="${altLocale}">
+<meta property="og:title" content="${safeTitle}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${safeTitle}">
+<meta name="twitter:description" content="${desc}">
+<meta name="twitter:image" content="${ogImage}">
+<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
+}
+
 const landingHref = (language = lang) => `${base}${language === "ru" ? "/ru/" : "/"}`;
 const fontsLink = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">`;
 const themeBoot = `<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>`;
@@ -80,15 +123,41 @@ function render(page, index) {
   const links = [[github, "GitHub"], ["https://www.npmjs.com/package/@edinstvo/glass", "npm"], [`${base}/llms.txt`, "llms.txt"]];
   const prev = pages[index - 1];
   const next = pages[index + 1];
+  const firstParagraph = plain(raw.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? "") || (lang === "ru" ? "Настоящее преломляющее стекло на WebGL2 без зависимостей." : "Real refractive liquid glass for the web, powered by WebGL2 with zero dependencies.");
+  const pageTitle = `${t(page.title)} / Edinstvo Glass`;
+  const pathEn = `/docs/${page.slug ? `${page.slug}/` : ""}`;
+  const pathRu = `/ru/docs/${page.slug ? `${page.slug}/` : ""}`;
+  const docLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: t(page.title),
+      description: firstParagraph.slice(0, 165),
+      url: `${origin}${lang === "ru" ? pathRu : pathEn}`,
+      inLanguage: lang,
+      dateModified: buildDate,
+      image: ogImage,
+      author: { "@type": "Organization", name: "Edinstvo", url: github },
+      publisher: { "@type": "Organization", name: "Edinstvo", url: origin },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Glassy", item: `${origin}${lang === "ru" ? "/ru/" : "/"}` },
+        { "@type": "ListItem", position: 2, name: t("Docs"), item: `${origin}${lang === "ru" ? "/ru/docs/" : "/docs/"}` },
+        { "@type": "ListItem", position: 3, name: t(page.title), item: `${origin}${lang === "ru" ? pathRu : pathEn}` },
+      ],
+    },
+  ];
   return `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google-site-verification" content="LPvk6OahlUw9GNZasLQtcHLn990oZW30fWNNgVdtgZA" />
-<title>${t(page.title)} / Edinstvo Glass</title>
-<meta name="description" content="Real glass for the web. One WebGL material, the same on macOS and Windows.">
-<link rel="icon" href="${base}/logo.png">
+<title>${pageTitle}</title>
+${seoMeta({ title: pageTitle, description: firstParagraph, pathEn, pathRu, language: lang, type: "article", jsonLd: docLd })}
+<link rel="icon" href="${base}/icon.png">
 ${fontsLink}
 <link rel="stylesheet" href="${base}/site.css">
 ${themeBoot}
@@ -101,8 +170,8 @@ ${themeBoot}
   <span class="frame-node left" aria-hidden="true"></span>
   <span class="frame-node right" aria-hidden="true"></span>
   <div class="brand">
-  <a class="logo" href="${landingHref()}"><img src="${base}/logo.png" alt="Edinstvo Glass" width="74" height="36"></a>
-  <span class="version">v${version}</span>
+  <a class="logo" href="${landingHref()}"><img class="logo-dark" src="${base}/logo.png" alt="Glassy" width="94" height="34"><img class="logo-light" src="${base}/logo-light.png" alt="Glassy" width="94" height="34"></a>
+  <span class="version"><span>v${version}</span></span>
   </div>
   <button class="search-open" type="button" aria-label="${t("Search")}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>${t("Search the docs")}</span><kbd data-search-shortcut>⌘ K</kbd></button>
   <div class="tools">
@@ -150,7 +219,7 @@ ${themeBoot}
 </div>
 <footer class="site">
   <div>
-    <img src="${base}/logo.png" alt="Edinstvo Glass" width="74" height="36">
+    <img class="logo-dark" src="${base}/logo.png" alt="Glassy" width="88" height="32"><img class="logo-light" src="${base}/logo-light.png" alt="Glassy" width="88" height="32">
     <p>${t("Docs")}<a href="${href("installation")}">${t("Installation")}</a><a href="${href("playground")}">${t("Playground")}</a><a href="${href("examples")}">${t("Examples")}</a></p>
     <p>${t("Project")}<a href="${github}">GitHub</a><a href="https://www.npmjs.com/package/@edinstvo/glass">npm</a><a href="${github}/releases">${t("Releases")}</a><a href="${github}/issues">${t("Issues")}</a></p>
     <small>MIT / Edinstvo</small>
@@ -168,71 +237,85 @@ function renderLanding(language) {
   const docsUrl = href("");
   const copy = isRu
     ? {
-        title: "Edinstvo Glass — Живое WebGL-стекло для веба",
-        headline: "Стекло, которое изгибает страницу.",
-        subtitle: "Один WebGL-компонент. Настоящее преломление, матовость и физическое слияние.",
-        gateHint: "Сведите капли",
-        gateOpening: "Открываем...",
-        skip: "или сразу к документации →",
-        cloudLead: "Одна поверхность.",
-        cloudSub: "Каждая настройка отвечает за реальную физику оптики — ничего лишнего, работает в любом фреймворке.",
-        allDocs: "Вся документация →",
-        specsTitle: "Сделано, чтобы не мешать вёрстке",
-        specs: [
-          ["Fig 0.1", "WebGL", "оптика в реальном времени"],
-          ["Fig 0.2", "0 deps", "нативный веб-компонент"],
-          ["Fig 0.3", "CSS", "автоматический фолбэк"],
+        title: "Glassy — Настоящее стекло для веба на WebGL",
+        h1Pre: "Настоящее стекло для веба, на ",
+        leadA: "Один нативный веб-компонент: честное преломление, гауссово размытие и слияние капель — ",
+        leadB: "одинаково на macOS и Windows",
+        leadC: ", с ",
+        leadD: "нулевыми зависимостями",
+        leadE: ".",
+        btnDocs: "Документация",
+        btnPlay: "Песочница",
+        metaExamples: "Примеры",
+        metaApi: "Справочник API",
+        metaRest: "Открытый код, MIT. Работает в HTML, React, Vue и Svelte.",
+        stageHint: "Потяните стекло",
+        modeMerge: "Слияние",
+        modeFrost: "Матовость",
+        modePrism: "Призма",
+        pillLabel: "Живой WebGL · 60 fps",
+        pillars: [
+          ["Преломление и спектр", "Один общий WebGL-контекст рисует честное преломление кромки, хроматическую дисперсию, гауссово размытие и направленный свет."],
+          ["Физика слияния", "Соседние стеклянные поверхности мягко тянутся друг к другу и физически сливаются в одну форму с пружинной динамикой."],
+          ["Ноль зависимостей", "Нативный тег <code>&lt;edinstvo-glass&gt;</code> работает в HTML, React, Vue и Svelte без обёрток. Если GPU недоступен — плавный CSS-фолбэк."],
         ],
-        installTitle: "Установка одной командой",
-        installSub: "Подключите пакет один раз и используйте <edinstvo-glass> в HTML, React, Vue, Svelte или Solid.",
-        aiTitle: "Для AI-агентов",
-        aiBody: "Полный индекс документации доступен в формате llms.txt и llms-full.txt.",
+        openTitle: "О проекте",
+        openTextPre: "Glassy разрабатывается командой Edinstvo как открытый инструмент. Исходники и релизы доступны на ",
+        openTextMid: ", а все параметры оптики можно покрутить в ",
+        openTextPost: ".",
+        openLink2: "живой песочнице",
+        legal: `MIT / Edinstvo · v${version}`,
       }
     : {
-        title: "Edinstvo Glass — Real WebGL glass for the web",
-        headline: "Glass that bends the page.",
-        subtitle: "One WebGL web component. Real refraction, gaussian frost, and liquid merge.",
-        gateHint: "Slide to merge",
-        gateOpening: "Opening...",
-        skip: "or open the docs directly →",
-        cloudLead: "One surface.",
-        cloudSub: "Every setting maps to real optical physics — zero bloat, works natively in any framework.",
-        allDocs: "All documentation →",
-        specsTitle: "Built to stay out of your way",
-        specs: [
-          ["Fig 0.1", "WebGL", "real-time optics"],
-          ["Fig 0.2", "0 deps", "native web component"],
-          ["Fig 0.3", "CSS", "graceful fallback"],
+        title: "Glassy — Real glass for the web, built on WebGL",
+        h1Pre: "Real glass for the web, built on ",
+        leadA: "One native web component: true refraction, gaussian frost and liquid merge — ",
+        leadB: "identical on macOS and Windows",
+        leadC: ", with ",
+        leadD: "zero dependencies",
+        leadE: ".",
+        btnDocs: "Documentation",
+        btnPlay: "Playground",
+        metaExamples: "Examples",
+        metaApi: "API reference",
+        metaRest: "Free and open source, MIT. Works in HTML, React, Vue and Svelte.",
+        stageHint: "Drag the glass",
+        modeMerge: "Merge",
+        modeFrost: "Frost",
+        modePrism: "Prism",
+        pillLabel: "Live WebGL · 60 fps",
+        pillars: [
+          ["Refraction & spectrum", "One shared WebGL context renders physical edge refraction, chromatic dispersion, true gaussian frost and angled rim light."],
+          ["Liquid merge physics", "Neighboring glass surfaces stretch toward each other and physically fuse into a single body with spring dynamics."],
+          ["Zero dependencies", "Native <code>&lt;edinstvo-glass&gt;</code> works in HTML, React, Vue and Svelte with no wrappers. Automatic CSS fallback when WebGL is unavailable."],
         ],
-        installTitle: "Install in one command",
-        installSub: "Import the component once and drop <edinstvo-glass> into HTML, React, Vue, Svelte, or Solid.",
-        aiTitle: "For AI agents",
-        aiBody: "The complete documentation index is published at llms.txt and llms-full.txt.",
+        openTitle: "About the project",
+        openTextPre: "Glassy is built in the open by Edinstvo. Source code and releases live on ",
+        openTextMid: ", and you can tune every optical parameter in the ",
+        openTextPost: ".",
+        openLink2: "live playground",
+        legal: `MIT / Edinstvo · v${version}`,
       };
-  const topicSlugs = ["material", "optics", "adaptation", "geometry", "lighting", "motion", "merge", "layers", "backdrop", "text-on-glass", "gradients", "figma", "playground", "examples", "reference"];
-  const topicLinks = topicSlugs
-    .map((slug) => {
-      const p = pages.find((item) => item.slug === slug);
-      return p ? `<a href="${href(p.slug)}">${t(p.title)}</a>` : "";
-    })
-    .join("");
-  const frameworks = [
-    ["HTML", '<path d="M4 4h16l-1.5 14L12 20l-6.5-2Z"/><path d="M8 9h8M8.5 13h7"/>'],
-    ["React", '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>'],
-    ["Vue", '<path d="M3 5h4l5 9 5-9h4L12 20Z"/><path d="M7 5h3l2 3.6L14 5h3"/>'],
-    ["Svelte", '<path d="M16 5.5c2 1.2 2.4 3.8 1 5.6l-1.4 1.8c.9 1.6.4 3.7-1.2 4.8l-3.6 2.2c-2 1.2-4.6.6-5.8-1.4-1-1.6-.7-3.7.6-5l1.4-1.7c-.9-1.6-.4-3.7 1.2-4.8l3.6-2.2c1.4-.9 3.1-.7 4.2.7Z"/>'],
-    ["Solid", '<path d="M4 15 9 6h11l-5 9Z"/><path d="M4 15h11l5 4H9Z"/>'],
-  ];
-  const sampleCode = highlight(`<script type="module">
-  import "@edinstvo/glass/define";
-</script>
 
-<edinstvo-glass
-  refraction="0.6"
-  frost="0.2"
-  dispersion="0.35">
-  Glass surface
-</edinstvo-glass>`);
+  const webglBadge = `<span class="rs-webgl"><img class="webgl-logo" src="${base}/webgl.svg" alt="WebGL" width="76" height="32"></span>`;
+
+  const landingDesc = `${copy.leadA}${copy.leadB}${copy.leadC}${copy.leadD}${copy.leadE}`;
+  const landingLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Glassy (@edinstvo/glass)",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web, macOS, Windows, Linux, iOS, Android",
+    softwareVersion: version,
+    license: "https://opensource.org/licenses/MIT",
+    url: `${origin}${isRu ? "/ru/" : "/"}`,
+    codeRepository: github,
+    downloadUrl: "https://www.npmjs.com/package/@edinstvo/glass",
+    description: landingDesc,
+    image: ogImage,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    author: { "@type": "Organization", name: "Edinstvo", url: github },
+  };
 
   return `<!doctype html>
 <html lang="${language}">
@@ -240,113 +323,79 @@ function renderLanding(language) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${copy.title}</title>
-<meta name="description" content="${copy.subtitle}">
-<link rel="icon" href="${base}/logo.png">
-${fontsLink}
-<link rel="stylesheet" href="${base}/site.css">
-${themeBoot}
+${seoMeta({ title: copy.title, description: landingDesc, pathEn: "/", pathRu: "/ru/", language, type: "website", jsonLd: landingLd })}
+<link rel="icon" href="${base}/icon.png">
+<link rel="stylesheet" href="${base}/landing.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="module" src="${base}/landing.js"></script>
 </head>
-<body class="landing" data-base="${base}" data-docs="${docsUrl}">
-<div class="landing-shell">
-  <header class="landing-header">
-    <span class="frame-node left" aria-hidden="true"></span>
-    <span class="frame-node right" aria-hidden="true"></span>
-    <div class="brand">
-      <a class="logo" href="${landingHref(language)}"><img src="${base}/logo.png" alt="Edinstvo Glass" width="74" height="36"></a>
-      <span class="version">v${version}</span>
-    </div>
-    <nav class="pill-nav" aria-label="${t("Docs")}">
-      <a href="${href("")}">${t("Docs")}</a>
-      <a href="${href("playground")}">${t("Playground")}</a>
-      <a href="${href("examples")}">${t("Examples")}</a>
-      <a href="${href("reference")}">${t("API")}</a>
-    </nav>
-    <div class="tools">
-      <a class="tool lang" href="${landingHref(isRu ? "en" : "ru")}">${isRu ? "EN" : "RU"}</a>
-      <button class="tool theme" type="button" aria-label="Theme"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
-      <a class="tool" href="${github}" aria-label="GitHub"><svg viewBox="0 0 24 24" class="solid"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.700c-2.800.6-3.400-1.300-3.400-1.300-.4-1.200-1.100-1.500-1.100-1.500-.9-.6.1-.6.1-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.1-.6.3-1.100.6-1.300-2.200-.3-4.500-1.100-4.500-5a3.900 3.900 0 0 1 1-2.700c-.1-.3-.4-1.300.1-2.600 0 0 .8-.3 2.700 1a9.400 9.400 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .5 1.300.2 2.300.1 2.600a3.900 3.900 0 0 1 1 2.700c0 3.900-2.300 4.700-4.500 5 .4.300.7.900.7 1.900V21c0 .3.200.6.700.5A10 10 0 0 0 12 2Z"/></svg></a>
+<body class="rs-body" data-base="${base}" data-copied="${t("Copied")}">
+<div class="rs-wrap">
+  <header class="rs-header anim-in" style="--delay:0ms">
+    <a class="mascot-icon" href="${landingHref(language)}" aria-label="Glassy" id="mascot-icon">
+      <img src="${base}/icon.png" alt="Glassy" width="64" height="64">
+      <canvas class="mascot-canvas" id="mascot-canvas" width="128" height="128" aria-hidden="true"></canvas>
+    </a>
+    <div class="rs-top-tools">
+      <button class="rs-theme" type="button" aria-label="Theme">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="rs-lang" href="${landingHref(isRu ? "en" : "ru")}">${isRu ? "EN" : "RU"}</a>
     </div>
   </header>
 
-  <section class="landing-hero">
-    <span class="frame-node left bottom" aria-hidden="true"></span>
-    <span class="frame-node right bottom" aria-hidden="true"></span>
-    <div class="hero-inner">
-      <h1 class="hero-title">${copy.headline}</h1>
-      <p class="hero-sub">${copy.subtitle}</p>
-      <div class="merge-gate" role="slider" tabindex="0" aria-label="${copy.gateHint}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-hint="${copy.gateHint}" data-opening="${copy.gateOpening}">
-        <canvas class="gate-backdrop" aria-hidden="true"></canvas>
-        <div class="gate-track-label" aria-hidden="true">${copy.gateHint}</div>
-        <edinstvo-glass-group class="gate-group" frost="0" transparency="0.98" lift="0" refraction="0.72" depth="26" dispersion="0.48" rim="0.58" jelly="0.9" morph="0.82">
-          <edinstvo-glass class="gate-orb gate-drag" merge="58"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></edinstvo-glass>
-          <edinstvo-glass class="gate-orb gate-target" merge="58"><span class="target-core" aria-hidden="true"></span></edinstvo-glass>
-        </edinstvo-glass-group>
-        <div class="gate-pulse" aria-hidden="true"></div>
-      </div>
-      <a class="hero-skip" href="${docsUrl}">${copy.skip}</a>
+  <section class="rs-hero">
+    <h1 class="anim-in" style="--delay:60ms">${copy.h1Pre}${webglBadge}</h1>
+    <p class="rs-lead anim-in" style="--delay:120ms">${copy.leadA}<strong>${copy.leadB}</strong>${copy.leadC}<strong>${copy.leadD}</strong>${copy.leadE}</p>
+
+    <div class="rs-cta anim-in" style="--delay:180ms">
+      <button class="rs-cmd" type="button" data-cmd="npm i @edinstvo/glass" aria-label="Copy npm i @edinstvo/glass">
+        <span class="cmd-dollar" aria-hidden="true">$</span>
+        <span class="cmd-text">npm i @edinstvo/glass</span>
+        <span class="cmd-icon" aria-hidden="true">
+          <svg class="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="ic-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+        </span>
+      </button>
+      <a class="rs-btn primary" href="${docsUrl}">
+        <span>${copy.btnDocs}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a class="rs-btn" href="${href("playground")}">
+        <span>${copy.btnPlay}</span>
+      </a>
     </div>
+
+    <p class="rs-meta anim-in" style="--delay:240ms">
+      <a href="${href("examples")}">${copy.metaExamples}</a> ·
+      <a href="${href("reference")}">${copy.metaApi}</a> ·
+      ${copy.metaRest}
+    </p>
   </section>
 
-  <section class="landing-band cloud-band">
-    <span class="frame-node left bottom" aria-hidden="true"></span>
-    <span class="frame-node right bottom" aria-hidden="true"></span>
-    <p class="band-statement"><strong>${copy.cloudLead}</strong> ${copy.cloudSub}</p>
-    <div class="topic-cloud">${topicLinks}<a class="topic-all" href="${docsUrl}">${copy.allDocs}</a></div>
+  <section class="rs-pillars anim-in" style="--delay:300ms">
+    ${copy.pillars.map(([title, text], idx) => `<article class="pillar"><span class="pillar-num">0${idx + 1}</span><h2>${title}</h2><p>${text}</p></article>`).join("")}
   </section>
 
-  <section class="landing-band frameworks-band">
-    <span class="frame-node left bottom" aria-hidden="true"></span>
-    <span class="frame-node right bottom" aria-hidden="true"></span>
-    <div class="fw-grid">
-      ${frameworks.map(([name, path]) => `<a class="fw-cell" href="${href("frameworks")}"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg><b>${name}</b><span>${t("Ready")}</span></a>`).join("")}
-    </div>
+  <section class="rs-open anim-in" style="--delay:360ms">
+    <h2>${copy.openTitle}</h2>
+    <p>${copy.openTextPre}<a href="${github}">GitHub</a>${copy.openTextMid}<a href="${href("playground")}">${copy.openLink2}</a>${copy.openTextPost}</p>
   </section>
 
-  <section class="landing-band specs-band">
-    <span class="frame-node left bottom" aria-hidden="true"></span>
-    <span class="frame-node right bottom" aria-hidden="true"></span>
-    <h2 class="band-title">${copy.specsTitle}</h2>
-    <div class="spec-grid">
-      ${copy.specs.map(([fig, value, label]) => `<div class="spec-cell"><span class="spec-fig">${fig}</span><strong>${value}</strong><span>${label}</span></div>`).join("")}
-    </div>
-  </section>
-
-  <section class="landing-band install-band">
-    <span class="frame-node left bottom" aria-hidden="true"></span>
-    <span class="frame-node right bottom" aria-hidden="true"></span>
-    <h2 class="band-title">${copy.installTitle}</h2>
-    <p class="band-sub">${copy.installSub}</p>
-    <div class="install-grid">
-      <div class="install-card">
-        <div class="pm-bar" role="tablist">
-          <button type="button" role="tab" aria-selected="true" data-pm="npm i @edinstvo/glass">npm</button>
-          <button type="button" role="tab" aria-selected="false" data-pm="pnpm add @edinstvo/glass">pnpm</button>
-          <button type="button" role="tab" aria-selected="false" data-pm="yarn add @edinstvo/glass">yarn</button>
-          <button type="button" role="tab" aria-selected="false" data-pm="bun add @edinstvo/glass">bun</button>
-          <button type="button" class="pm-copy" data-copied="${t("Copied")}">${t("Copy")}</button>
-        </div>
-        <pre class="pm-cmd"><code id="pm-command">npm i @edinstvo/glass</code></pre>
-        <div class="ai-callout">
-          <b>${copy.aiTitle}</b>
-          <p>${copy.aiBody}</p>
-          <div class="ai-links"><a href="${base}/llms.txt">llms.txt ↗</a><a href="${base}/llms-full.txt">llms-full.txt ↗</a></div>
-        </div>
-      </div>
-      <div class="install-card code-card">
-        <div class="code-card-head"><span>index.html</span><button type="button" class="code-card-copy" data-copied="${t("Copied")}">${t("Copy")}</button></div>
-        <pre><code>${sampleCode}</code></pre>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site landing-footer">
-    <div>
-      <img src="${base}/logo.png" alt="Edinstvo Glass" width="74" height="36">
-      <p>${t("Docs")}<a href="${href("")}">${t("Introduction")}</a><a href="${href("installation")}">${t("Installation")}</a><a href="${href("playground")}">${t("Playground")}</a><a href="${href("examples")}">${t("Examples")}</a></p>
-      <p>${t("Project")}<a href="${github}">GitHub</a><a href="https://www.npmjs.com/package/@edinstvo/glass">npm</a><a href="${github}/releases">${t("Releases")}</a><a href="${github}/issues">${t("Issues")}</a></p>
-      <small>MIT / Edinstvo · v${version}</small>
-    </div>
+  <footer class="rs-footer anim-in" style="--delay:400ms">
+    <nav aria-label="${t("Docs")}">
+      <a href="${href("")}">${t("Docs")}</a>
+      <a href="${href("installation")}">${t("Installation")}</a>
+      <a href="${href("playground")}">${t("Playground")}</a>
+      <a href="${href("examples")}">${t("Examples")}</a>
+      <a href="${href("reference")}">${t("API")}</a>
+      <a href="${href("performance")}">${t("Load test")}</a>
+      <a href="${base}/llms.txt">llms.txt</a>
+      <a href="${github}">GitHub</a>
+      <a href="https://www.npmjs.com/package/@edinstvo/glass">npm</a>
+    </nav>
+    <p class="rs-legal">${copy.legal}</p>
   </footer>
 </div>
 </body>
@@ -356,6 +405,8 @@ ${themeBoot}
 rmSync("dist", { recursive: true, force: true });
 cpSync("public", "dist", { recursive: true });
 cpSync(join(engineSource, "dist"), "dist/glass", { recursive: true, filter: (file) => !/\.(map|d\.ts)$/.test(file) });
+if (existsSync(join(engineSource, "SKILL.md"))) cpSync(join(engineSource, "SKILL.md"), "dist/SKILL.md");
+else if (existsSync("public/SKILL.md")) cpSync("public/SKILL.md", "dist/SKILL.md");
 
 for (lang of ["en", "ru"]) {
   const search = [];
@@ -387,3 +438,27 @@ writeFileSync("dist/llms.txt", `# Edinstvo Glass\n\n> ${summary}\n\nFull text: h
 writeFileSync("dist/llms-full.txt", `# Edinstvo Glass\n\n> ${summary}\n\n${pages.map((page) => `# ${page.title}\n\nSource: ${url(page.slug)}\n\n${asText(readFileSync(`content/${page.slug || "index"}.html`, "utf8"))}`).join("\n\n")}\n`);
 writeFileSync("dist/index.html", renderLanding("en"));
 writeFileSync("dist/ru/index.html", renderLanding("ru"));
+
+// SEO: sitemap.xml with bilingual hreflang links + robots.txt
+const sitemapEntries = [
+  ["/", "/ru/", "1.0"],
+  ...pages.map(p => [
+    `/docs/${p.slug ? `${p.slug}/` : ""}`,
+    `/ru/docs/${p.slug ? `${p.slug}/` : ""}`,
+    ["", "examples", "playground", "installation", "reference", "ai"].includes(p.slug) ? "0.9" : "0.8",
+  ]),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapEntries.flatMap(([enPath, ruPath, prio]) => [enPath, ruPath].map(loc => `  <url>
+    <loc>${origin}${loc}</loc>
+    <lastmod>${buildDate}</lastmod>
+    <priority>${prio}</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${origin}${enPath}"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="${origin}${ruPath}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${enPath}"/>
+  </url>`)).join("\n")}
+</urlset>
+`;
+writeFileSync("dist/sitemap.xml", sitemapXml);
+writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);

@@ -1,9 +1,9 @@
-<p>Edinstvo Glass is a web component that draws a glass surface over your page. It bends, blurs and lights what is behind it, using WebGL.</p>
+<p>Glassy (<code>@edinstvo/glass</code>) is a zero-dependency WebGL2 web component that draws real refractive glass over your page — identical on macOS, Windows and Linux, with an automatic CSS <code>backdrop-filter</code> fallback.</p>
 <div class="stage hero" data-stage data-drift>
-  <edinstvo-glass-group frost="0" transparency="0.99" lift="0" refraction="0.6" depth="22" dispersion="0.4" rim="0.5" jelly="0.9" morph="0.7">
-    <edinstvo-glass class="dot big" data-drag merge="40" style="left: 30px"></edinstvo-glass>
-    <edinstvo-glass class="dot" data-drag merge="40" style="left: 180px"></edinstvo-glass>
-    <edinstvo-glass class="dot small" data-drag merge="40" style="left: 300px"></edinstvo-glass>
+  <edinstvo-glass-group frost="0" transparency="0.99" lift="0" refraction="0.65" depth="22" dispersion="0.4" rim="0.5" shadow="0.28" jelly="0.9" morph="0.7">
+    <edinstvo-glass class="dot big" data-drag merge="40" tint="#f3632f" style="left: 30px"></edinstvo-glass>
+    <edinstvo-glass class="dot" data-drag merge="40" tint="#ffffff" style="left: 180px"></edinstvo-glass>
+    <edinstvo-glass class="dot small" data-drag merge="40" tint="#38bdf8" style="left: 300px"></edinstvo-glass>
   </edinstvo-glass-group>
 </div>
 <div class="start">
@@ -11,9 +11,19 @@
   <a href="playground/">Open the playground</a>
   <code>npm i @edinstvo/glass</code>
 </div>
+<h2>What’s new in v1.2.0</h2>
+<table>
+  <tr><th>Capability</th><th>What it gives you</th></tr>
+  <tr><td>Canvas2D DOM painter</td><td><code>source="auto"</code> now captures composite HTML backdrops automatically — gradients, per-corner radii, borders, <code>clip-path</code>, text layout, images, canvas, video and inline SVG, with zero <code>foreignObject</code> hacks.</td></tr>
+  <tr><td>7-tap spectral dispersion</td><td>Upgraded chromatic dispersion with warm inner-bevel caustics when spread reaches subpixel thresholds.</td></tr>
+  <tr><td>SDF drop shadows</td><td>Contour-hugging dual-layer drop shadows (<code>shadow</code>, default <code>0.22</code>) rendered directly in the fragment shader for every shape and merged group.</td></tr>
+  <tr><td>Per-child tint blending</td><td>Merged droplets inside <code>&lt;edinstvo-glass-group&gt;</code> smoothly blend their individual <code>tint</code> and press-glow across the liquid bridge.</td></tr>
+  <tr><td>Analytical 60/120 Hz springs</td><td>Closed-form damped harmonic oscillators with out-of-phase liquid wobble, rubber-band <code>pull</code>, and <code>tempo="quick"</code>.</td></tr>
+  <tr><td>4-corner radii &amp; zero flash</td><td>Asymmetric CSS <code>border-radius</code> (<code>24px 24px 8px 24px</code>) and seamless handoff from CSS fallback via <code>data-glass-ready</code>.</td></tr>
+</table>
 <div class="cards">
-  <a href="material/"><b>Optics</b><span>Refraction, colour split, true gaussian frost, light that knows its angle.</span></a>
-  <a href="motion/"><b>Motion</b><span>Springs on size and position, jelly under a drag, light from under the finger.</span></a>
-  <a href="merge/"><b>Merge</b><span>Pieces melt into one shape when they get close. You pick which ones.</span></a>
-  <a href="layers/"><b>Layers</b><span>Glass sees the glass under it, and you choose who is on top.</span></a>
+  <a href="material/"><b>Material &amp; Optics</b><span>Refraction, 7-tap dispersion, true gaussian frost, SDF shadows and presets.</span></a>
+  <a href="motion/"><b>Motion</b><span>Analytical 60/120 Hz springs, rubber-band pull, liquid wobble and tempo.</span></a>
+  <a href="merge/"><b>Merge</b><span>Pieces melt into one shape and smoothly blend tint across the bridge.</span></a>
+  <a href="examples/"><b>Examples &amp; Recipes</b><span>Interactive showcase plus copy-paste travelling tabs, slide-to-confirm and popovers.</span></a>
 </div>

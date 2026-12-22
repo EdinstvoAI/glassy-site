@@ -1,17 +1,18 @@
-<p>Merging is opt-in, per element. Pieces with <code>merge</code> become one shape when they get close. Everything else stays a body of its own.</p>
+<p>Merging is opt-in, per element. Pieces inside an <code>&lt;edinstvo-glass-group&gt;</code> with <code>merge</code> fuse smoothly into one liquid body when they approach each other — complete with a unified SDF drop shadow and <strong>per-child <code>tint</code> and press-glow blending</strong> across the bridge (new in v1.2.0).</p>
 <div class="stage" data-stage>
-  <edinstvo-glass-group transparency="0.99" lift="0" refraction="0.55" depth="18" rim="0.5">
-    <edinstvo-glass class="dot" data-drag merge="28" style="left: 20px"></edinstvo-glass>
-    <edinstvo-glass class="dot" data-drag merge="28" style="left: 110px"></edinstvo-glass>
-    <edinstvo-glass class="dot" data-drag style="left: 210px"></edinstvo-glass>
+  <edinstvo-glass-group transparency="0.92" lift="0" refraction="0.65" depth="18" rim="0.45" shadow="0.28">
+    <edinstvo-glass class="dot" data-drag merge="32" tint="#f3632f" style="left: 20px"></edinstvo-glass>
+    <edinstvo-glass class="dot" data-drag merge="32" tint="#38bdf8" style="left: 112px"></edinstvo-glass>
+    <edinstvo-glass class="dot" data-drag style="left: 214px"></edinstvo-glass>
   </edinstvo-glass-group>
 </div>
-<p>Drag the two on the left apart and back. The one on the right has no <code>merge</code>, so it slides over them.</p>
-<pre data-code="html"><edinstvo-glass-group>
-  <edinstvo-glass merge="28"></edinstvo-glass>
-  <edinstvo-glass merge="28"></edinstvo-glass>
-  <edinstvo-glass></edinstvo-glass>
+<p>Drag the orange and cyan droplets together and watch their tints and press-glow blend smoothly across the liquid neck. The third droplet has no <code>merge</code>, so it slides cleanly over them.</p>
+<pre data-code="html"><edinstvo-glass-group merge="32" frost="0.16" refraction="0.65" shadow="0.26">
+  <edinstvo-glass tint="#f3632f"></edinstvo-glass>
+  <edinstvo-glass tint="#38bdf8"></edinstvo-glass>
+  <edinstvo-glass merge="0"></edinstvo-glass>
 </edinstvo-glass-group></pre>
-<h2>How far it reaches</h2>
-<p>The number is the reach of the melt in pixels, from 0 to 64. <code>merge</code> on the group sets it for every child, and <code>merge="0"</code> on a child opts out.</p>
-<aside class="note"><p>Merged pieces use one material, configured on the group. Set frost on the group to control their shared blur. Unmerged children can override their own material. Only pieces inside the same group can merge, up to 64 of them.</p></aside>
+<h2>Reach &amp; per-child blending</h2>
+<p><code>merge</code> sets the smooth-union radius in CSS pixels from <code>0</code> to <code>64</code>. Setting <code>merge</code> on the group enables it for every child; adding <code>merge="0"</code> on a child opts it out while still inheriting the group’s material.</p>
+<p>Each merged child keeps its own <code>tint</code>, interactive press-glow and shape contour (circles, pills, superellipses or SVG paths), while shared optical parameters like <code>frost</code>, <code>refraction</code> and <code>shadow</code> are configured on the parent group.</p>
+<aside class="note"><p>Only pieces inside the same <code>&lt;edinstvo-glass-group&gt;</code> can merge, up to 64 shapes per group. Unmerged children can override their own material independently.</p></aside>

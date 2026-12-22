@@ -1,4 +1,11 @@
 import "./router.js";
+import { resumeDocsWave, switchLanguageSmoothly, toggleThemeWithWave } from "./wave.js";
+import { attachLiquidMetal } from "./metal.js";
+
+resumeDocsWave();
+
+const versionPill = document.querySelector(".version");
+if (versionPill) attachLiquidMetal(versionPill, { idleStatic: true });
 
 const home = document.body.dataset.home;
 const russian = document.documentElement.lang === "ru";
@@ -8,15 +15,19 @@ const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : true)
 root.dataset.mode = isDark() ? "dark" : "light";
 document.querySelector("[data-search-shortcut]").textContent = navigator.platform.includes("Mac") ? "⌘ K" : "Ctrl K";
 
-document.querySelector(".theme").addEventListener("click", () => {
+document.querySelector(".theme").addEventListener("click", event => {
   const next = isDark() ? "light" : "dark";
-  root.dataset.mode = next;
-  const apply = () => {
+  toggleThemeWithWave(event.currentTarget, () => {
+    root.dataset.mode = next;
     root.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch {}
-  };
-  if (document.startViewTransition) document.startViewTransition(apply);
-  else apply();
+  });
+});
+
+document.querySelector(".lang")?.addEventListener("click", event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  switchLanguageSmoothly(event.currentTarget.href, "docs", event.currentTarget);
 });
 
 const sidebar = document.querySelector(".sidebar");
@@ -43,7 +54,26 @@ addEventListener("docs:close-menu", () => navigationMenu(false, false));
 narrow.addEventListener("change", () => navigationMenu(false, false));
 navigationMenu(false, false);
 try { sidebar.scrollTop = Number(sessionStorage.getItem("glass-docs-nav-scroll")) || 0; } catch {}
+function syncSidebarSubsections() {
+  sidebar.querySelectorAll(".nav-sub").forEach(el => el.remove());
+  const active = sidebar.querySelector("a[aria-current]");
+  if (!active || !active.parentElement) return;
+  const headings = [...document.querySelectorAll("main h2[id]")];
+  if (headings.length < 2) return;
+  const sub = document.createElement("ul");
+  sub.className = "nav-sub";
+  for (const h2 of headings) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `#${h2.id}`;
+    a.textContent = h2.textContent.trim();
+    li.append(a);
+    sub.append(li);
+  }
+  active.parentElement.append(sub);
+}
 function revealCurrent() {
+  syncSidebarSubsections();
   const active = sidebar.querySelector("a[aria-current]");
   if (!active) return;
   const item = active.getBoundingClientRect(), frame = sidebar.getBoundingClientRect();

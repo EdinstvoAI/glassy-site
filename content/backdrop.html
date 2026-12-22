@@ -1,12 +1,21 @@
-<p>WebGL can't read the pixels of a page, so glass has to be told what is behind it.</p>
-<h2>Automatic</h2>
-<p>By default it looks under itself and takes the nearest <code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code>, CSS <code>url()</code> background, gradient or solid colour.</p>
-<h2>By hand</h2>
+<p>WebGL cannot read rendered page pixels directly, so Glassy builds a GPU backdrop texture for what sits behind each surface. Since <strong>v1.2.0</strong>, this happens automatically even for complex composite HTML.</p>
+<h2>Automatic capture (Canvas2D DOM painter)</h2>
+<p>With the default <code>source="auto"</code>, Glassy first checks for a direct media element (<code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code>). When the glass sits over ordinary HTML — cards, grids, typography, gradients or mixed layers — v1.2.0 runs its built-in zero-dependency <strong>Canvas2D DOM painter</strong>.</p>
+<ul>
+  <li>Supports linear, radial and conic CSS gradients, per-corner <code>border-radius</code>, borders, <code>clip-path</code>, wrapped text via <code>Range.getClientRects()</code>, images, canvases, videos and inline <code>&lt;svg&gt;</code>.</li>
+  <li>Uses region culling (only paints the visible area under the glass), LRU canvas pooling and partial <code>texSubImage2D</code> GPU uploads to stay fast.</li>
+  <li>Automatically ignores scrolling containers that do not affect the glass surface (container-aware scroll filtering).</li>
+</ul>
+<h2>Explicit source</h2>
+<p>When you already have a dedicated background canvas, image or video, pointing <code>source</code> directly at it skips DOM painting and uploads the media texture straight to WebGL:</p>
 <pre data-code="html"><edinstvo-glass source="#scene"></edinstvo-glass></pre>
-<pre data-code="js">glass.source = canvas;
-glass.invalidate();</pre>
-<h2>Things that change</h2>
-<p>A playing video updates on its own. If you draw on a canvas, call <code>invalidate()</code> after drawing, or add <code>live</code> to redraw every frame.</p>
-<h2>When the backdrop can't be read</h2>
-<p>If glass looks flat, it found only a solid colour. Put an image, video or canvas under it, or pass one with <code>source</code>.</p>
-<p>If it turned into plain blur, that is the CSS fallback. Either WebGL is off, or the image comes from another domain without <a href="../cross-origin/">CORS</a>. The browser console says which.</p>
+<pre data-code="js">const glass = document.querySelector("edinstvo-glass");
+glass.source = canvas; // also accepts HTMLImageElement, HTMLVideoElement or selector
+glass.invalidate();    // call after redrawing the canvas</pre>
+<h2>Live &amp; dynamic backdrops</h2>
+<p>A playing <code>&lt;video&gt;</code> updates automatically. For an animated <code>&lt;canvas&gt;</code> or DOM region that changes every frame, either call <code>glass.invalidate()</code> when you draw, or add <code>live</code> to redraw continuously:</p>
+<pre data-code="html"><edinstvo-glass source="#animated-canvas" live></edinstvo-glass></pre>
+<aside class="note"><p>Use <code>live</code> only when the backdrop changes continuously — idle surfaces otherwise do zero GPU work.</p></aside>
+<h2>Zero-flash readiness &amp; fallback recovery</h2>
+<p>While the backdrop is loading or the first WebGL2 frame is being compiled, Glassy keeps its CSS <code>backdrop-filter</code> fallback visible so the element never flashes transparent. Once the first WebGL2 frame paints, Glassy sets <code>data-glass-ready</code> on the host and smoothly hands over to the shader.</p>
+<p>If WebGL is unavailable or an image is blocked by <a href="../cross-origin/">CORS</a>, the host switches to <code>data-engine="css"</code>. Updating <code>source</code> to a readable target or recovering from a WebGL context loss automatically restores the WebGL2 surface.</p>

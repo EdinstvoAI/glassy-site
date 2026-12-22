@@ -1,0 +1,56 @@
+<p>Подключи <strong>Glassy v1.2.0</strong> (<code>@edinstvo/glass</code>) к своему ИИ-агенту, чтобы он знал все параметры материала, 7-точечную дисперсию, SDF-тени, аналитические пружины, Canvas2D DOM-захват и готовые UI-рецепты.</p>
+<h2>Файлы для ИИ-агентов</h2>
+<table>
+  <tr><th>Файл</th><th>Ссылка</th><th>Для чего нужен</th></tr>
+  <tr><td><code>SKILL.md</code></td><td><a href="/SKILL.md">glass.makark.ru/SKILL.md</a></td><td>Компактный скилл с атрибутами, дефолтами и правилами v1.2.0</td></tr>
+  <tr><td><code>llms.txt</code></td><td><a href="/llms.txt">glass.makark.ru/llms.txt</a></td><td>Структурированный индекс всех страниц документации</td></tr>
+  <tr><td><code>llms-full.txt</code></td><td><a href="/llms-full.txt">glass.makark.ru/llms-full.txt</a></td><td>Полная документация и API-справочник одним файлом</td></tr>
+</table>
+
+<h2>Claude Code</h2>
+<p>Установи скилл в проект (<code>.claude/skills/</code>) или глобально (<code>~/.claude/skills/</code>). Claude Code автоматически подхватывает <code>SKILL.md</code> при работе с <code>@edinstvo/glass</code>.</p>
+<pre data-code="bash"># В текущий проект
+mkdir -p .claude/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o .claude/skills/glassy/SKILL.md
+
+# Или глобально для всех проектов
+mkdir -p ~/.claude/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o ~/.claude/skills/glassy/SKILL.md</pre>
+<p>Также можно добавить строку в <code>CLAUDE.md</code>:</p>
+<pre data-code="markdown">Для стеклянных UI-компонентов используй `@edinstvo/glass` v1.2.0. Документация: https://glass.makark.ru/llms-full.txt</pre>
+
+<h2>Codex</h2>
+<p>Codex CLI загружает скиллы из <code>.agents/skills/</code> (в проекте) или <code>~/.agents/skills/</code> (глобально).</p>
+<pre data-code="bash"># Глобальный скилл для Codex
+mkdir -p ~/.agents/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o ~/.agents/skills/glassy/SKILL.md
+
+# Или локально в репозитории
+mkdir -p .agents/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o .agents/skills/glassy/SKILL.md</pre>
+<p>Если в проекте есть <code>AGENTS.md</code>, добавь туда ссылку <code>https://glass.makark.ru/llms-full.txt</code>, чтобы Codex сразу использовал нативный <code>&lt;edinstvo-glass&gt;</code> вместо обычного CSS-размытия.</p>
+
+<h2>Antigravity</h2>
+<p>Antigravity читает скиллы проекта из <code>.agent/skills/</code> и глобальные скиллы из <code>~/.gemini/antigravity/skills/</code>.</p>
+<pre data-code="bash"># Глобальный скилл для Antigravity
+mkdir -p ~/.gemini/antigravity/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o ~/.gemini/antigravity/skills/glassy/SKILL.md
+
+# Или только для текущего воркспейса
+mkdir -p .agent/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o .agent/skills/glassy/SKILL.md</pre>
+
+<h2>Cursor</h2>
+<p>Установи скилл в <code>.cursor/skills/</code> или как правило в <code>.cursor/rules/glassy.mdc</code>, а при желании проиндексируй полную доку через <code>@Docs</code>.</p>
+<pre data-code="bash"># Скилл в проект для Cursor
+mkdir -p .cursor/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o .cursor/skills/glassy/SKILL.md
+
+# Или как правило (.cursor/rules/glassy.mdc)
+mkdir -p .cursor/rules
+curl -fsSL https://glass.makark.ru/SKILL.md -o .cursor/rules/glassy.mdc</pre>
+<p>Чтобы вызывать документацию через <code>@Docs</code> в чате Cursor, открой <b>Settings → Features → Docs → Add new doc</b> и вставь <code>https://glass.makark.ru/llms-full.txt</code>.</p>
+
+<h2>Пример промпта</h2>
+<p>После установки можно сразу дать агенту задачу:</p>
+<pre data-code="text">Сделай плавающую панель навигации на @edinstvo/glass v1.2.0 с бегущей стеклянной линзой (tempo="quick", dispersion="0.3", shadow="0.28") и асимметричный поповер (border-radius: 24px 24px 8px 24px), который открывается через show() / hide().</pre>

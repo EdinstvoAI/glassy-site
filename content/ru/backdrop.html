@@ -1,0 +1,21 @@
+<p>WebGL не умеет напрямую читать пиксели страницы, поэтому Glassy собирает текстуру фона за каждой поверхностью. Начиная с <strong>v1.2.0</strong>, это работает автоматически даже поверх сложного составного HTML.</p>
+<h2>Автоматический захват (Canvas2D DOM-отрисовщик)</h2>
+<p>В режиме по умолчанию <code>source="auto"</code> Glassy сначала ищет медиаэлемент (<code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code>). Если же стекло лежит над обычным HTML — карточками, текстом, сеткой или градиентами — в v1.2.0 включается встроенный <strong>Canvas2D DOM-отрисовщик</strong> без внешних зависимостей.</p>
+<ul>
+  <li>Понимает линейные, радиальные и конические CSS-градиенты, индивидуальные радиусы 4 углов, рамки, <code>clip-path</code>, перенос текста через <code>Range.getClientRects()</code>, картинки, canvas, видео и inline <code>&lt;svg&gt;</code>.</li>
+  <li>Использует отсечение по области (рисует только участок под стеклом), LRU-пул канвасов и частичное обновление текстуры через <code>texSubImage2D</code>.</li>
+  <li>Фильтрует события <code>scroll</code> по контейнерам: прокрутка несвязанных блоков не вызывает лишних перерисовок.</li>
+</ul>
+<h2>Явный источник</h2>
+<p>Если фоном служит отдельный canvas, картинка или видео, укажи <code>source</code> напрямую — движок пропустит DOM-захват и отдаст текстуру сразу в WebGL:</p>
+<pre data-code="html"><edinstvo-glass source="#scene"></edinstvo-glass></pre>
+<pre data-code="js">const glass = document.querySelector("edinstvo-glass");
+glass.source = canvas; // принимает также HTMLImageElement, HTMLVideoElement или селектор
+glass.invalidate();    // вызови после перерисовки canvas</pre>
+<h2>Динамический фон</h2>
+<p>Воспроизводимое <code>&lt;video&gt;</code> обновляется само. Если ты рисуешь на <code>&lt;canvas&gt;</code> каждый кадр, вызывай <code>glass.invalidate()</code> после отрисовки или добавь атрибут <code>live</code>:</p>
+<pre data-code="html"><edinstvo-glass source="#animated-canvas" live></edinstvo-glass></pre>
+<aside class="note"><p>Включай <code>live</code> только там, где фон меняется постоянно — в покое стекло вообще не нагружает GPU.</p></aside>
+<h2>Старт без мигания и восстановление</h2>
+<p>Пока фон загружается или компилируется первый кадр WebGL2, Glassy оставляет видимым CSS-фолбэк на <code>backdrop-filter</code> — элемент не мигает прозрачным. После первого успешного кадра выставляется атрибут <code>data-glass-ready</code> и управление переходит шейдеру.</p>
+<p>Если WebGL отключён или картинка с другого домена не отдала заголовки <a href="../cross-origin/">CORS</a>, элемент работает в режиме <code>data-engine="css"</code>. При смене <code>source</code> на доступный или после восстановления WebGL-контекста поверхность автоматически возвращается в WebGL2.</p>

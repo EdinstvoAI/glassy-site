@@ -1,29 +1,49 @@
-<p>There are no types of glass, only settings. The defaults are tuned against the system glass on macOS.</p>
-<p>Set anything three ways. Attributes win over CSS variables.</p>
-<pre data-code="html"><edinstvo-glass frost="0.2" refraction="0.6"></edinstvo-glass>
+<p>There are no rigid “types” of glass — only composable material parameters. You can configure them via HTML attributes, CSS custom properties, JavaScript objects, or the built-in <code>materialPresets</code>.</p>
+<p>Layer precedence from lowest to highest: engine defaults → <code>setSceneMaterial()</code> → parent <code>&lt;edinstvo-glass-group&gt;</code> → <code>element.material</code> → CSS variables → HTML attributes. Pass <code>"inherit"</code> to keep the parent value or <code>"default"</code> to reset to the engine default.</p>
+<pre data-code="html"><edinstvo-glass frost="0.18" refraction="0.65" shadow="0.26" tint="#ffffff"></edinstvo-glass>
 
 <style>
-  edinstvo-glass { --glass-depth: 18; }
+  edinstvo-glass { --glass-depth: 14; --glass-shadow: 0.22; }
 </style></pre>
-<pre data-code="js">element.material = { frost: 0.2, tint: "#e54d33" };</pre>
+<pre data-code="js">import { materialPresets, setSceneMaterial } from "@edinstvo/glass";
+
+// Apply a preset to one element with local overrides
+element.material = { ...materialPresets.regular, lightAngle: 35 };
+
+// Or set defaults for the whole page
+setSceneMaterial({ ...materialPresets.clear, shadow: 0.25 });</pre>
 <div class="stage" data-stage>
-  <edinstvo-glass class="card" frost="0" transparency="0.99" lift="0" refraction="0.6" depth="20" dispersion="0.4" rim="0.5"></edinstvo-glass>
-  <edinstvo-glass class="card"></edinstvo-glass>
+  <edinstvo-glass class="card" frost="0" transparency="0.99" lift="0" refraction="0.72" depth="18" dispersion="0.35" rim="0.45" shadow="0.28"></edinstvo-glass>
+  <edinstvo-glass class="card" frost="0.22" refraction="0.65" depth="12" shadow="0.22"></edinstvo-glass>
 </div>
-<h2>Settings</h2>
+<h2>Built-in presets</h2>
+<p><code>materialPresets</code> exports two opt-in material layers tuned for common interfaces:</p>
 <table>
-  <tr><th>Attribute</th><th>Range</th><th>What it does</th></tr>
-  <tr><td><code>refraction</code></td><td>0 to 1</td><td>How hard the edge bends what is behind it</td></tr>
-  <tr><td><code>depth</code></td><td>0 to 96 px</td><td>Width of the curved edge</td></tr>
-  <tr><td><code>splay</code></td><td>0 to 1</td><td>Spreads the curve from the edge towards the centre</td></tr>
-  <tr><td><code>dispersion</code></td><td>0 to 1</td><td>How far colours split where the glass bends</td></tr>
-  <tr><td><code>frost</code></td><td>0 to 1</td><td>Matte surface, a true gaussian up to 20 px</td></tr>
-  <tr><td><code>transparency</code></td><td>0 to 1</td><td>How much of the backdrop survives the tint</td></tr>
-  <tr><td><code>tint</code></td><td>CSS colour</td><td>Glass colour. <code>auto</code> follows the theme</td></tr>
-  <tr><td><code>lift</code></td><td>0 to 1</td><td>Brightens everything behind the glass</td></tr>
-  <tr><td><code>light</code></td><td>0 to 1</td><td>Shading across the curve</td></tr>
-  <tr><td><code>light-angle</code></td><td>-180 to 180°</td><td>Where the light comes from. 0 is the top</td></tr>
-  <tr><td><code>rim</code></td><td>0 to 1</td><td>Thin light line along the edge</td></tr>
-  <tr><td><code>glint</code></td><td>0 to 1</td><td>Sharp highlight on the edge</td></tr>
-  <tr><td><code>bloom</code></td><td>0 to 1</td><td>Glow inside the glass and around it</td></tr>
+  <tr><th>Preset</th><th>Best for</th><th>Key characteristics</th></tr>
+  <tr><td><code>materialPresets.regular</code></td><td>Navigation bars, panels, cards over busy UI</td><td>Soft frost (<code>0.075</code>), strong edge refraction (<code>0.88</code>), subtle reflection (<code>0.18</code>) and automatic <code>adaptation: "full"</code>.</td></tr>
+  <tr><td><code>materialPresets.clear</code></td><td>Controls floating over photos and video</td><td>Zero frost (<code>0</code>), full transparency (<code>1</code>), crisp refraction (<code>0.96</code>) and sharp glint (<code>0.6</code>).</td></tr>
+</table>
+<h2>All material settings (v1.2.0)</h2>
+<table>
+  <tr><th>Attribute</th><th>Range</th><th>Default</th><th>What it does</th></tr>
+  <tr><td><code>refraction</code></td><td>0 to 1</td><td>0.65</td><td>How strongly the curved bevel bends the backdrop</td></tr>
+  <tr><td><code>ior</code></td><td>1 to 2.4</td><td>1.5</td><td>Refractive index for Snell refraction (<code>1</code> = no bend)</td></tr>
+  <tr><td><code>thickness</code></td><td>0 to 96 px</td><td>18</td><td>Optical distance between front and back surfaces</td></tr>
+  <tr><td><code>depth</code></td><td>0 to 96 px</td><td>12</td><td>Width of the curved bevel band from the edge</td></tr>
+  <tr><td><code>splay</code></td><td>0 to 1</td><td>0</td><td>Spreads the bevel curvature inward towards the centre</td></tr>
+  <tr><td><code>dispersion</code></td><td>0 to 1</td><td>0.2</td><td>Chromatic separation (7-tap spectral pass when spread ≥ 0.2 px)</td></tr>
+  <tr><td><code>dispersion-mode</code></td><td>artistic | physical</td><td>artistic</td><td>Artistic ray-linked RGB split or physical Cauchy approximation</td></tr>
+  <tr><td><code>frost</code></td><td>0 to 1</td><td>0.18</td><td>True 17-sample Gaussian blur (also controls reflection roughness)</td></tr>
+  <tr><td><code>transparency</code></td><td>0 to 1</td><td>0.96</td><td>Mix between refracted backdrop and <code>tint</code></td></tr>
+  <tr><td><code>tint</code></td><td>CSS colour | auto</td><td>auto</td><td>Surface tint. In groups, each child’s tint blends smoothly across merged bridges</td></tr>
+  <tr><td><code>shadow</code></td><td>0 to 1</td><td>0.22</td><td>Contour-hugging dual-layer SDF drop shadow rendered in the fragment shader</td></tr>
+  <tr><td><code>lift</code></td><td>0 to 1</td><td>0.03</td><td>Subtle luminance lift behind the glass</td></tr>
+  <tr><td><code>light</code></td><td>0 to 1</td><td>0.3</td><td>Directional studio shading across the bevel</td></tr>
+  <tr><td><code>light-angle</code></td><td>-180 to 180°</td><td>-45</td><td>Direction of the light (accepts keywords like <code>top-left</code>)</td></tr>
+  <tr><td><code>rim</code></td><td>0 to 1</td><td>0.25</td><td>Thin luminous line along the contour</td></tr>
+  <tr><td><code>stroke-thickness</code></td><td>0 to 8 px</td><td>1</td><td>Visible rim stroke width independent of optical thickness</td></tr>
+  <tr><td><code>glint</code></td><td>0 to 1</td><td>0.35</td><td>Sharp specular highlight driven by surface normal and light half-vector</td></tr>
+  <tr><td><code>reflection</code></td><td>0 to 1</td><td>0</td><td>Dielectric Fresnel environment reflection from the backdrop</td></tr>
+  <tr><td><code>bloom</code></td><td>0 to 1</td><td>0.08</td><td>Soft internal glow along bright highlights</td></tr>
+  <tr><td><code>adaptation</code></td><td>off | tint | contrast | full</td><td>off</td><td>Automatic contrast adaptation and <code>--glass-foreground</code> text colour</td></tr>
 </table>

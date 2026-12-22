@@ -1,0 +1,49 @@
+<p>В Glassy нет жёстких «типов» стекла — только настраиваемые оптические параметры. Задавать их можно через HTML-атрибуты, CSS-переменные, JS-объект <code>material</code> или готовые пресеты <code>materialPresets</code>.</p>
+<p>Приоритет слоёв от низшего к высшему: дефолты движка → <code>setSceneMaterial()</code> → родительская группа <code>&lt;edinstvo-glass-group&gt;</code> → <code>element.material</code> → CSS-переменные → HTML-атрибуты. Значение <code>"inherit"</code> сохраняет параметр родителя, а <code>"default"</code> сбрасывает к стандарту движка.</p>
+<pre data-code="html"><edinstvo-glass frost="0.18" refraction="0.65" shadow="0.26" tint="#ffffff"></edinstvo-glass>
+
+<style>
+  edinstvo-glass { --glass-depth: 14; --glass-shadow: 0.22; }
+</style></pre>
+<pre data-code="js">import { materialPresets, setSceneMaterial } from "@edinstvo/glass";
+
+// Применить пресет к одному элементу с локальной правкой
+element.material = { ...materialPresets.regular, lightAngle: 35 };
+
+// Или задать базовый материал для всей страницы
+setSceneMaterial({ ...materialPresets.clear, shadow: 0.25 });</pre>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" frost="0" transparency="0.99" lift="0" refraction="0.72" depth="18" dispersion="0.35" rim="0.45" shadow="0.28"></edinstvo-glass>
+  <edinstvo-glass class="card" frost="0.22" refraction="0.65" depth="12" shadow="0.22"></edinstvo-glass>
+</div>
+<h2>Встроенные пресеты</h2>
+<p>Объект <code>materialPresets</code> содержит два готовых материала для типовых интерфейсов:</p>
+<table>
+  <tr><th>Пресет</th><th>Где использовать</th><th>Особенности</th></tr>
+  <tr><td><code>materialPresets.regular</code></td><td>Навигация, панели, карточки поверх насыщенного UI</td><td>Лёгкая матовость (<code>0.075</code>), сильное преломление кромки (<code>0.88</code>), мягкое отражение (<code>0.18</code>) и автоадаптация <code>adaptation: "full"</code>.</td></tr>
+  <tr><td><code>materialPresets.clear</code></td><td>Контролы поверх фотографий и видео</td><td>Нулевая матовость (<code>0</code>), полная прозрачность (<code>1</code>), чистое преломление (<code>0.96</code>) и яркий блик (<code>0.6</code>).</td></tr>
+</table>
+<h2>Все параметры материала (v1.2.0)</h2>
+<table>
+  <tr><th>Атрибут</th><th>Диапазон</th><th>По умолчанию</th><th>За что отвечает</th></tr>
+  <tr><td><code>refraction</code></td><td>0 – 1</td><td>0.65</td><td>Сила изгиба фона у изогнутой кромки</td></tr>
+  <tr><td><code>ior</code></td><td>1 – 2.4</td><td>1.5</td><td>Показатель преломления Снеллиуса (<code>1</code> = без изгиба)</td></tr>
+  <tr><td><code>thickness</code></td><td>0 – 96 px</td><td>18</td><td>Оптическая толщина между передней и задней гранями</td></tr>
+  <tr><td><code>depth</code></td><td>0 – 96 px</td><td>12</td><td>Ширина изогнутой фаски от края внутрь</td></tr>
+  <tr><td><code>splay</code></td><td>0 – 1</td><td>0</td><td>Растягивает кривизну фаски к центру элемента</td></tr>
+  <tr><td><code>dispersion</code></td><td>0 – 1</td><td>0.2</td><td>Хроматическое разложение (7-точечный проход при расхождении ≥ 0.2 px)</td></tr>
+  <tr><td><code>dispersion-mode</code></td><td>artistic | physical</td><td>artistic</td><td>Художественный сдвиг вдоль луча или физическое приближение Коши</td></tr>
+  <tr><td><code>frost</code></td><td>0 – 1</td><td>0.18</td><td>Честное 17-точечное гауссово размытие (управляет и шероховатостью отражений)</td></tr>
+  <tr><td><code>transparency</code></td><td>0 – 1</td><td>0.96</td><td>Баланс между преломлённым фоном и оттенком <code>tint</code></td></tr>
+  <tr><td><code>tint</code></td><td>CSS-цвет | auto</td><td>auto</td><td>Оттенок стекла. В группах оттенки детей плавно смешиваются на перемычках</td></tr>
+  <tr><td><code>shadow</code></td><td>0 – 1</td><td>0.22</td><td>Двухслойная SDF-тень по контуру прямо в фрагментном шейдере</td></tr>
+  <tr><td><code>lift</code></td><td>0 – 1</td><td>0.03</td><td>Лёгкое осветление фона под стеклом</td></tr>
+  <tr><td><code>light</code></td><td>0 – 1</td><td>0.3</td><td>Направленное студийное освещение по кривизне</td></tr>
+  <tr><td><code>light-angle</code></td><td>-180 – 180°</td><td>-45</td><td>Направление света (понимает слова вроде <code>top-left</code>)</td></tr>
+  <tr><td><code>rim</code></td><td>0 – 1</td><td>0.25</td><td>Тонкий световой ободок по контуру</td></tr>
+  <tr><td><code>stroke-thickness</code></td><td>0 – 8 px</td><td>1</td><td>Толщина световой кромки независимо от оптической толщины</td></tr>
+  <tr><td><code>glint</code></td><td>0 – 1</td><td>0.35</td><td>Острый блик по нормали и вектору полуугла света</td></tr>
+  <tr><td><code>reflection</code></td><td>0 – 1</td><td>0</td><td>Отражение окружения по уравнениям Френеля</td></tr>
+  <tr><td><code>bloom</code></td><td>0 – 1</td><td>0.08</td><td>Мягкое свечение ярких бликов</td></tr>
+  <tr><td><code>adaptation</code></td><td>off | tint | contrast | full</td><td>off</td><td>Автоматическая адаптация контраста и цвет текста <code>--glass-foreground</code></td></tr>
+</table>

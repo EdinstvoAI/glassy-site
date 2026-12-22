@@ -7,13 +7,22 @@ let transition;
 let dispose = () => {};
 let displayed = location.href;
 let examples;
+const prefetchCache = new Map();
 
-async function fade(element, frames, duration) {
-  const current = element.animate(frames, { duration, easing: "cubic-bezier(.32,.72,0,1)", fill: "both" });
+function glideIn(element, duration = 220) {
+  if (!element) return;
+  const current = element.animate(
+    [
+      { opacity: 0, transform: "translateY(6px)", filter: "blur(2px)" },
+      { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+    ],
+    { duration, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "both" }
+  );
   transition = current;
-  await current.finished.catch(() => {});
-  current.cancel();
-  if (transition === current) transition = null;
+  current.finished.catch(() => {}).finally(() => {
+    current.cancel();
+    if (transition === current) transition = null;
+  });
 }
 
 function saveScroll() {
@@ -37,8 +46,32 @@ function scrollToPage(url, position) {
   else scrollTo({ top: position, behavior: "instant" });
 }
 
+function setSidebarActive(pathname) {
+  for (const link of document.querySelectorAll(".sidebar a")) {
+    if (new URL(link.href).pathname === pathname) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  dispatchEvent(new Event("docs:route"));
+}
+
+function prefetchUrl(href) {
+  if (prefetchCache.has(href)) return;
+  const p = fetch(href, { headers: { Accept: "text/html" } })
+    .then(async res => {
+      if (!res.ok) return null;
+      if (new URL(res.url).origin !== location.origin || !res.headers.get("content-type")?.includes("text/html")) return null;
+      return res.text();
+    })
+    .catch(() => null);
+  prefetchCache.set(href, p);
+  // Keep cache fresh (30s) and bounded
+  if (prefetchCache.size > 24) prefetchCache.delete(prefetchCache.keys().next().value);
+  setTimeout(() => { if (prefetchCache.get(href) === p) prefetchCache.delete(href); }, 30000);
+}
+
 async function navigate(url, { pop = false, position = 0 } = {}) {
   const id = ++navigation;
+  const previousPath = new URL(displayed).pathname;
   request?.abort();
   transition?.cancel();
   request = new AbortController();
@@ -47,11 +80,24 @@ async function navigate(url, { pop = false, position = 0 } = {}) {
   document.querySelector("main").setAttribute("aria-busy", "true");
   dispatchEvent(new Event("docs:close-menu"));
   document.querySelector("dialog.search")?.close();
+
+  // Immediately glide the WebGL glass sidebar indicator to the target item
+  setSidebarActive(url.pathname);
+
   try {
-    const response = await fetch(url.href, { signal: request.signal, headers: { Accept: "text/html" } });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    if (new URL(response.url).origin !== location.origin || !response.headers.get("content-type")?.includes("text/html")) throw new Error("Unexpected document response");
-    const page = new DOMParser().parseFromString(await response.text(), "text/html");
+    let htmlText = null;
+    const cached = prefetchCache.get(url.href);
+    if (cached) {
+      prefetchCache.delete(url.href);
+      htmlText = await cached;
+    }
+    if (htmlText === null) {
+      const response = await fetch(url.href, { signal: request.signal, headers: { Accept: "text/html" } });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (new URL(response.url).origin !== location.origin || !response.headers.get("content-type")?.includes("text/html")) throw new Error("Unexpected document response");
+      htmlText = await response.text();
+    }
+    const page = new DOMParser().parseFromString(htmlText, "text/html");
     const article = page.querySelector("main"), contents = page.querySelector(".toc");
     if (!article || !contents || page.documentElement.lang !== document.documentElement.lang) throw new Error("Invalid documentation page");
     const module = await prepare(article);
@@ -61,31 +107,31 @@ async function navigate(url, { pop = false, position = 0 } = {}) {
       if (id !== navigation) return;
       dispose(); dispose = () => {};
       const main = document.importNode(article, true);
+      const toc = document.importNode(contents, true);
       document.querySelector("main").replaceWith(main);
-      document.querySelector(".toc").replaceWith(document.importNode(contents, true));
+      document.querySelector(".toc").replaceWith(toc);
       document.title = page.title;
       displayed = url.href;
       document.querySelector(".lang").href = page.querySelector(".lang").getAttribute("href");
-      for (const link of document.querySelectorAll(".sidebar a")) {
-        if (new URL(link.href).pathname === url.pathname) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      }
+      setSidebarActive(url.pathname);
       if (!pop) history.pushState({ docScroll: 0 }, "", url.href);
-      dispatchEvent(new Event("docs:route"));
       scrollToPage(url, position);
       main.tabIndex = -1;
       main.focus({ preventScroll: true });
       if (module) dispose = module.mountDemos(main);
       scrollToPage(url, position);
-      return main;
+      return { main, toc };
     };
+
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) await fade(document.querySelector("main"), [{ opacity: 1 }, { opacity: 0 }], 60);
-    if (id !== navigation) return;
-    const main = replace();
-    if (!reduced && main) await fade(main, [{ opacity: 0 }, { opacity: 1 }], 150);
+    const swapped = replace();
+    if (!reduced && swapped) {
+      glideIn(swapped.main, 220);
+      swapped.toc?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+    }
   } catch (error) {
     if (id !== navigation || error.name === "AbortError") return;
+    setSidebarActive(previousPath);
     const main = document.querySelector("main");
     main.querySelector(".nav-error")?.remove();
     const notice = document.createElement("p"), retry = document.createElement("a");
@@ -102,6 +148,17 @@ async function navigate(url, { pop = false, position = 0 } = {}) {
   }
 }
 
+// Prefetch docs pages on mouse hover so clicking feels instantaneous (0ms)
+document.addEventListener("pointerenter", event => {
+  if (event.pointerType !== "mouse") return;
+  const link = event.target?.closest?.("a[href]");
+  if (!link || link.target || link.hasAttribute("download")) return;
+  const url = new URL(link.href);
+  if (url.origin !== location.origin || !url.pathname.startsWith(`${home}/`)) return;
+  if (url.pathname === new URL(displayed).pathname) return;
+  prefetchUrl(url.href);
+}, true);
+
 document.addEventListener("click", event => {
   const link = event.target.closest("a[href]");
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute("download")) return;
@@ -115,7 +172,10 @@ document.addEventListener("click", event => {
   event.preventDefault();
   navigate(url);
 });
-addEventListener("popstate", event => navigate(new URL(location.href), { pop: true, position: event.state?.docScroll ?? 0 }));
+addEventListener("popstate", event => {
+  if (!location.pathname.startsWith(`${home}/`)) { location.reload(); return; }
+  navigate(new URL(location.href), { pop: true, position: event.state?.docScroll ?? 0 });
+});
 addEventListener("pagehide", saveScroll);
 history.scrollRestoration = "manual";
 saveScroll();

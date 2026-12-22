@@ -1,0 +1,124 @@
+<p>Полный справочник <code>@edinstvo/glass</code> v1.2.0 — теги, атрибуты, свойства, методы, CSS-переменные, data-атрибуты состояния и JavaScript-экспорты.</p>
+<h2>Три термина для начала</h2>
+<p><i>Атрибут</i> пишется прямо в HTML внутри тега. <i>Свойство</i> задаётся на элементе из JavaScript. <i>Метод</i> — функция элемента, запускающая действие.</p>
+<pre data-code="html"><!-- attribute -->
+<edinstvo-glass frost="0.3"></edinstvo-glass>
+
+<script type="module">
+  const glass = document.querySelector("edinstvo-glass");
+  glass.material = { frost: 0.3, shadow: 0.25 }; // свойство
+  glass.invalidate();                            // метод
+</script></pre>
+<h2>Точки входа пакета</h2>
+<table>
+  <tr><th>Импорт</th><th>Что даёт</th></tr>
+  <tr><td><code>@edinstvo/glass</code></td><td><code>attachGlass</code>, <code>defineGlass</code>, <code>setSceneLight</code>, <code>setSceneMaterial</code>, <code>getSceneMaterial</code>, <code>setMotionTempo</code>, <code>getMotionTempo</code>, <code>materialPresets</code>, <code>defaults</code>, <code>ranges</code>, <code>motionDefaults</code>, <code>motionRanges</code>, <code>geometryDefaults</code>, резолверы и классы.</td></tr>
+  <tr><td><code>@edinstvo/glass/define</code></td><td>Регистрирует веб-компоненты <code>&lt;edinstvo-glass&gt;</code> и <code>&lt;edinstvo-glass-group&gt;</code>.</td></tr>
+  <tr><td><code>@edinstvo/glass/glass.css</code></td><td>Базовые стили на <code>backdrop-filter</code> для страниц без JS или GPU.</td></tr>
+</table>
+<h2>Теги</h2>
+<p>Один импорт <code>@edinstvo/glass/define</code> активирует оба тега на странице.</p>
+<table>
+  <tr><th>Тег</th><th>Назначение</th></tr>
+  <tr><td><code>edinstvo-glass</code></td><td>Одна стеклянная поверхность. Всё вложенное содержимое рисуется поверх оптического canvas.</td></tr>
+  <tr><td><code>edinstvo-glass-group</code></td><td>Контейнер: передаёт настройки детям и сливает элементы с <code>merge &gt; 0</code> в единое поле расстояний со смешением <code>tint</code>.</td></tr>
+</table>
+<pre data-code="html"><edinstvo-glass-group frost="0.18" shadow="0.26" merge="28">
+  <edinstvo-glass tint="#f3632f">Смешивает оттенок на перемычке</edinstvo-glass>
+  <edinstvo-glass tint="#38bdf8">Вторая капля</edinstvo-glass>
+  <edinstvo-glass merge="0" frost="0.6">Независимый элемент</edinstvo-glass>
+</edinstvo-glass-group></pre>
+<h2>Основные атрибуты</h2>
+<p>Оптика, формы и физика подробно разобраны в разделах <a href="../material/">Материал</a>, <a href="../optics/">Оптика</a>, <a href="../geometry/">Геометрия</a>, <a href="../lighting/">Свет</a> и <a href="../motion/">Движение</a>. Ниже — атрибуты фона, слоёв и новинок v1.2.0:</p>
+<table>
+  <tr><th>Атрибут</th><th>Значения</th><th>Что делает</th></tr>
+  <tr><td><code>source</code></td><td>CSS-селектор | <code>auto</code></td><td>Источник фона (по умолчанию <code>auto</code> — встроенный Canvas2D DOM-отрисовщик для составного HTML или прямой медиаэлемент).</td></tr>
+  <tr><td><code>live</code></td><td>булев</td><td>Перерисовка каждый кадр для непрерывно анимируемого canvas.</td></tr>
+  <tr><td><code>appear</code></td><td>булев</td><td>Плавное формирование линзы при появлении на странице.</td></tr>
+  <tr><td><code>layer</code></td><td>число</td><td>Порядок слоёв; верхнее стекло преломляет нижнее.</td></tr>
+  <tr><td><code>tempo</code></td><td><code>default</code> | <code>quick</code></td><td>Темп аналитических пружин для элемента.</td></tr>
+  <tr><td><code>shape</code></td><td><code>rounded-rect</code> | <code>circle</code> | <code>ellipse</code> | <code>superellipse</code> | <code>path</code></td><td>Форма контура; <code>rounded-rect</code> читает все 4 отдельных угла CSS <code>border-radius</code>.</td></tr>
+  <tr><td><code>curvature</code> / <code>path</code> / <code>view-box</code> / <code>fill-rule</code></td><td>число / SVG-путь / рамка / правило</td><td>Параметры для <code>superellipse</code> и произвольных SVG-контуров.</td></tr>
+  <tr><td><code>shadow</code></td><td><code>0</code>–<code>1</code> (по умолчанию <code>0.22</code>)</td><td>Двухслойная SDF-тень по контуру прямо в фрагментном шейдере.</td></tr>
+  <tr><td><code>pull</code></td><td><code>0</code>–<code>1</code> (по умолчанию <code>0.35</code>)</td><td>Резиновое растяжение с сохранением объёма при перетаскивании.</td></tr>
+  <tr><td><code>dispersion-mode</code></td><td><code>artistic</code> | <code>physical</code></td><td>Художественная 7-точечная дисперсия вдоль луча или физическая модель Коши.</td></tr>
+  <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>режим / <code>0–1</code> / <code>0–1000</code> мс / цвет</td><td>Автоадаптация контраста под фон и расчёт цвета текста <code>--glass-foreground</code>.</td></tr>
+</table>
+<h2>Свойства и методы элемента</h2>
+<table>
+  <tr><th>Член</th><th>Тип</th><th>Назначение</th></tr>
+  <tr><td><code>material</code></td><td>свойство</td><td>Объект настроек материала (<code>MaterialLayer</code>). HTML-атрибуты имеют приоритет выше.</td></tr>
+  <tr><td><code>geometry</code></td><td>свойство</td><td>Объект геометрии (<code>{ shape, curvature, path, viewBox, fillRule }</code>).</td></tr>
+  <tr><td><code>source</code></td><td>свойство</td><td>Селектор, <code>"auto"</code> или DOM-элемент <code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code>.</td></tr>
+  <tr><td><code>invalidate()</code></td><td>метод</td><td>Принудительно переснимает фон и перерисовывает стекло на следующем кадре.</td></tr>
+  <tr><td><code>show()</code> / <code>hide()</code></td><td>метод</td><td>Анимируют появление или скрытие стекла и возвращают Promise по завершении.</td></tr>
+</table>
+<pre data-code="js">import { materialPresets } from "@edinstvo/glass";
+
+const glass = document.querySelector("edinstvo-glass");
+glass.material = { ...materialPresets.regular, shadow: 0.28 };
+glass.geometry = { shape: "superellipse", curvature: 5 };
+glass.source = document.querySelector("video");
+
+await glass.hide();
+glass.remove();</pre>
+<h2>Data-атрибуты состояния</h2>
+<table>
+  <tr><th>Атрибут</th><th>Значение</th></tr>
+  <tr><td><code>data-engine</code></td><td><code>"webgl"</code> при работе через WebGL2 или <code>"css"</code> в режиме CSS-фолбэка.</td></tr>
+  <tr><td><code>data-glass-ready</code></td><td>Выставляется после отрисовки первого кадра WebGL2 (убирает CSS-фолбэк без мигания).</td></tr>
+  <tr><td><code>data-glass-contrast</code></td><td>Оценка контрастности в режимах <code>contrast</code> и <code>full</code>.</td></tr>
+  <tr><td><code>data-glass-adapting</code></td><td>Присутствует во время плавного перехода адаптации (<code>adaptationDuration</code>).</td></tr>
+</table>
+<h2>CSS-переменные</h2>
+<p>Любой параметр материала можно задавать из CSS с префиксом <code>--glass-</code> — удобно для переключения тем:</p>
+<pre data-code="css">:root {
+  --glass-frost: 0.22;
+  --glass-shadow: 0.26;
+  --glass-light-color: #fff3e0;
+  --glass-radius: 20px;
+}</pre>
+<table>
+  <tr><th>Переменная</th><th>За что отвечает</th></tr>
+  <tr><td><code>--glass-radius</code></td><td>Базовый радиус углов (переопределяется обычным <code>border-radius</code>, включая 4 разных угла)</td></tr>
+  <tr><td><code>--glass-shadow</code></td><td>Интенсивность SDF-тени в шейдере (или fallback-тени до <code>data-glass-ready</code>)</td></tr>
+  <tr><td><code>--glass-foreground</code></td><td>Вычисленный контрастный цвет текста в режимах <code>contrast</code> и <code>full</code></td></tr>
+  <tr><td><code>--glass-fallback</code></td><td>Заливка CSS-фолбэка до готовности WebGL2</td></tr>
+</table>
+<h2>Функции и экспорты JavaScript</h2>
+<table>
+  <tr><th>Экспорт</th><th>Назначение</th></tr>
+  <tr><td><code>setSceneLight(light)</code></td><td>Задаёт свет для всей страницы. <code>null</code> сбрасывает настройку.</td></tr>
+  <tr><td><code>setSceneMaterial(layer)</code> / <code>getSceneMaterial()</code></td><td>Задаёт или читает базовый материал страницы (включая <code>adaptation</code>, <code>adaptationDuration</code>, <code>shadow</code>). <code>null</code> очищает.</td></tr>
+  <tr><td><code>setMotionTempo(tempo)</code> / <code>getMotionTempo()</code></td><td>Устанавливает или читает глобальный темп пружин (<code>"default"</code> или <code>"quick"</code>).</td></tr>
+  <tr><td><code>materialPresets</code></td><td>Готовые пресеты: <code>materialPresets.regular</code> и <code>materialPresets.clear</code>.</td></tr>
+  <tr><td><code>attachGlass(element, options)</code></td><td>Превращает любой HTML-элемент в стекло без кастомных тегов. Возвращает <code>{ set, invalidate, show, hide, destroy }</code>.</td></tr>
+  <tr><td><code>defineGlass(tagName)</code></td><td>Регистрирует теги под твоим именем (например, <code>my-glass</code> и <code>my-glass-group</code>).</td></tr>
+  <tr><td><code>resolveMaterial(...layers)</code> / <code>resolveMotion(...layers)</code> / <code>resolveGeometry(...layers)</code></td><td>Чистые функции объединения слоёв материала, движения и геометрии.</td></tr>
+  <tr><td><code>defaults</code> / <code>ranges</code> / <code>motionDefaults</code> / <code>motionRanges</code> / <code>geometryDefaults</code></td><td>Эталонные значения по умолчанию и границы диапазонов для инспекторов и UI-контролов.</td></tr>
+</table>
+<pre data-code="js">import {
+  attachGlass,
+  defineGlass,
+  materialPresets,
+  setMotionTempo,
+  setSceneLight,
+  setSceneMaterial,
+} from "@edinstvo/glass";
+
+setSceneLight({ direction: "top-left", intensity: "80%", softness: 0.5 });
+setSceneMaterial({ ...materialPresets.regular, adaptationDuration: 250 });
+setMotionTempo("quick");
+
+defineGlass("my-glass"); // &lt;my-glass&gt; и &lt;my-glass-group&gt;
+
+const glass = attachGlass(document.querySelector(".panel"), {
+  material: { frost: 0.25, shadow: 0.3 },
+  geometry: { shape: "superellipse", curvature: 5 },
+  source: "auto",
+});
+
+glass.set({ material: { frost: 0.5 } });
+glass.destroy();</pre>
+<h2>Для ИИ-ассистентов</h2>
+<p>Документация доступна в текстовом виде: <a href="/llms.txt">llms.txt</a> — список страниц, <a href="/llms-full.txt">llms-full.txt</a> — полный текст. В репозитории пакета также есть готовый <code>SKILL.md</code> для ИИ-агентов.</p>

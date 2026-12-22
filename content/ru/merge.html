@@ -1,0 +1,18 @@
+<p>Слияние включается точечно. Элементы внутри <code>&lt;edinstvo-glass-group&gt;</code> с атрибутом <code>merge</code> физически сливаются в единую каплю при сближении — с общей SDF-тенью и <strong>плавным смешением <code>tint</code> и свечения нажатия</strong> прямо по перемычке (новое в v1.2.0).</p>
+<div class="stage" data-stage>
+  <edinstvo-glass-group transparency="0.92" lift="0" refraction="0.65" depth="18" rim="0.45" shadow="0.28">
+    <edinstvo-glass class="dot" data-drag merge="32" tint="#f3632f" style="left: 20px"></edinstvo-glass>
+    <edinstvo-glass class="dot" data-drag merge="32" tint="#38bdf8" style="left: 112px"></edinstvo-glass>
+    <edinstvo-glass class="dot" data-drag style="left: 214px"></edinstvo-glass>
+  </edinstvo-glass-group>
+</div>
+<p>Подвинь оранжевую и голубую капли друг к другу — увидишь, как их цвета и блик нажатия мягко перетекают через перемычку. У третьей капли нет <code>merge</code>, поэтому она проходит поверх них независимо.</p>
+<pre data-code="html"><edinstvo-glass-group merge="32" frost="0.16" refraction="0.65" shadow="0.26">
+  <edinstvo-glass tint="#f3632f"></edinstvo-glass>
+  <edinstvo-glass tint="#38bdf8"></edinstvo-glass>
+  <edinstvo-glass merge="0"></edinstvo-glass>
+</edinstvo-glass-group></pre>
+<h2>Дальность и смешение оттенков</h2>
+<p><code>merge</code> задаёт радиус плавного слияния в CSS-пикселях от <code>0</code> до <code>64</code>. Если указать <code>merge</code> на группе, оно заработает для всех детей; <code>merge="0"</code> на конкретном элементе исключает его из слияния.</p>
+<p>У каждой сливающейся капли сохраняются свой <code>tint</code>, свечение при нажатии и форма контура (круг, капсула, суперэллипс или SVG-путь), а общие оптические параметры вроде <code>frost</code>, <code>refraction</code> и <code>shadow</code> задаются на родительской группе.</p>
+<aside class="note"><p>Сливаться могут только элементы внутри одной <code>&lt;edinstvo-glass-group&gt;</code> — до 64 фигур в группе. Неслитые дети могут полностью переопределять собственный материал.</p></aside>
