@@ -100,8 +100,8 @@ try {
   await route("playground");
   check("revisiting does not duplicate demo controls", await evaluate(`document.querySelectorAll('.upload:not(.reset)').length === 1 && document.querySelectorAll('[data-added-shape]').length === 0 && document.querySelectorAll('.selection-caption').length === 1`));
   await route("examples");
-  check("six configurable example scenes are available", await evaluate(`document.querySelectorAll('[data-scene]').length === 6`));
-  for (const scene of ["navigation", "controls", "card", "search", "layers", "merge"]) {
+  check("five configurable example scenes are available", await evaluate(`document.querySelectorAll('[data-scene]').length === 5`));
+  for (const scene of ["card", "search", "layers", "merge", "confirm"]) {
     await evaluate(`document.querySelector('[data-scene="${scene}"]').click()`);
     await until(() => evaluate(`!!document.querySelector('.showcase-content [data-engine=webgl]')`));
     await evaluate(`(() => {const field = document.querySelector('.showcase-controls input[aria-label="Преломление"]'); field.value = '0.73'; field.dispatchEvent(new Event('input'));})()`);
@@ -135,7 +135,7 @@ try {
   check("local search routes without leaving its dialog open", await evaluate(`!document.querySelector('dialog.search').open && __shell.header === document.querySelector('header')`));
   check("mobile layout has no horizontal overflow", await evaluate(`document.documentElement.scrollWidth <= innerWidth`));
   await route("examples");
-  check("showcase controls fit the mobile layout", await evaluate(`document.querySelectorAll('[data-scene]').length === 6 && document.documentElement.scrollWidth <= innerWidth`));
+  check("showcase controls fit the mobile layout", await evaluate(`document.querySelectorAll('[data-scene]').length === 5 && document.documentElement.scrollWidth <= innerWidth`));
   await route("geometry");
 
   await evaluate(`window.fetch = (url, options) => String(url).includes('/lighting/') ? Promise.reject(new Error('test offline')) : __fetch(url, options); document.querySelector('.sidebar a[href="/ru/docs/lighting/"]').click()`);

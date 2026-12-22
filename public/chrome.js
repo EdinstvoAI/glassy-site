@@ -61,8 +61,9 @@ addEventListener("resize", placeSelection, { passive: true });
 addEventListener("docs:route", placeSelection);
 selection.addEventListener("transitionend", () => selectedSurface?.invalidate());
 new ResizeObserver(placeSelection).observe(navigation);
-darkQuery.addEventListener("change", () => { root.dataset.mode = dark() ? "dark" : "light"; repaint(); });
-new MutationObserver(repaint).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+darkQuery.addEventListener("change", () => { root.dataset.mode = dark() ? "dark" : "light"; paint(); });
+addEventListener("docs:theme", paint);
+new MutationObserver(() => paint()).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 addEventListener("pagehide", event => {
   if (event.persisted) return;
   cancelAnimationFrame(frame);

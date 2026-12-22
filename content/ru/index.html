@@ -1,0 +1,29 @@
+<p>Glassy (<code>@edinstvo/glass</code>) — веб-компонент на WebGL2 без зависимостей, который рисует настоящее преломляющее стекло поверх страницы. Выглядит одинаково на macOS, Windows и Linux, а при отсутствии GPU автоматически переключается на CSS <code>backdrop-filter</code>.</p>
+<div class="stage hero" data-stage data-drift>
+  <edinstvo-glass-group frost="0" transparency="0.99" lift="0" refraction="0.65" depth="22" dispersion="0.4" rim="0.5" shadow="0.28" jelly="0.9" morph="0.7">
+    <edinstvo-glass class="dot big" data-drag merge="40" tint="#f3632f" style="left: 30px"></edinstvo-glass>
+    <edinstvo-glass class="dot" data-drag merge="40" tint="#ffffff" style="left: 180px"></edinstvo-glass>
+    <edinstvo-glass class="dot small" data-drag merge="40" tint="#38bdf8" style="left: 300px"></edinstvo-glass>
+  </edinstvo-glass-group>
+</div>
+<div class="start">
+  <a class="primary" href="installation/">Начать</a>
+  <a href="playground/">Открыть песочницу</a>
+  <code>npm i @edinstvo/glass</code>
+</div>
+<h2>Что нового в v1.2.0</h2>
+<table>
+  <tr><th>Возможность</th><th>Что это даёт</th></tr>
+  <tr><td>Canvas2D DOM-отрисовщик</td><td><code>source="auto"</code> автоматически захватывает составной HTML-фон: градиенты, раздельные радиусы углов, рамки, <code>clip-path</code>, вёрстку текста, картинки, canvas, видео и inline SVG — без костылей с <code>foreignObject</code>.</td></tr>
+  <tr><td>7-точечная спектральная дисперсия</td><td>Улучшенное разложение света с мягкими тёплыми каустиками на внутренней фаске при субпиксельном расхождении.</td></tr>
+  <tr><td>SDF-тени по контуру</td><td>Двухслойные тени (<code>shadow</code>, по умолчанию <code>0.22</code>), которые рисуются прямо в фрагментном шейдере и повторяют любую форму и слитую группу.</td></tr>
+  <tr><td>Смешение оттенков при слиянии</td><td>Капли внутри <code>&lt;edinstvo-glass-group&gt;</code> плавно смешивают собственный <code>tint</code> и свечение нажатия прямо по жидкой перемычке.</td></tr>
+  <tr><td>Аналитические пружины 60/120 Гц</td><td>Точные гармонические осцилляторы, не зависящие от частоты экрана, с «жидким» колебанием, резиновым <code>pull</code> и режимом <code>tempo="quick"</code>.</td></tr>
+  <tr><td>4 радиуса углов и старт без мигания</td><td>Поддержка асимметричного <code>border-radius</code> (<code>24px 24px 8px 24px</code>) и бесшовный переход с CSS-фолбэка через <code>data-glass-ready</code>.</td></tr>
+</table>
+<div class="cards">
+  <a href="material/"><b>Материал и оптика</b><span>Преломление, 7-точечная дисперсия, гауссово размытие, SDF-тени и пресеты.</span></a>
+  <a href="motion/"><b>Движение</b><span>Аналитические пружины 60/120 Гц, натяжение <code>pull</code>, желе и темп.</span></a>
+  <a href="merge/"><b>Слияние</b><span>Капли сливаются в одну форму и смешивают оттенки на перемычке.</span></a>
+  <a href="examples/"><b>Примеры и рецепты</b><span>Интерактивные сцены и готовые паттерны: бегущая линза, свайп-подтверждение и поповеры.</span></a>
+</div>

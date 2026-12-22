@@ -1,0 +1,56 @@
+<p>Give your AI coding agent full knowledge of <strong>Glassy v1.2.0</strong> (<code>@edinstvo/glass</code>) — every material parameter, 7-tap dispersion, SDF shadows, analytical springs, Canvas2D DOM capture and interactive UI recipes.</p>
+<h2>Machine-readable docs</h2>
+<table>
+  <tr><th>File</th><th>URL</th><th>Best for</th></tr>
+  <tr><td><code>SKILL.md</code></td><td><a href="/SKILL.md">glass.makark.ru/SKILL.md</a></td><td>Compact agent skill with attributes, defaults and v1.2.0 rules</td></tr>
+  <tr><td><code>llms.txt</code></td><td><a href="/llms.txt">glass.makark.ru/llms.txt</a></td><td>Structured index of all documentation pages</td></tr>
+  <tr><td><code>llms-full.txt</code></td><td><a href="/llms-full.txt">glass.makark.ru/llms-full.txt</a></td><td>Complete documentation and API reference in a single file</td></tr>
+</table>
+
+<h2>Claude Code</h2>
+<p>Install the skill into your project (<code>.claude/skills/</code>) or globally (<code>~/.claude/skills/</code>). Claude Code discovers <code>SKILL.md</code> automatically whenever you work with <code>@edinstvo/glass</code>.</p>
+<pre data-code="bash"># Project-level skill
+mkdir -p .claude/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o .claude/skills/glassy/SKILL.md
+
+# Or install globally for all projects
+mkdir -p ~/.claude/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o ~/.claude/skills/glassy/SKILL.md</pre>
+<p>You can also add a one-line pointer to your <code>CLAUDE.md</code>:</p>
+<pre data-code="markdown">For liquid-glass UI components, use `@edinstvo/glass` v1.2.0. Full docs: https://glass.makark.ru/llms-full.txt</pre>
+
+<h2>Codex</h2>
+<p>Codex CLI loads agent skills from <code>.agents/skills/</code> (project) or <code>~/.agents/skills/</code> (global).</p>
+<pre data-code="bash"># Global Codex skill
+mkdir -p ~/.agents/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o ~/.agents/skills/glassy/SKILL.md
+
+# Or inside a single repository
+mkdir -p .agents/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o .agents/skills/glassy/SKILL.md</pre>
+<p>If your project uses <code>AGENTS.md</code>, mention <code>@edinstvo/glass</code> and link <code>https://glass.makark.ru/llms-full.txt</code> so Codex prefers native <code>&lt;edinstvo-glass&gt;</code> over hand-rolled CSS blur.</p>
+
+<h2>Antigravity</h2>
+<p>Antigravity reads workspace skills from <code>.agent/skills/</code> and global skills from <code>~/.gemini/antigravity/skills/</code>.</p>
+<pre data-code="bash"># Global Antigravity skill
+mkdir -p ~/.gemini/antigravity/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o ~/.gemini/antigravity/skills/glassy/SKILL.md
+
+# Or workspace-only skill
+mkdir -p .agent/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o .agent/skills/glassy/SKILL.md</pre>
+
+<h2>Cursor</h2>
+<p>Install as a Cursor Skill in <code>.cursor/skills/</code> (or global <code>~/.cursor/skills/</code>), and optionally index the full docs via <code>@Docs</code>.</p>
+<pre data-code="bash"># Project Cursor skill
+mkdir -p .cursor/skills/glassy
+curl -fsSL https://glass.makark.ru/SKILL.md -o .cursor/skills/glassy/SKILL.md
+
+# Or as a Cursor Rule (.cursor/rules/glassy.mdc)
+mkdir -p .cursor/rules
+curl -fsSL https://glass.makark.ru/SKILL.md -o .cursor/rules/glassy.mdc</pre>
+<p>To use <code>@Docs</code> in Cursor Chat, open <b>Settings → Features → Docs → Add new doc</b> and paste <code>https://glass.makark.ru/llms-full.txt</code>.</p>
+
+<h2>Example prompt</h2>
+<p>Once installed, try asking your agent:</p>
+<pre data-code="text">Build a floating navigation dock using @edinstvo/glass v1.2.0 with a travelling lens pill (tempo="quick", dispersion="0.3", shadow="0.28") and an asymmetric popover card (border-radius: 24px 24px 8px 24px) that toggles with show() / hide().</pre>

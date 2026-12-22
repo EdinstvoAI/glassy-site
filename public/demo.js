@@ -1,4 +1,4 @@
-import { mountShowcase } from "./examples.js";
+import { mountShowcase, mountRecipes } from "./examples.js";
 
 const base = document.body.dataset.base;
 const engine = await import(`${base}/glass/index.js`);
@@ -8,6 +8,11 @@ await import(`${base}/glass/define.js`);
 const ru = location.pathname.includes("/ru/");
 let photo = null;
 let photoGeneration = 0;
+
+// Default crisp nature photography backdrop for all documentation stages
+const defaultNature = new Image();
+defaultNature.src = `${base}/bg-nature.jpg`;
+defaultNature.addEventListener("load", () => repaint());
 
 function repaint() {
   document.documentElement.toggleAttribute("data-photo", Boolean(photo));
@@ -64,37 +69,32 @@ function paint(canvas) {
     return;
   }
   if (background === "type" || background === "grid") {
-    c.fillStyle = background === "grid" ? "#262626" : "#eeeeee";
+    c.fillStyle = background === "grid" ? "#141416" : "#f2f2f3";
     c.fillRect(0, 0, width, height);
-    c.strokeStyle = background === "grid" ? "#ffffff30" : "#00000012";
+    c.strokeStyle = background === "grid" ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.05)";
     c.lineWidth = 1;
     for (let x = 0; x < width; x += 32) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, height); c.stroke(); }
     for (let y = 0; y < height; y += 32) { c.beginPath(); c.moveTo(0, y); c.lineTo(width, y); c.stroke(); }
-    c.fillStyle = background === "grid" ? "#fafafa" : "#111111";
-    c.font = `500 ${Math.min(width / 4.3, 110)}px -apple-system, sans-serif`;
-    c.textAlign = "center"; c.textBaseline = "middle";
-    c.fillText("Glass", width / 2, height * 0.7);
     return;
   }
-  const sky = c.createLinearGradient(0, 0, width, height);
-  sky.addColorStop(0, "#e54d33");
-  sky.addColorStop(0.55, "#f2b134");
-  sky.addColorStop(1, "#1d4ed8");
+  if (defaultNature.complete && defaultNature.naturalWidth > 0) {
+    const scale = Math.max(width / defaultNature.naturalWidth, height / defaultNature.naturalHeight);
+    c.drawImage(
+      defaultNature,
+      (width - defaultNature.naturalWidth * scale) / 2,
+      (height - defaultNature.naturalHeight * scale) / 2,
+      defaultNature.naturalWidth * scale,
+      defaultNature.naturalHeight * scale
+    );
+    return;
+  }
+  const sky = c.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, "#2c6eb5");
+  sky.addColorStop(0.52, "#87b5d8");
+  sky.addColorStop(0.55, "#1d6f7a");
+  sky.addColorStop(1, "#0f3d47");
   c.fillStyle = sky;
   c.fillRect(0, 0, width, height);
-  c.strokeStyle = "rgb(255 255 255 / .9)";
-  c.lineWidth = 2;
-  for (let x = 40; x < width; x += 120) {
-    c.beginPath();
-    c.moveTo(x, 0);
-    c.lineTo(x, height);
-    c.stroke();
-  }
-  c.fillStyle = "#111";
-  c.font = `800 ${Math.min(width / 5, 96)}px -apple-system, "Segoe UI", sans-serif`;
-  c.textAlign = "center";
-  c.textBaseline = "middle";
-  c.fillText("Glass", width / 2, height / 2);
 }
 
 function drag(element) {
@@ -158,6 +158,7 @@ for (const stage of container.querySelectorAll("[data-stage]")) {
 }
 
 for (const showcase of container.querySelectorAll("[data-showcase]")) disposals.push(mountShowcase(showcase, engine, { paint, drag }));
+disposals.push(mountRecipes(container));
 
 for (const toggle of container.querySelectorAll("[data-toggle]")) {
   toggle.addEventListener("click", () => toggle.classList.toggle("open"));
@@ -221,8 +222,8 @@ if (playground) {
     fields.set(key, { input, value });
   }
   const choices = [];
-  for (const [key, options] of [["adaptation", ["off", "tint", "contrast", "full"]], ["dispersionMode", ["artistic", "physical"]], ["shape", ["rounded-rect", "circle", "ellipse", "superellipse", "path"]]]) {
-    if (key === "adaptation" && !engine.setSceneMaterial || key === "shape" && !engine.geometryDefaults || key === "dispersionMode" && !engine.geometryDefaults) continue;
+  for (const [key, options] of [["adaptation", ["off", "tint", "contrast", "full"]], ["dispersionMode", ["artistic", "physical"]], ["shape", ["rounded-rect", "circle", "ellipse", "superellipse", "path"]], ["tempo", ["default", "quick"]]]) {
+    if (key === "adaptation" && !engine.setSceneMaterial || key === "shape" && !engine.geometryDefaults || key === "dispersionMode" && !engine.geometryDefaults || key === "tempo" && !engine.setMotionTempo) continue;
     const label = document.createElement("label"), input = document.createElement("select");
     label.textContent = name(key); input.setAttribute("aria-label", name(key));
     for (const option of options) input.add(new Option(option, option));

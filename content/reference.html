@@ -1,97 +1,124 @@
-<p>Everything the package gives you, with an example for each part. You don't need to know web components to read this.</p>
+<p>Complete reference for <code>@edinstvo/glass</code> v1.2.0 — tags, attributes, properties, methods, CSS custom properties, data attributes and JavaScript exports.</p>
 <h2>Three words first</h2>
-<p>An <i>attribute</i> is written in HTML, inside the tag. A <i>property</i> is the same kind of setting, set from JavaScript on the element. A <i>method</i> is a function you call on the element to make it do something.</p>
+<p>An <i>attribute</i> is written in HTML inside the tag. A <i>property</i> is set from JavaScript on the element. A <i>method</i> is a function you call on the element to trigger an action.</p>
 <pre data-code="html"><!-- attribute -->
 <edinstvo-glass frost="0.3"></edinstvo-glass>
 
 <script type="module">
   const glass = document.querySelector("edinstvo-glass");
-  glass.material = { frost: 0.3 }; // property
-  glass.invalidate();              // method
+  glass.material = { frost: 0.3, shadow: 0.25 }; // property
+  glass.invalidate();                            // method
 </script></pre>
+<h2>Package entrypoints</h2>
+<table>
+  <tr><th>Import</th><th>What it provides</th></tr>
+  <tr><td><code>@edinstvo/glass</code></td><td><code>attachGlass</code>, <code>defineGlass</code>, <code>setSceneLight</code>, <code>setSceneMaterial</code>, <code>getSceneMaterial</code>, <code>setMotionTempo</code>, <code>getMotionTempo</code>, <code>materialPresets</code>, <code>defaults</code>, <code>ranges</code>, <code>motionDefaults</code>, <code>motionRanges</code>, <code>geometryDefaults</code>, resolvers and classes.</td></tr>
+  <tr><td><code>@edinstvo/glass/define</code></td><td>Side-effect import that registers <code>&lt;edinstvo-glass&gt;</code> and <code>&lt;edinstvo-glass-group&gt;</code>.</td></tr>
+  <tr><td><code>@edinstvo/glass/glass.css</code></td><td>Base <code>backdrop-filter</code> styles for no-JS or non-GPU fallback.</td></tr>
+</table>
 <h2>Tags</h2>
-<p>Importing <code>@edinstvo/glass/define</code> once makes both tags work on the page.</p>
+<p>Importing <code>@edinstvo/glass/define</code> once registers both custom elements.</p>
 <table>
   <tr><th>Tag</th><th>What it is</th></tr>
-  <tr><td><code>edinstvo-glass</code></td><td>One piece of glass. Anything you put inside it is shown on top of the glass</td></tr>
-  <tr><td><code>edinstvo-glass-group</code></td><td>A wrapper. Settings on it reach every piece inside, and pieces inside can merge</td></tr>
+  <tr><td><code>edinstvo-glass</code></td><td>One glass surface. Slotted children render cleanly on top of the optical canvas.</td></tr>
+  <tr><td><code>edinstvo-glass-group</code></td><td>A container that shares material settings across children and merges children with <code>merge &gt; 0</code> into one unified SDF with per-child <code>tint</code> blending.</td></tr>
 </table>
-<pre data-code="html"><edinstvo-glass-group frost="0.2">
-  <edinstvo-glass>Takes frost from the group</edinstvo-glass>
-  <edinstvo-glass frost="0.8">Uses its own</edinstvo-glass>
+<pre data-code="html"><edinstvo-glass-group frost="0.18" shadow="0.26" merge="28">
+  <edinstvo-glass tint="#f3632f">Blends tint across the bridge</edinstvo-glass>
+  <edinstvo-glass tint="#38bdf8">Second merged droplet</edinstvo-glass>
+  <edinstvo-glass merge="0" frost="0.6">Independent child</edinstvo-glass>
 </edinstvo-glass-group></pre>
-<h2>Attributes</h2>
-<p>Look settings are listed in <a href="../material/">Material</a>, <a href="../lighting/">Lighting</a> and <a href="../motion/">Motion</a>. These are the rest.</p>
+<h2>Core attributes</h2>
+<p>Optical and motion attributes are detailed in <a href="../material/">Material</a>, <a href="../optics/">Optics</a>, <a href="../geometry/">Geometry</a>, <a href="../lighting/">Lighting</a> and <a href="../motion/">Motion</a>. These control backdrop, layering and lifecycle:</p>
 <table>
-  <tr><th>Attribute</th><th>What it does</th></tr>
-  <tr><td><code>source</code></td><td>What the glass shows behind it: a CSS selector such as <code>#photo</code>. Leave it out and glass looks for it by itself</td></tr>
-  <tr><td><code>live</code></td><td>Redraw on every frame. Needed for a canvas that changes all the time. It costs more, so use it only there</td></tr>
-  <tr><td><code>appear</code></td><td>Fade the glass in when it reaches the page</td></tr>
-  <tr><td><code>layer</code></td><td>A number. Higher glass sits on top and sees the glass below it</td></tr>
+  <tr><th>Attribute</th><th>Values</th><th>What it does</th></tr>
+  <tr><td><code>source</code></td><td>CSS selector | <code>auto</code></td><td>Backdrop target (default <code>auto</code> uses the Canvas2D DOM painter for composite HTML or picks direct media).</td></tr>
+  <tr><td><code>live</code></td><td>boolean</td><td>Redraw every frame for continuously animated canvases.</td></tr>
+  <tr><td><code>appear</code></td><td>boolean</td><td>Run coordinated lens-formation entrance on mount.</td></tr>
+  <tr><td><code>layer</code></td><td>number</td><td>Stacking order; higher layers refract glass surfaces beneath them.</td></tr>
+  <tr><td><code>tempo</code></td><td><code>default</code> | <code>quick</code></td><td>Analytical spring speed preset for this surface.</td></tr>
+  <tr><td><code>shape</code></td><td><code>rounded-rect</code> | <code>circle</code> | <code>ellipse</code> | <code>superellipse</code> | <code>path</code></td><td>Contour geometry; <code>rounded-rect</code> reads all 4 CSS corner radii.</td></tr>
+  <tr><td><code>curvature</code> / <code>path</code> / <code>view-box</code> / <code>fill-rule</code></td><td>number / SVG path / box / rule</td><td>Parameters for <code>superellipse</code> and custom SVG <code>path</code> contours.</td></tr>
+  <tr><td><code>shadow</code></td><td><code>0</code>–<code>1</code> (default <code>0.22</code>)</td><td>Contour-hugging dual-layer SDF drop shadow rendered in the fragment shader.</td></tr>
+  <tr><td><code>pull</code></td><td><code>0</code>–<code>1</code> (default <code>0.35</code>)</td><td>Volume-preserving rubber-band stretch while dragging.</td></tr>
+  <tr><td><code>dispersion-mode</code></td><td><code>artistic</code> | <code>physical</code></td><td>Selects ray-linked 7-tap artistic dispersion or physical Cauchy model.</td></tr>
+  <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>mode / <code>0–1</code> / <code>0–1000</code> ms / color</td><td>WCAG-targeted backdrop contrast adaptation and automatic text color.</td></tr>
 </table>
-<h2>Properties</h2>
+<h2>Element properties &amp; methods</h2>
 <table>
-  <tr><th>Property</th><th>What it takes</th></tr>
-  <tr><td><code>material</code></td><td>An object of settings. Attributes win over it</td></tr>
-  <tr><td><code>source</code></td><td>Same as the attribute, and also an image, video or canvas element</td></tr>
+  <tr><th>Member</th><th>Type</th><th>What it does</th></tr>
+  <tr><td><code>material</code></td><td>property</td><td>Object of material settings (<code>MaterialLayer</code>). HTML attributes override it.</td></tr>
+  <tr><td><code>geometry</code></td><td>property</td><td>Object of geometry settings (<code>{ shape, curvature, path, viewBox, fillRule }</code>).</td></tr>
+  <tr><td><code>source</code></td><td>property</td><td>Selector string, <code>"auto"</code>, or a direct <code>HTMLImageElement</code>, <code>HTMLVideoElement</code> or <code>HTMLCanvasElement</code>.</td></tr>
+  <tr><td><code>invalidate()</code></td><td>method</td><td>Forces a backdrop recapture and redraw on the next frame.</td></tr>
+  <tr><td><code>show()</code> / <code>hide()</code></td><td>method</td><td>Animates the glass in or out and returns a Promise resolving on completion.</td></tr>
 </table>
-<pre data-code="js">const glass = document.querySelector("edinstvo-glass");
+<pre data-code="js">import { materialPresets } from "@edinstvo/glass";
 
-glass.material = { frost: 0.2, tint: "#e54d33" };
-glass.source = document.querySelector("video");</pre>
-<h2>Methods</h2>
-<table>
-  <tr><th>Method</th><th>What it does</th></tr>
-  <tr><td><code>invalidate()</code></td><td>Redraws the glass once. Call it after you draw on a canvas behind it</td></tr>
-  <tr><td><code>show()</code></td><td>Makes the glass appear. Returns a promise that ends with the animation</td></tr>
-  <tr><td><code>hide()</code></td><td>Makes it vanish, the same way</td></tr>
-</table>
-<pre data-code="js">await glass.hide();
+const glass = document.querySelector("edinstvo-glass");
+glass.material = { ...materialPresets.regular, shadow: 0.28 };
+glass.geometry = { shape: "superellipse", curvature: 5 };
+glass.source = document.querySelector("video");
+
+await glass.hide();
 glass.remove();</pre>
-<h2>CSS variables</h2>
-<p>Any setting can come from CSS, which is handy for themes. Add <code>--glass-</code> before its name. The value is passed down to everything inside, like any CSS variable.</p>
+<h2>Runtime data attributes</h2>
+<table>
+  <tr><th>Attribute</th><th>Meaning</th></tr>
+  <tr><td><code>data-engine</code></td><td><code>"webgl"</code> when running on WebGL2, or <code>"css"</code> when in CSS <code>backdrop-filter</code> fallback.</td></tr>
+  <tr><td><code>data-glass-ready</code></td><td>Present once the first WebGL2 frame has painted (hides the CSS fallback cleanly with zero flash).</td></tr>
+  <tr><td><code>data-glass-contrast</code></td><td>Sampled contrast ratio estimate when <code>adaptation</code> is <code>contrast</code> or <code>full</code>.</td></tr>
+  <tr><td><code>data-glass-adapting</code></td><td>Present while an adaptive material transition (<code>adaptationDuration</code>) is interpolating.</td></tr>
+</table>
+<h2>CSS custom properties</h2>
+<p>Prefix any material parameter with <code>--glass-</code> to drive it from CSS themes:</p>
 <pre data-code="css">:root {
-  --glass-frost: 0.4;
+  --glass-frost: 0.22;
+  --glass-shadow: 0.26;
   --glass-light-color: #fff3e0;
   --glass-radius: 20px;
 }</pre>
 <table>
-  <tr><th>Variable</th><th>What it does</th></tr>
-  <tr><td><code>--glass-radius</code></td><td>Corner radius</td></tr>
-  <tr><td><code>--glass-shadow</code></td><td>Shadow under the glass</td></tr>
-  <tr><td><code>--glass-fallback</code></td><td>Fill used when WebGL isn't available</td></tr>
+  <tr><th>Variable</th><th>What it controls</th></tr>
+  <tr><td><code>--glass-radius</code></td><td>Default corner radius (overridden by CSS <code>border-radius</code>, including 4 asymmetric corners)</td></tr>
+  <tr><td><code>--glass-shadow</code></td><td>Shadow intensity for the fragment-shader SDF shadow (or fallback box-shadow before ready)</td></tr>
+  <tr><td><code>--glass-foreground</code></td><td>Published adaptive text colour in <code>contrast</code> and <code>full</code> modes</td></tr>
+  <tr><td><code>--glass-fallback</code></td><td>Background fill used in CSS fallback before <code>data-glass-ready</code></td></tr>
 </table>
-<h2>Functions</h2>
-<p>Import these from <code>@edinstvo/glass</code> when you need them.</p>
+<h2>JavaScript functions &amp; exports</h2>
 <table>
-  <tr><th>Function</th><th>What it does</th></tr>
-  <tr><td><code>setSceneLight(light)</code></td><td>Sets the light for the whole page. Only the settings you pass change. <code>null</code> clears it</td></tr>
-  <tr><td><code>attachGlass(element, options)</code></td><td>Turns any element into glass without a custom tag</td></tr>
-  <tr><td><code>defineGlass(name)</code></td><td>Registers the tags under your own name</td></tr>
-  <tr><td><code>resolveMaterial(...layers)</code></td><td>Returns the final settings after stacking layers</td></tr>
-  <tr><td><code>resolveMotion(...layers)</code></td><td>The same for motion</td></tr>
+  <tr><th>Export</th><th>What it does</th></tr>
+  <tr><td><code>setSceneLight(light)</code></td><td>Sets directional lighting for the whole page. Pass <code>null</code> to clear.</td></tr>
+  <tr><td><code>setSceneMaterial(layer)</code> / <code>getSceneMaterial()</code></td><td>Sets or reads page-wide default material settings (e.g. <code>adaptation</code>, <code>adaptationDuration</code>, <code>shadow</code>). Pass <code>null</code> to clear.</td></tr>
+  <tr><td><code>setMotionTempo(tempo)</code> / <code>getMotionTempo()</code></td><td>Sets or reads global analytical spring tempo (<code>"default"</code> or <code>"quick"</code>).</td></tr>
+  <tr><td><code>materialPresets</code></td><td>Frozen opt-in presets: <code>materialPresets.regular</code> and <code>materialPresets.clear</code>.</td></tr>
+  <tr><td><code>attachGlass(element, options)</code></td><td>Turns any HTML element into a glass surface without custom tags. Returns <code>{ set, invalidate, show, hide, destroy }</code>.</td></tr>
+  <tr><td><code>defineGlass(tagName)</code></td><td>Registers custom elements under a custom tag prefix (e.g. <code>my-glass</code> and <code>my-glass-group</code>).</td></tr>
+  <tr><td><code>resolveMaterial(...layers)</code> / <code>resolveMotion(...layers)</code> / <code>resolveGeometry(...layers)</code></td><td>Pure resolvers for stacking material, motion and geometry layers.</td></tr>
+  <tr><td><code>defaults</code> / <code>ranges</code> / <code>motionDefaults</code> / <code>motionRanges</code> / <code>geometryDefaults</code></td><td>Canonical defaults and numeric min/max bounds for inspectors and tooling.</td></tr>
 </table>
-<pre data-code="js">import { attachGlass, defineGlass, setSceneLight } from "@edinstvo/glass";
+<pre data-code="js">import {
+  attachGlass,
+  defineGlass,
+  materialPresets,
+  setMotionTempo,
+  setSceneLight,
+  setSceneMaterial,
+} from "@edinstvo/glass";
 
-setSceneLight({ direction: "top-left", intensity: "80%" });
+setSceneLight({ direction: "top-left", intensity: "80%", softness: 0.5 });
+setSceneMaterial({ ...materialPresets.regular, adaptationDuration: 250 });
+setMotionTempo("quick");
 
-defineGlass("my-glass"); // <my-glass> and <my-glass-group>
+defineGlass("my-glass"); // &lt;my-glass&gt; and &lt;my-glass-group&gt;
 
 const glass = attachGlass(document.querySelector(".panel"), {
-  material: { frost: 0.3 },
-  source: "#photo",
+  material: { frost: 0.25, shadow: 0.3 },
+  geometry: { shape: "superellipse", curvature: 5 },
+  source: "auto",
 });
 
-glass.set({ material: { frost: 0.6 } });
+glass.set({ material: { frost: 0.5 } });
 glass.destroy();</pre>
-<p><code>attachGlass</code> takes <code>material</code>, <code>motion</code>, <code>source</code>, <code>live</code> and <code>appear</code>. It returns an object with <code>set</code>, <code>invalidate</code>, <code>show</code>, <code>hide</code> and <code>destroy</code>. Call <code>destroy</code> when the element goes away.</p>
-<h2>Reference values</h2>
-<table>
-  <tr><th>Export</th><th>What it holds</th></tr>
-  <tr><td><code>defaults</code></td><td>Default value of every material setting</td></tr>
-  <tr><td><code>ranges</code></td><td>Lowest and highest value of each one</td></tr>
-  <tr><td><code>motionDefaults</code></td><td>Defaults for motion</td></tr>
-  <tr><td><code>motionRanges</code></td><td>Ranges for motion</td></tr>
-</table>
 <h2>For AI assistants</h2>
-<p>These docs are also available as plain text: <a href="/llms.txt">llms.txt</a> is the list of pages, <a href="/llms-full.txt">llms-full.txt</a> is the full text. Give either link to your assistant.</p>
+<p>These docs are also published as plain text: <a href="/llms.txt">llms.txt</a> lists every page, and <a href="/llms-full.txt">llms-full.txt</a> contains the full reference. The package repository also ships a dedicated <code>SKILL.md</code> for coding agents.</p>

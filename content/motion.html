@@ -1,20 +1,27 @@
-<p>Change size or position in CSS and the glass flows there. You don't animate anything yourself.</p>
+<p>Change size or position in CSS and the glass flows there automatically. In <strong>v1.2.0</strong>, every spring uses a <strong>closed-form analytical damped harmonic oscillator</strong> — completely frame-rate independent across 60 Hz, 120 Hz and 240 Hz displays.</p>
 <div class="stage" data-stage>
-  <edinstvo-glass class="dot" data-drag jelly="1" morph="0.8" glow="1"></edinstvo-glass>
-  <edinstvo-glass class="dot" data-drag jelly="0" morph="0" press="0" glow="0"></edinstvo-glass>
+  <edinstvo-glass class="dot" data-drag jelly="1" morph="0.8" glow="1" pull="0.8" tempo="quick"></edinstvo-glass>
+  <edinstvo-glass class="dot" data-drag jelly="0" morph="0" press="0" glow="0" pull="0"></edinstvo-glass>
 </div>
-<p>The left one has everything turned up, the right one has everything off.</p>
-<h2>Settings</h2>
+<p>Drag and press both droplets: the left one has full liquid wobble, rubber-band <code>pull="0.8"</code> and <code>tempo="quick"</code>; the right one is completely still.</p>
+<h2>Settings (v1.2.0)</h2>
 <table>
-  <tr><th>Attribute</th><th>Range</th><th>What it does</th></tr>
-  <tr><td><code>morph</code></td><td>0 to 1</td><td>Softness of the flow. 0 jumps straight to the new shape</td></tr>
-  <tr><td><code>jelly</code></td><td>0 to 1</td><td>Stretch while moving and under a drag</td></tr>
-  <tr><td><code>press</code></td><td>0 to 1</td><td>How much the glass swells when held</td></tr>
-  <tr><td><code>glow</code></td><td>0 to 1</td><td>Light that spreads from under the finger</td></tr>
-  <tr><td><code>follow</code></td><td>0 to 1</td><td>How far the light chases the pointer</td></tr>
+  <tr><th>Attribute</th><th>Range</th><th>Default</th><th>What it does</th></tr>
+  <tr><td><code>morph</code></td><td>0 to 1</td><td>0.6</td><td>Spring softness when resizing or repositioning. <code>0</code> snaps immediately</td></tr>
+  <tr><td><code>jelly</code></td><td>0 to 1</td><td>0.6</td><td>Out-of-phase liquid wobble on hover, press and movement</td></tr>
+  <tr><td><code>pull</code></td><td>0 to 1</td><td>0.35</td><td>Volume-preserving rubber-band stretch when dragging or pulling (new in v1.2.0)</td></tr>
+  <tr><td><code>press</code></td><td>0 to 1</td><td>0.5</td><td>How much the glass swells when held</td></tr>
+  <tr><td><code>glow</code></td><td>0 to 1</td><td>0.5</td><td>Touch light that spreads from under the pointer</td></tr>
+  <tr><td><code>follow</code></td><td>0 to 1</td><td>0.5</td><td>How far the highlight chases the cursor</td></tr>
+  <tr><td><code>tempo</code></td><td>default | quick</td><td>default</td><td>Analytical spring speed preset per element (new in v1.2.0)</td></tr>
 </table>
-<aside class="note"><p><code>prefers-reduced-motion</code> turns all of it off.</p></aside>
-<h2>Appear</h2>
-<p>Add <code>appear</code> to materialise on load. <code>show()</code> and <code>hide()</code> return a promise, so you can remove the element when it is gone.</p>
+<h2>Global tempo</h2>
+<p>Set <code>tempo="quick"</code> on snappy controls like tabs or sliders, or change the default tempo for the whole page:</p>
+<pre data-code="js">import { setMotionTempo, getMotionTempo } from "@edinstvo/glass";
+
+setMotionTempo("quick"); // "default" | "quick"</pre>
+<aside class="note"><p><code>prefers-reduced-motion: reduce</code> automatically disables springs, wobble and touch light.</p></aside>
+<h2>Appear, show() and hide()</h2>
+<p>Add <code>appear</code> to materialise smoothly on mount. <code>show()</code> and <code>hide()</code> run coordinated lens formation and return a promise that resolves when the animation finishes:</p>
 <pre data-code="js">await glass.hide();
 glass.remove();</pre>
