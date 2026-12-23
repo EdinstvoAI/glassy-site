@@ -301,30 +301,53 @@ header {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  padding: 2.5px 6px;
-  border-radius: 999px;
-  font: 500 9.5px/1.1 var(--font-mono);
-  letter-spacing: -.01em;
+  padding: 0 2px;
+  font: 700 10px/1.1 var(--font-mono);
+  letter-spacing: .01em;
   white-space: nowrap;
   user-select: none;
-  color: #ff9466;
-  background: rgba(255, 112, 52, .14);
-  border: 1px solid rgba(255, 112, 52, .32);
+  background: linear-gradient(118deg, #b45309 0%, #f97316 24%, #fff1e0 48%, #ff7034 68%, #9a3412 100%);
+  background-size: 220% 100%;
+  background-position: 15% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 5px rgba(255, 112, 52, .24));
+  transition: background-position .55s var(--ease-ui), filter .3s var(--ease-ui);
+}
+.sidebar li a:hover .ver-chip,
+.sidebar li a[aria-current] .ver-chip,
+.toc-list a:hover .ver-chip,
+.toc-list a.here .ver-chip,
+h2:hover .ver-chip {
+  background-position: 85% 50%;
+  filter: drop-shadow(0 0 8px rgba(255, 130, 66, .42));
 }
 :root[data-theme="light"] .ver-chip {
-  color: #c2410c;
-  background: rgba(234, 88, 12, .1);
-  border-color: rgba(234, 88, 12, .28);
+  background: linear-gradient(118deg, #7c2d12 0%, #c2410c 26%, #fb923c 50%, #c2410c 74%, #7c2d12 100%);
+  background-size: 220% 100%;
+  background-position: 15% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .65));
+}
+:root[data-theme="light"] .sidebar li a:hover .ver-chip,
+:root[data-theme="light"] .sidebar li a[aria-current] .ver-chip,
+:root[data-theme="light"] .toc-list a:hover .ver-chip,
+:root[data-theme="light"] .toc-list a.here .ver-chip,
+:root[data-theme="light"] h2:hover .ver-chip {
+  background-position: 85% 50%;
 }
 .sidebar .nav-sub .ver-chip,
 .toc-list .ver-chip {
-  font-size: 9px;
-  padding: 2px 5px;
+  font-size: 9.5px;
+  padding: 0 1px;
 }
 h2 .ver-chip {
   margin-left: 0;
-  font-size: 10.5px;
-  padding: 3.5px 8px;
+  font-size: 11.5px;
+  padding: 0 2px;
 }
 .sidebar a > :not(canvas) { position: relative; z-index: 1; }
 .sidebar a:hover { color: var(--text); }
