@@ -66,7 +66,12 @@ function syncSidebarSubsections() {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = `#${h2.id}`;
-    a.textContent = h2.textContent.trim();
+    const label = document.createElement("span");
+    label.className = "nav-sub-label";
+    label.textContent = (h2.querySelector("a")?.textContent ?? h2.textContent).trim();
+    a.append(label);
+    const chip = h2.querySelector(".ver-chip");
+    if (chip) a.append(chip.cloneNode(true));
     li.append(a);
     sub.append(li);
   }

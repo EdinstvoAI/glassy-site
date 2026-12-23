@@ -7,7 +7,7 @@
   Content
 </edinstvo-glass></pre>
 <p>At grazing bevel angles, the shader blends in a sharper backdrop sample so the glass edge stays crisp even on frosted surfaces. If the glass only blurs, check that it is rendering in WebGL2 (<code>data-engine="webgl"</code>) over a backdrop with visible detail.</p>
-<h2>7-tap spectral dispersion &amp; caustics</h2>
+<h2 data-since="1.2.0">7-tap spectral dispersion &amp; caustics</h2>
 <table>
   <tr><th>Mode</th><th>Behavior</th></tr>
   <tr><td><code>artistic</code></td><td>Default. Splits RGB along the refracted ray and grows toward the edge; automatically upgrades to a 7-tap spectral integration pass with warm inner-bevel caustics when spread reaches ≥ 0.2 px.</td></tr>
@@ -18,7 +18,7 @@
   reflection="1" dispersion-mode="physical" dispersion="0.5" frost="0.1">
   Content
 </edinstvo-glass></pre>
-<h2>Contour-hugging SDF drop shadows</h2>
+<h2 data-since="1.2.0">Contour-hugging SDF drop shadows</h2>
 <p>Instead of a rectangular CSS <code>box-shadow</code>, v1.2.0 renders a dual-layer drop shadow directly in the fragment shader from the exact signed distance field (<code>shadow</code>, range <code>0–1</code>, default <code>0.22</code>). That means shadows hug asymmetric corners, ellipses, superellipses, custom SVG paths and merged liquid bridges seamlessly.</p>
 <h2>Index, Fresnel reflection &amp; limits</h2>
 <p><code>ior</code> sets the refractive index (<code>1–2.4</code>, default <code>1.5</code>; <code>1</code> matches air with zero bend). <code>stroke-thickness</code> (<code>0–8</code> px, default <code>1</code>) controls the rim line independently of <code>thickness</code>. When <code>reflection</code> is enabled, unpolarized dielectric Fresnel equations mix transmitted and reflected rays from the backdrop, with <code>frost</code> controlling reflection roughness.</p>

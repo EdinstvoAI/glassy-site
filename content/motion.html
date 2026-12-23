@@ -4,7 +4,7 @@
   <edinstvo-glass class="dot" data-drag jelly="0" morph="0" press="0" glow="0" pull="0"></edinstvo-glass>
 </div>
 <p>Drag and press both droplets: the left one has full liquid wobble, rubber-band <code>pull="0.8"</code> and <code>tempo="quick"</code>; the right one is completely still.</p>
-<h2>Settings (v1.2.0)</h2>
+<h2 data-since="1.2.0" data-kind="updated">Settings</h2>
 <table>
   <tr><th>Attribute</th><th>Range</th><th>Default</th><th>What it does</th></tr>
   <tr><td><code>morph</code></td><td>0 to 1</td><td>0.6</td><td>Spring softness when resizing or repositioning. <code>0</code> snaps immediately</td></tr>
@@ -15,7 +15,7 @@
   <tr><td><code>follow</code></td><td>0 to 1</td><td>0.5</td><td>How far the highlight chases the cursor</td></tr>
   <tr><td><code>tempo</code></td><td>default | quick</td><td>default</td><td>Analytical spring speed preset per element (new in v1.2.0)</td></tr>
 </table>
-<h2>Global tempo</h2>
+<h2 data-since="1.2.0">Global tempo</h2>
 <p>Set <code>tempo="quick"</code> on snappy controls like tabs or sliders, or change the default tempo for the whole page:</p>
 <pre data-code="js">import { setMotionTempo, getMotionTempo } from "@edinstvo/glass";
 

@@ -12,7 +12,7 @@
   <edinstvo-glass tint="#38bdf8"></edinstvo-glass>
   <edinstvo-glass merge="0"></edinstvo-glass>
 </edinstvo-glass-group></pre>
-<h2>Reach &amp; per-child blending</h2>
+<h2 data-since="1.2.0">Reach &amp; per-child blending</h2>
 <p><code>merge</code> sets the smooth-union radius in CSS pixels from <code>0</code> to <code>64</code>. Setting <code>merge</code> on the group enables it for every child; adding <code>merge="0"</code> on a child opts it out while still inheriting the group’s material.</p>
 <p>Each merged child keeps its own <code>tint</code>, interactive press-glow and shape contour (circles, pills, superellipses or SVG paths), while shared optical parameters like <code>frost</code>, <code>refraction</code> and <code>shadow</code> are configured on the parent group.</p>
 <aside class="note"><p>Only pieces inside the same <code>&lt;edinstvo-glass-group&gt;</code> can merge, up to 64 shapes per group. Unmerged children can override their own material independently.</p></aside>

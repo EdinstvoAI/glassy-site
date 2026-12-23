@@ -6,12 +6,18 @@ const github = "https://github.com/EdinstvoAI/edinstvo-glass";
 const localEngine = "../edinstvo-glass";
 const engineSource = process.env.GLASS_SOURCE ?? (existsSync(join(localEngine, "dist/index.js")) ? localEngine : "node_modules/@edinstvo/glass");
 const version = JSON.parse(readFileSync(join(engineSource, "package.json"), "utf8")).version;
+const [curMajor, curMinor] = version.split(".").map(Number);
+const isActiveSince = (since) => {
+  if (!since) return false;
+  const [maj, min] = String(since).split(".").map(Number);
+  return maj === curMajor && min === curMinor;
+};
 
 const nav = [
-  ["Getting started", [["", "Introduction"], ["installation", "Installation"], ["first", "Your first glass"], ["frameworks", "Frameworks"], ["ai", "AI & Agents"]]],
-  ["Interactive", [["examples", "Examples"], ["playground", "Playground"], ["performance", "Load test"]]],
-  ["Architecture", [["how", "How glass works"], ["web-components", "Web components"], ["backdrop", "Backdrop"], ["layers", "Layers"]]],
-  ["Optics & Physics", [["material", "Material"], ["optics", "Optics"], ["lighting", "Lighting"], ["geometry", "Geometry"], ["motion", "Motion"], ["merge", "Merge"], ["adaptation", "Adaptation"]]],
+  ["Getting started", [["", "Introduction"], ["installation", "Installation"], ["first", "Your first glass"], ["frameworks", "Frameworks"], ["ai", "AI & Agents", { since: "1.2.0", kind: "new" }]]],
+  ["Interactive", [["examples", "Examples", { since: "1.2.0", kind: "new" }], ["playground", "Playground"], ["performance", "Load test"]]],
+  ["Architecture", [["how", "How glass works"], ["web-components", "Web components"], ["backdrop", "Backdrop", { since: "1.2.0", kind: "updated" }], ["layers", "Layers"]]],
+  ["Optics & Physics", [["material", "Material"], ["optics", "Optics", { since: "1.2.0", kind: "updated" }], ["lighting", "Lighting"], ["geometry", "Geometry", { since: "1.2.0", kind: "updated" }], ["motion", "Motion", { since: "1.2.0", kind: "updated" }], ["merge", "Merge", { since: "1.2.0", kind: "updated" }], ["adaptation", "Adaptation"]]],
   ["Guides", [["text-on-glass", "Text on glass"], ["text-behind-glass", "Text behind glass"], ["gradients", "CSS gradients"], ["cross-origin", "Images from other domains"], ["figma", "Figma"]]],
   ["Reference", [["reference", "API"]]],
 ];
@@ -26,11 +32,19 @@ const icons = {
   Reference: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14"/>',
 };
 const icon = (group) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[group]}</svg>`;
-const pages = nav.flatMap(([group, items]) => items.map(([slug, title]) => ({ group, slug, title })));
+const pages = nav.flatMap(([group, items]) => items.map(([slug, title, meta]) => ({ group, slug, title, meta })));
 let lang = "en";
 const t = (text) => (lang === "ru" ? ru.ui[text] ?? text : text);
 const home = (language) => `${base}${language === "ru" ? "/ru" : ""}/docs`;
 const href = (slug, language = lang) => `${home(language)}/${slug ? `${slug}/` : ""}`;
+function versionChip(since, kind = "new") {
+  if (!isActiveSince(since)) return "";
+  const label = escape(String(since));
+  const title = lang === "ru"
+    ? (kind === "updated" ? `Обновлено в v${label}` : `Новое в v${label}`)
+    : (kind === "updated" ? `Updated in v${label}` : `New in v${label}`);
+  return `<span class="ver-chip${kind === "updated" ? " is-updated" : " is-new"}" data-since="${label}" title="${title}">${label}</span>`;
+}
 
 function translate(slug, raw) {
   if (lang === "en") return raw;
@@ -114,12 +128,15 @@ function render(page, index) {
   const body = raw
     .replace(/<pre data-code="(\w+)">([\s\S]*?)<\/pre>/g, (_, language, code) => `<div class="code" data-language="${language}"><button class="copy" type="button">${t("Copy")}</button><pre><code data-language="${language}">${highlight(code.trim())}</code></pre></div>`)
     .replace(/href="([a-z][a-z-]*)\/"/g, (_, slug) => `href="${href(slug)}"`)
-    .replace(/<h2>(.*?)<\/h2>/g, (_, text) => {
-      const id = anchor(text);
-      toc.push([id, plain(text)]);
-      return `<h2 id="${id}"><a href="#${id}">${text}</a></h2>`;
+    .replace(/<h2(?:\s+data-since="([^"]+)")?(?:\s+data-kind="([^"]+)")?>([\s\S]*?)<\/h2>/g, (_, since, kind, text) => {
+      const cleanText = text.replace(/\s*\(v\d+\.\d+(?:\.\d+)?\)\s*$/i, "").trim();
+      const id = anchor(cleanText);
+      const activeSince = since && isActiveSince(since) ? since : null;
+      const chip = activeSince ? versionChip(activeSince, kind || "new") : "";
+      toc.push([id, plain(cleanText), activeSince, kind || "new"]);
+      return `<h2 id="${id}"${activeSince ? ` data-since="${escape(activeSince)}"` : ""}><a href="#${id}">${cleanText}</a>${chip}</h2>`;
     });
-  const sidebar = nav.map(([group, items]) => `<section class="nav-group"><h2 class="nav-caption">${icon(group)}<span>${t(group)}</span></h2><ul>${items.map(([slug, title]) => `<li><a href="${href(slug)}"${slug === page.slug ? ' aria-current="page"' : ""}><span>${t(title)}</span></a></li>`).join("")}</ul></section>`).join("");
+  const sidebar = nav.map(([group, items]) => `<section class="nav-group"><h2 class="nav-caption">${icon(group)}<span>${t(group)}</span></h2><ul>${items.map(([slug, title, meta]) => `<li><a href="${href(slug)}"${slug === page.slug ? ' aria-current="page"' : ""}><span class="nav-label">${t(title)}</span>${meta ? versionChip(meta.since, meta.kind) : ""}</a></li>`).join("")}</ul></section>`).join("");
   const links = [[github, "GitHub"], ["https://www.npmjs.com/package/@edinstvo/glass", "npm"], [`${base}/llms.txt`, "llms.txt"]];
   const prev = pages[index - 1];
   const next = pages[index + 1];
@@ -208,7 +225,7 @@ ${themeBoot}
     </footer>
   </main>
   <aside class="toc">
-    ${toc.length ? `<p>${t("On this page")}</p><ul class="toc-list">${toc.map(([id, text]) => `<li><a href="#${id}">${text}</a></li>`).join("")}</ul>` : ""}
+    ${toc.length ? `<p>${t("On this page")}</p><ul class="toc-list">${toc.map(([id, text, since, kind]) => `<li><a href="#${id}"><span>${text}</span>${since ? versionChip(since, kind) : ""}</a></li>`).join("")}</ul>` : ""}
     <button class="back-to-top" type="button">↑ ${t("Back to top")}</button>
     <div class="toc-card">
       <p>${t("Links")}</p>
@@ -416,7 +433,7 @@ for (lang of ["en", "ru"]) {
     writeFileSync(file, render(page, index));
     const raw = translate(page.slug, readFileSync(`content/${page.slug || "index"}.html`, "utf8"));
     search.push({ title: t(page.title), url: href(page.slug), text: plain(raw) });
-    for (const [, heading] of raw.matchAll(/<h2>(.*?)<\/h2>/g)) search.push({ title: `${t(page.title)} › ${plain(heading)}`, url: `${href(page.slug)}#${anchor(heading)}`, text: "" });
+    for (const [, heading] of raw.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)) search.push({ title: `${t(page.title)} › ${plain(heading)}`, url: `${href(page.slug)}#${anchor(heading)}`, text: "" });
   });
   writeFileSync(`${root}/search.json`, JSON.stringify(search));
 }
@@ -424,7 +441,7 @@ writeFileSync("dist/404.html", readFileSync("dist/docs/index.html"));
 lang = "en";
 const asText = (html) => html
   .replace(/<div class="(stage|lights|readout)[\s\S]*?<\/div>\n/g, "")
-  .replace(/<h2>(.*?)<\/h2>/g, "\n## $1\n")
+  .replace(/<h2[^>]*>(.*?)<\/h2>/g, "\n## $1\n")
   .replace(/<pre data-code="(\w+)">([\s\S]*?)<\/pre>/g, "\n```$1\n$2\n```\n")
   .replace(/<\/t[dh]>\s*<t[dh]>/g, " | ")
   .replace(/<\/?(?!edinstvo|my-glass|style|script)[a-z][^>]*>/g, "")
