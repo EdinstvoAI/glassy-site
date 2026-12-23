@@ -13,16 +13,32 @@ element.material = { ...materialPresets.regular, lightAngle: 35 };
 // Или задать базовый материал для всей страницы
 setSceneMaterial({ ...materialPresets.clear, shadow: 0.25 });</pre>
 <div class="stage" data-stage>
-  <edinstvo-glass class="card" frost="0" transparency="0.99" lift="0" refraction="0.72" depth="18" dispersion="0.35" rim="0.45" shadow="0.28"></edinstvo-glass>
-  <edinstvo-glass class="card" frost="0.22" refraction="0.65" depth="12" shadow="0.22"></edinstvo-glass>
+  <edinstvo-glass class="card" material="clear" dispersion="0.35">Clear</edinstvo-glass>
+  <edinstvo-glass class="card" material="regular">Regular</edinstvo-glass>
 </div>
-<h2>Встроенные пресеты</h2>
-<p>Объект <code>materialPresets</code> содержит два готовых материала для типовых интерфейсов:</p>
+<h2 data-since="1.2.1">Встроенные пресеты и атрибут material</h2>
+<p>Пресет можно задать прямо в HTML через <code>material="regular"</code> или <code>material="clear"</code>, через CSS-переменную <code>--glass-material</code> или в JS через <code>materialPresets</code>:</p>
+<pre data-code="html"><edinstvo-glass material="regular">Навигация</edinstvo-glass>
+<edinstvo-glass material="clear" dispersion="0.35">Контрол поверх фото</edinstvo-glass></pre>
 <table>
   <tr><th>Пресет</th><th>Где использовать</th><th>Особенности</th></tr>
-  <tr><td><code>materialPresets.regular</code></td><td>Навигация, панели, карточки поверх насыщенного UI</td><td>Лёгкая матовость (<code>0.075</code>), сильное преломление кромки (<code>0.88</code>), мягкое отражение (<code>0.18</code>) и автоадаптация <code>adaptation: "full"</code>.</td></tr>
-  <tr><td><code>materialPresets.clear</code></td><td>Контролы поверх фотографий и видео</td><td>Нулевая матовость (<code>0</code>), полная прозрачность (<code>1</code>), чистое преломление (<code>0.96</code>) и яркий блик (<code>0.6</code>).</td></tr>
+  <tr><td><code>regular</code></td><td>Навигация, панели, карточки поверх насыщенного UI</td><td>Лёгкая матовость (<code>0.075</code>), сильное преломление кромки (<code>0.88</code>), мягкое отражение (<code>0.18</code>) и автоадаптация <code>adaptation: "full"</code>.</td></tr>
+  <tr><td><code>clear</code></td><td>Контролы поверх фотографий и видео</td><td>Кристальная чёткость (<code>frost: 0</code>), полная прозрачность (<code>1</code>), чистое преломление (<code>0.96</code>) и яркий блик (<code>0.6</code>).</td></tr>
 </table>
+<h2 data-since="1.2.1">Реактивные CSS-переменные</h2>
+<p>Все переменные <code>--glass-*</code> автоматически реагируют на <code>:hover</code>, <code>:active</code>, <code>:focus</code> и смену <code>class</code> / <code>data-theme</code> на корневом элементе — без единой строчки JavaScript:</p>
+<pre data-code="css">edinstvo-glass.card {
+  --glass-material: regular;
+  --glass-frost: 0.14;
+  --glass-shadow: 0.22;
+}
+edinstvo-glass.card:hover {
+  --glass-frost: 0;
+  --glass-dispersion: 0.35;
+}
+:root[data-theme="dark"] edinstvo-glass.card {
+  --glass-rim: 0.32;
+}</pre>
 <h2 data-since="1.2.0" data-kind="updated">Все параметры материала</h2>
 <table>
   <tr><th>Атрибут</th><th>Диапазон</th><th>По умолчанию</th><th>За что отвечает</th></tr>
@@ -33,7 +49,7 @@ setSceneMaterial({ ...materialPresets.clear, shadow: 0.25 });</pre>
   <tr><td><code>splay</code></td><td>0 – 1</td><td>0</td><td>Растягивает кривизну фаски к центру элемента</td></tr>
   <tr><td><code>dispersion</code></td><td>0 – 1</td><td>0.2</td><td>Хроматическое разложение (7-точечный проход при расхождении ≥ 0.2 px)</td></tr>
   <tr><td><code>dispersion-mode</code></td><td>artistic | physical</td><td>artistic</td><td>Художественный сдвиг вдоль луча или физическое приближение Коши</td></tr>
-  <tr><td><code>frost</code></td><td>0 – 1</td><td>0.18</td><td>Честное 17-точечное гауссово размытие (управляет и шероховатостью отражений)</td></tr>
+  <tr><td><code>frost</code></td><td>0 – 1</td><td>0.18</td><td>Честное 17-точечное гауссово размытие (<code>0</code> остаётся кристально чётким без mip-LOD мыла, даже при <code>adaptation="full"</code>)</td></tr>
   <tr><td><code>transparency</code></td><td>0 – 1</td><td>0.96</td><td>Баланс между преломлённым фоном и оттенком <code>tint</code></td></tr>
   <tr><td><code>tint</code></td><td>CSS-цвет | auto</td><td>auto</td><td>Оттенок стекла. В группах оттенки детей плавно смешиваются на перемычках</td></tr>
   <tr><td><code>shadow</code></td><td>0 – 1</td><td>0.22</td><td>Двухслойная SDF-тень по контуру прямо в фрагментном шейдере</td></tr>

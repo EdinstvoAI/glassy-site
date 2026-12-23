@@ -1,4 +1,4 @@
-<p>Полный справочник <code>@edinstvo/glass</code> v1.2.0 — теги, атрибуты, свойства, методы, CSS-переменные, data-атрибуты состояния и JavaScript-экспорты.</p>
+<p>Полный справочник <code>@edinstvo/glass</code> v1.2.1 — теги, атрибуты, свойства, методы, CSS-переменные, data-атрибуты состояния и JavaScript-экспорты.</p>
 <h2>Три термина для начала</h2>
 <p><i>Атрибут</i> пишется прямо в HTML внутри тега. <i>Свойство</i> задаётся на элементе из JavaScript. <i>Метод</i> — функция элемента, запускающая действие.</p>
 <pre data-code="html"><!-- attribute -->
@@ -32,6 +32,7 @@
 <p>Оптика, формы и физика подробно разобраны в разделах <a href="../material/">Материал</a>, <a href="../optics/">Оптика</a>, <a href="../geometry/">Геометрия</a>, <a href="../lighting/">Свет</a> и <a href="../motion/">Движение</a>. Ниже — атрибуты фона, слоёв и новинок v1.2.0:</p>
 <table>
   <tr><th>Атрибут</th><th>Значения</th><th>Что делает</th></tr>
+  <tr><td><code>material</code></td><td><code>regular</code> | <code>clear</code></td><td>Применяет встроенный пресет материала прямо в HTML (или через <code>--glass-material</code>).</td></tr>
   <tr><td><code>source</code></td><td>CSS-селектор | <code>auto</code></td><td>Источник фона (по умолчанию <code>auto</code> — встроенный Canvas2D DOM-отрисовщик для составного HTML или прямой медиаэлемент).</td></tr>
   <tr><td><code>live</code></td><td>булев</td><td>Перерисовка каждый кадр для непрерывно анимируемого canvas.</td></tr>
   <tr><td><code>appear</code></td><td>булев</td><td>Плавное формирование линзы при появлении на странице.</td></tr>
@@ -41,8 +42,9 @@
   <tr><td><code>curvature</code> / <code>path</code> / <code>view-box</code> / <code>fill-rule</code></td><td>число / SVG-путь / рамка / правило</td><td>Параметры для <code>superellipse</code> и произвольных SVG-контуров.</td></tr>
   <tr><td><code>shadow</code></td><td><code>0</code>–<code>1</code> (по умолчанию <code>0.22</code>)</td><td>Двухслойная SDF-тень по контуру прямо в фрагментном шейдере.</td></tr>
   <tr><td><code>pull</code></td><td><code>0</code>–<code>1</code> (по умолчанию <code>0.35</code>)</td><td>Резиновое растяжение с сохранением объёма при перетаскивании.</td></tr>
+  <tr><td><code>ripple</code></td><td><code>0</code>–<code>1</code> (по умолчанию <code>0</code>)</td><td>Оптическая преломляющая волна от точки нажатия.</td></tr>
   <tr><td><code>dispersion-mode</code></td><td><code>artistic</code> | <code>physical</code></td><td>Художественная 7-точечная дисперсия вдоль луча или физическая модель Коши.</td></tr>
-  <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>режим / <code>0–1</code> / <code>0–1000</code> мс / цвет</td><td>Автоадаптация контраста под фон и расчёт цвета текста <code>--glass-foreground</code>.</td></tr>
+  <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>режим / <code>0–1</code> / <code>0–2000</code> мс / цвет</td><td>Плавная автоадаптация контраста (по умолчанию <code>500 мс</code>) и расчёт цвета текста <code>--glass-foreground</code>.</td></tr>
 </table>
 <h2>Свойства и методы элемента</h2>
 <table>
@@ -62,27 +64,31 @@ glass.source = document.querySelector("video");
 
 await glass.hide();
 glass.remove();</pre>
-<h2>Data-атрибуты состояния</h2>
+<h2 data-since="1.2.1" data-kind="updated">Data-атрибуты состояния</h2>
 <table>
   <tr><th>Атрибут</th><th>Значение</th></tr>
   <tr><td><code>data-engine</code></td><td><code>"webgl"</code> при работе через WebGL2 или <code>"css"</code> в режиме CSS-фолбэка.</td></tr>
   <tr><td><code>data-glass-ready</code></td><td>Выставляется после отрисовки первого кадра WebGL2 (убирает CSS-фолбэк без мигания).</td></tr>
+  <tr><td><code>data-glass-tone</code></td><td>Тон фона под стеклом (<code>"light"</code> или <code>"dark"</code>) при активной адаптации.</td></tr>
   <tr><td><code>data-glass-contrast</code></td><td>Оценка контрастности в режимах <code>contrast</code> и <code>full</code>.</td></tr>
   <tr><td><code>data-glass-adapting</code></td><td>Присутствует во время плавного перехода адаптации (<code>adaptationDuration</code>).</td></tr>
 </table>
-<h2>CSS-переменные</h2>
-<p>Любой параметр материала можно задавать из CSS с префиксом <code>--glass-</code> — удобно для переключения тем:</p>
+<h2 data-since="1.2.1" data-kind="updated">CSS-переменные</h2>
+<p>Любой параметр материала или движения можно задавать реактивно через <code>--glass-</code> — включая <code>:hover</code>, <code>:active</code>, <code>:focus</code> и смену <code>class</code> / <code>data-theme</code>:</p>
 <pre data-code="css">:root {
+  --glass-material: regular;
   --glass-frost: 0.22;
   --glass-shadow: 0.26;
-  --glass-light-color: #fff3e0;
+  --glass-ripple: 0.6;
   --glass-radius: 20px;
 }</pre>
 <table>
   <tr><th>Переменная</th><th>За что отвечает</th></tr>
+  <tr><td><code>--glass-material</code></td><td>Имя встроенного пресета (<code>regular</code> или <code>clear</code>)</td></tr>
+  <tr><td><code>--glass-ripple</code></td><td>Интенсивность оптической волны по клику (<code>0</code>–<code>1</code>)</td></tr>
   <tr><td><code>--glass-radius</code></td><td>Базовый радиус углов (переопределяется обычным <code>border-radius</code>, включая 4 разных угла)</td></tr>
   <tr><td><code>--glass-shadow</code></td><td>Интенсивность SDF-тени в шейдере (или fallback-тени до <code>data-glass-ready</code>)</td></tr>
-  <tr><td><code>--glass-foreground</code></td><td>Вычисленный контрастный цвет текста в режимах <code>contrast</code> и <code>full</code></td></tr>
+  <tr><td><code>--glass-foreground</code> / <code>--glass-ink</code></td><td>Вычисленный контрастный цвет текста и иконок в режимах <code>contrast</code> и <code>full</code></td></tr>
   <tr><td><code>--glass-fallback</code></td><td>Заливка CSS-фолбэка до готовности WebGL2</td></tr>
 </table>
 <h2>Функции и экспорты JavaScript</h2>
