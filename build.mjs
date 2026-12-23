@@ -94,7 +94,7 @@ const plain = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(
 const anchor = (text) => plain(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
 
 const origin = "https://glass.makark.ru";
-const ogImage = `${origin}/bg-nature.jpg`;
+const ogImage = `${origin}/og-image.png`;
 const buildDate = new Date().toISOString().slice(0, 10);
 
 function seoMeta({ title, description, pathEn, pathRu, language, type = "website", jsonLd }) {
@@ -126,8 +126,8 @@ function seoMeta({ title, description, pathEn, pathRu, language, type = "website
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${ogImage}">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${safeTitle}">
 <meta name="twitter:description" content="${desc}">
