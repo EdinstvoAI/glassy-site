@@ -206,7 +206,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 }
 .rs-hero h1 {
   margin: 0;
-  max-width: 560px;
+  max-width: 700px;
   font-size: clamp(26px, 2.8vw, 34px);
   font-weight: 500;
   line-height: 1.12;
