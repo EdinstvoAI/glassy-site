@@ -1,6 +1,6 @@
-const home = document.body.dataset.home;
+const getHome = () => document.body.dataset.home;
 const base = document.body.dataset.base;
-const russian = document.documentElement.lang === "ru";
+const isRussian = () => document.documentElement.lang === "ru";
 let navigation = 0;
 let request;
 let transition;
@@ -136,8 +136,8 @@ async function navigate(url, { pop = false, position = 0 } = {}) {
     main.querySelector(".nav-error")?.remove();
     const notice = document.createElement("p"), retry = document.createElement("a");
     notice.className = "nav-error"; notice.setAttribute("role", "alert");
-    notice.append(russian ? "Не удалось загрузить страницу. " : "Could not load this page. ");
-    retry.href = url.href; retry.textContent = russian ? "Повторить" : "Try again";
+    notice.append(isRussian() ? "Не удалось загрузить страницу. " : "Could not load this page. ");
+    retry.href = url.href; retry.textContent = isRussian() ? "Повторить" : "Try again";
     notice.append(retry); main.prepend(notice);
     console.warn("Documentation navigation failed.", error);
   } finally {
@@ -152,18 +152,18 @@ async function navigate(url, { pop = false, position = 0 } = {}) {
 document.addEventListener("pointerenter", event => {
   if (event.pointerType !== "mouse") return;
   const link = event.target?.closest?.("a[href]");
-  if (!link || link.target || link.hasAttribute("download")) return;
+  if (!link || link.target || link.hasAttribute("download") || link.classList.contains("lang")) return;
   const url = new URL(link.href);
-  if (url.origin !== location.origin || !url.pathname.startsWith(`${home}/`)) return;
+  if (url.origin !== location.origin || !url.pathname.startsWith(`${getHome()}/`)) return;
   if (url.pathname === new URL(displayed).pathname) return;
   prefetchUrl(url.href);
 }, true);
 
 document.addEventListener("click", event => {
   const link = event.target.closest("a[href]");
-  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute("download")) return;
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute("download") || link.classList.contains("lang")) return;
   const url = new URL(link.href);
-  if (url.origin !== location.origin || !url.pathname.startsWith(`${home}/`)) return;
+  if (url.origin !== location.origin || !url.pathname.startsWith(`${getHome()}/`)) return;
   const current = new URL(displayed);
   if (url.pathname === current.pathname && url.search === current.search) {
     if (!url.hash) { event.preventDefault(); dispatchEvent(new Event("docs:close-menu")); scrollTo({ top: 0, behavior: "instant" }); }
@@ -172,8 +172,12 @@ document.addEventListener("click", event => {
   event.preventDefault();
   navigate(url);
 });
+addEventListener("docs:lang", () => {
+  displayed = location.href;
+  prefetchCache.clear();
+});
 addEventListener("popstate", event => {
-  if (!location.pathname.startsWith(`${home}/`)) { location.reload(); return; }
+  if (!location.pathname.startsWith(`${getHome()}/`)) { location.reload(); return; }
   navigate(new URL(location.href), { pop: true, position: event.state?.docScroll ?? 0 });
 });
 addEventListener("pagehide", saveScroll);
