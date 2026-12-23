@@ -12,7 +12,7 @@
   <edinstvo-glass tint="#38bdf8"></edinstvo-glass>
   <edinstvo-glass merge="0"></edinstvo-glass>
 </edinstvo-glass-group></pre>
-<h2>Дальность и смешение оттенков</h2>
+<h2 data-since="1.2.0">Дальность и смешение оттенков</h2>
 <p><code>merge</code> задаёт радиус плавного слияния в CSS-пикселях от <code>0</code> до <code>64</code>. Если указать <code>merge</code> на группе, оно заработает для всех детей; <code>merge="0"</code> на конкретном элементе исключает его из слияния.</p>
 <p>У каждой сливающейся капли сохраняются свой <code>tint</code>, свечение при нажатии и форма контура (круг, капсула, суперэллипс или SVG-путь), а общие оптические параметры вроде <code>frost</code>, <code>refraction</code> и <code>shadow</code> задаются на родительской группе.</p>
 <aside class="note"><p>Сливаться могут только элементы внутри одной <code>&lt;edinstvo-glass-group&gt;</code> — до 64 фигур в группе. Неслитые дети могут полностью переопределять собственный материал.</p></aside>

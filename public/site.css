@@ -269,15 +269,23 @@ header {
 .sidebar .nav-sub a {
   min-height: 26px;
   padding: 3px 8px;
+  gap: 6px;
   font-size: 12px;
   color: var(--muted);
 }
 .sidebar .nav-sub a:hover { color: var(--text); }
+.sidebar .nav-label,
+.sidebar .nav-sub-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .sidebar li + li { margin-top: 2px; }
 .sidebar li a {
   position: relative;
   display: flex;
   align-items: center;
+  gap: 8px;
   min-height: 32px;
   padding: 6px 12px;
   border: 1px solid transparent;
@@ -286,6 +294,49 @@ header {
   text-decoration: none;
   font-weight: 450;
   font-size: 13px;
+}
+
+.ver-chip {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 6px;
+  border-radius: 999px;
+  font: 500 9.5px/1.1 var(--font-mono);
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  user-select: none;
+}
+.ver-chip.is-new {
+  color: #4ade80;
+  background: rgba(34, 197, 94, .12);
+  border: 1px solid rgba(34, 197, 94, .26);
+}
+.ver-chip.is-updated {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, .13);
+  border: 1px solid rgba(59, 130, 246, .28);
+}
+:root[data-theme="light"] .ver-chip.is-new {
+  color: #15803d;
+  background: rgba(22, 163, 74, .1);
+  border-color: rgba(22, 163, 74, .24);
+}
+:root[data-theme="light"] .ver-chip.is-updated {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, .1);
+  border-color: rgba(37, 99, 235, .24);
+}
+.sidebar .nav-sub .ver-chip,
+.toc-list .ver-chip {
+  font-size: 9px;
+  padding: 2px 5px;
+}
+h2 .ver-chip {
+  margin-left: 0;
+  font-size: 10.5px;
+  padding: 3.5px 8px;
 }
 .sidebar a > :not(canvas) { position: relative; z-index: 1; }
 .sidebar a:hover { color: var(--text); }
@@ -369,6 +420,10 @@ h1 {
   color: var(--text);
 }
 h2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   margin: 44px 0 14px;
   font-family: var(--font-sans);
   font-size: 21px;
@@ -551,7 +606,9 @@ main footer small { display: block; margin-bottom: 4px; font-weight: 400; font-s
 .toc p { margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--text); }
 .toc-list { border-left: 1px solid var(--line); }
 .toc-list a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 5px 0 5px 14px;
   margin-left: -1px;
   border-left: 1.5px solid transparent;
@@ -561,6 +618,7 @@ main footer small { display: block; margin-bottom: 4px; font-weight: 400; font-s
   line-height: 1.45;
   transition: color .18s, border-color .18s;
 }
+.toc-list a > span:first-child { min-width: 0; }
 .toc-list a:hover { color: var(--text); }
 .toc-list a.here { color: var(--text); font-weight: 550; border-left-color: var(--text); }
 
