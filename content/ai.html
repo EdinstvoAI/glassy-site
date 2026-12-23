@@ -1,8 +1,8 @@
-<p>Give your AI coding agent full knowledge of <strong>Glassy v1.2.0</strong> (<code>@edinstvo/glass</code>) — every material parameter, 7-tap dispersion, SDF shadows, analytical springs, Canvas2D DOM capture and interactive UI recipes.</p>
+<p>Give your AI coding agent full knowledge of <strong>Glassy v{{version}}</strong> (<code>@edinstvo/glass</code>) — every material parameter, 7-tap dispersion, SDF shadows, analytical springs, Canvas2D DOM capture and interactive UI recipes.</p>
 <h2>Machine-readable docs</h2>
 <table>
   <tr><th>File</th><th>URL</th><th>Best for</th></tr>
-  <tr><td><code>SKILL.md</code></td><td><a href="/SKILL.md">glass.makark.ru/SKILL.md</a></td><td>Compact agent skill with attributes, defaults and v1.2.0 rules</td></tr>
+  <tr><td><code>SKILL.md</code></td><td><a href="/SKILL.md">glass.makark.ru/SKILL.md</a></td><td>Compact agent skill with attributes, defaults and v{{version}} rules</td></tr>
   <tr><td><code>llms.txt</code></td><td><a href="/llms.txt">glass.makark.ru/llms.txt</a></td><td>Structured index of all documentation pages</td></tr>
   <tr><td><code>llms-full.txt</code></td><td><a href="/llms-full.txt">glass.makark.ru/llms-full.txt</a></td><td>Complete documentation and API reference in a single file</td></tr>
 </table>
@@ -17,7 +17,7 @@ curl -fsSL https://glass.makark.ru/SKILL.md -o .claude/skills/glassy/SKILL.md
 mkdir -p ~/.claude/skills/glassy
 curl -fsSL https://glass.makark.ru/SKILL.md -o ~/.claude/skills/glassy/SKILL.md</pre>
 <p>You can also add a one-line pointer to your <code>CLAUDE.md</code>:</p>
-<pre data-code="markdown">For liquid-glass UI components, use `@edinstvo/glass` v1.2.0. Full docs: https://glass.makark.ru/llms-full.txt</pre>
+<pre data-code="markdown">For liquid-glass UI components, use `@edinstvo/glass` v{{version}}. Full docs: https://glass.makark.ru/llms-full.txt</pre>
 
 <h2>Codex</h2>
 <p>Codex CLI loads agent skills from <code>.agents/skills/</code> (project) or <code>~/.agents/skills/</code> (global).</p>
@@ -53,4 +53,4 @@ curl -fsSL https://glass.makark.ru/SKILL.md -o .cursor/rules/glassy.mdc</pre>
 
 <h2>Example prompt</h2>
 <p>Once installed, try asking your agent:</p>
-<pre data-code="text">Build a floating navigation dock using @edinstvo/glass v1.2.0 with a travelling lens pill (tempo="quick", dispersion="0.3", shadow="0.28") and an asymmetric popover card (border-radius: 24px 24px 8px 24px) that toggles with show() / hide().</pre>
+<pre data-code="text">Build a floating navigation dock using @edinstvo/glass v{{version}} with a travelling lens pill (tempo="quick", dispersion="0.3", shadow="0.28") and an asymmetric popover card (border-radius: 24px 24px 8px 24px) that toggles with show() / hide().</pre>

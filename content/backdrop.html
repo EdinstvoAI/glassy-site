@@ -1,6 +1,6 @@
-<p>WebGL cannot read rendered page pixels directly, so Glassy builds a GPU backdrop texture for what sits behind each surface. Since <strong>v1.2.0</strong>, this happens automatically even for complex composite HTML.</p>
+<p>WebGL cannot read rendered page pixels directly, so Glassy builds a GPU backdrop texture for what sits behind each surface. Since <strong>v{{version}}</strong>, this happens automatically even for complex composite HTML.</p>
 <h2 data-since="1.2.0">Automatic capture (Canvas2D DOM painter)</h2>
-<p>With the default <code>source="auto"</code>, Glassy first checks for a direct media element (<code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code>). When the glass sits over ordinary HTML — cards, grids, typography, gradients or mixed layers — v1.2.0 runs its built-in zero-dependency <strong>Canvas2D DOM painter</strong>.</p>
+<p>With the default <code>source="auto"</code>, Glassy first checks for a direct media element (<code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code>). When the glass sits over ordinary HTML — cards, grids, typography, gradients or mixed layers — v{{version}} runs its built-in zero-dependency <strong>Canvas2D DOM painter</strong>.</p>
 <ul>
   <li>Supports linear, radial and conic CSS gradients, per-corner <code>border-radius</code>, borders, <code>clip-path</code>, wrapped text via <code>Range.getClientRects()</code>, images, canvases, videos and inline <code>&lt;svg&gt;</code>.</li>
   <li>Uses region culling (only paints the visible area under the glass), LRU canvas pooling and partial <code>texSubImage2D</code> GPU uploads to stay fast.</li>

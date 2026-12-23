@@ -64,9 +64,9 @@ function versionChip(since, kind = "new") {
 }
 
 function translate(slug, raw) {
-  if (lang === "en") return raw;
+  if (lang === "en") return raw.replaceAll("{{version}}", version);
   const standalone = `content/ru/${slug || "index"}.html`;
-  if (existsSync(standalone)) return readFileSync(standalone, "utf8");
+  if (existsSync(standalone)) return readFileSync(standalone, "utf8").replaceAll("{{version}}", version);
   const strings = [...ru[slug || "index"]];
   const pattern = /<(p|h2|th|b|span)>(.*?)<\/\1>|<td>(?!<code>)(.*?)<\/td>/g;
   const result = raw.replace(pattern, (match, tag, inner, cell) => {
@@ -76,7 +76,7 @@ function translate(slug, raw) {
     return tag ? `<${tag}>${next}</${tag}>` : `<td>${next}</td>`;
   });
   if (strings.length) throw new Error(`ru.json has extra strings for ${slug}: ${strings[0]}`);
-  return result.replace(/>(Get started|Open the playground)</g, (_, text) => `>${t(text)}<`);
+  return result.replace(/>(Get started|Open the playground)</g, (_, text) => `>${t(text)}<`).replaceAll("{{version}}", version);
 }
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function highlight(text) {
@@ -460,6 +460,7 @@ for (lang of ["en", "ru"]) {
 writeFileSync("dist/404.html", readFileSync("dist/docs/index.html"));
 lang = "en";
 const asText = (html) => html
+  .replaceAll("{{version}}", version)
   .replace(/<div class="(stage|lights|readout)[\s\S]*?<\/div>\n/g, "")
   .replace(/<h2[^>]*>(.*?)<\/h2>/g, "\n## $1\n")
   .replace(/<pre data-code="(\w+)">([\s\S]*?)<\/pre>/g, "\n```$1\n$2\n```\n")
