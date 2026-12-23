@@ -127,7 +127,7 @@ function seoMeta({ title, description, pathEn, pathRu, language, type = "website
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="690">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${safeTitle}">
 <meta name="twitter:description" content="${desc}">
