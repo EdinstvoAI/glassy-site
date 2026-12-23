@@ -1,0 +1,90 @@
+<p>Полный архив версий <code>@edinstvo/glass</code> — все улучшения оптики, физики и API от <code>v1.0.0</code> до <code>v{{version}}</code>. Любую версию из архива можно поставить командой <code>npm i @edinstvo/glass@&lt;версия&gt;</code>.</p>
+
+<h2 data-since="1.2.1">v1.2.1</h2>
+<div class="release-meta">
+  <span class="release-date">23 дек 2026</span>
+  <span class="release-tag is-latest">Актуальная</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.1">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.1">GitHub ↗</a>
+</div>
+<ul>
+  <li><strong>HTML-атрибут <code>material</code>:</strong> встроенные пресеты прямо в разметке через <code>material="regular"</code> или <code>material="clear"</code> (и CSS-переменную <code>--glass-material</code>).</li>
+  <li><strong>Оптическая волна по клику (<code>ripple</code>):</strong> преломляющая волна от точки нажатия через <code>ripple</code> / <code>--glass-ripple</code> с учётом <code>prefers-reduced-motion</code>.</li>
+  <li><strong>Реактивные CSS-переменные <code>--glass-*</code>:</strong> автоматическое обновление шейдера при <code>:hover</code>, <code>:active</code>, <code>:focus</code> и смене <code>class</code> / <code>data-theme</code> на корневом элементе.</li>
+  <li><strong>Авто-тон и плавная адаптация:</strong> <code>data-glass-tone="light" | "dark"</code> и <code>--glass-ink</code>, дефолт <code>adaptationDuration</code> увеличен до <code>500 мс</code> (диапазон до <code>2000 мс</code>), плавная интерполяция яркости, 8-й перцентиль контраста и шаг сэмплинга <code>80 мс</code>.</li>
+  <li><strong>Кристально чёткий <code>frost="0"</code> и мягкий контур:</strong> убрано принудительное замыливание mip-LOD при нулевой матовости (даже при <code>adaptation="full"</code>), смягчён внешний ободок на неосвещённой стороне.</li>
+  <li><strong>Динамические медиа и чистый <code>disconnect()</code>:</strong> авто-реакция <code>&lt;video&gt;</code> на <code>play</code>/<code>pause</code>/<code>seeked</code>/<code>ended</code> и смена <code>&lt;img&gt;.src</code>; исправлено залипание нажатия при ПКМ/<code>blur</code>, полное освобождение наблюдателей, таймеров и GPU-текстур.</li>
+</ul>
+
+<h2 data-since="1.2.0">v1.2.0</h2>
+<div class="release-meta">
+  <span class="release-date">22 дек 2026</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.0">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.0">GitHub ↗</a>
+</div>
+<ul>
+  <li><strong>Canvas2D DOM-отрисовщик:</strong> замена <code>SVG &lt;foreignObject&gt;</code> на быстрый Canvas2D-движок без зависимостей (градиенты, 4 угла, рамки, <code>clip-path</code>, перенос текста, медиа, inline SVG, LRU-пул канвасов и <code>texSubImage2D</code>).</li>
+  <li><strong>Составной HTML при <code>source="auto"</code>:</strong> автоматический захват обычной HTML-вёрстки за стеклом.</li>
+  <li><strong>4 индивидуальных радиуса углов:</strong> полная поддержка асимметричного CSS <code>border-radius</code> (<code>vec4 uRadii</code>).</li>
+  <li><strong>SDF-тени по контуру:</strong> двухслойные тени (<code>shadow</code>, по умолчанию <code>0.22</code>) прямо в фрагментном шейдере для любых форм и слитых групп.</li>
+  <li><strong>7-точечная дисперсия и каустики:</strong> спектральное разложение с мягкими тёплыми каустиками на внутренней фаске.</li>
+  <li><strong>Смешение оттенков при слиянии:</strong> капли в <code>&lt;edinstvo-glass-group&gt;</code> плавно смешивают <code>tint</code> и свечение нажатия на перемычке.</li>
+  <li><strong>Аналитические пружины 60/120 Гц:</strong> точные осцилляторы без зависимости от частоты экрана, противофазное «желе», резиновое натяжение <code>pull</code> и темп <code>tempo="quick"</code> / <code>setMotionTempo()</code>.</li>
+  <li><strong>Старт без мигания:</strong> CSS-фолбэк держится до первого кадра WebGL2 (<code>data-glass-ready</code>), автовосстановление после потери контекста.</li>
+</ul>
+
+<h2>v1.1.6</h2>
+<div class="release-meta">
+  <span class="release-date">18 ноя 2026</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.1.6">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.1.6">GitHub ↗</a>
+</div>
+<ul>
+  <li>Обновлён базовый материал: более чистая и толстая линза (<code>thickness: 18</code>, <code>depth: 12</code>, <code>refraction: 0.65</code>, <code>transparency: 0.96</code>, <code>frost: 0.18</code>, <code>glint: 0.35</code>).</li>
+  <li>Направленные блики рассчитываются по нормали поверхности и полувектору света/камеры.</li>
+  <li>Отражения окружения проецируются вдоль отражённого луча с шероховатостью от <code>frost</code>.</li>
+</ul>
+
+<h2>v1.1.5</h2>
+<div class="release-meta">
+  <span class="release-date">11 ноя 2026</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.1.5">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.1.5">GitHub ↗</a>
+</div>
+<ul>
+  <li>Сохранено более выраженное смещение фона у изогнутой кромки и восстановлена чёткость краёв на матовом стекле.</li>
+  <li>Художественная дисперсия привязана напрямую к преломлённому лучу.</li>
+</ul>
+
+<h2>v1.1.4</h2>
+<div class="release-meta">
+  <span class="release-date">11 ноя 2026</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.1.4">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.1.4">GitHub ↗</a>
+</div>
+<ul>
+  <li>Плавные переходы адаптации к фону, включая возврат к ручному материалу.</li>
+  <li>Добавлены формы <code>ellipse</code>, <code>superellipse</code> и произвольный SVG <code>path</code>, параметры <code>thickness</code>, <code>ior</code> и <code>dispersion-mode</code> (<code>artistic</code> | <code>physical</code>).</li>
+  <li>Восстановлено полное ядро гауссова размытия и сохранение нижнего стекла в плотных стопках слоёв.</li>
+</ul>
+
+<h2>v1.1.0 – v1.1.3</h2>
+<div class="release-meta">
+  <span class="release-date">4 ноя 2026</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.1.3">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.1.3">GitHub ↗</a>
+</div>
+<ul>
+  <li>Улучшено преломление по цвету и яркости фона с плавным ограничением.</li>
+  <li>Добавлен глобальный свет сцены (<code>setSceneLight</code>) и управление направленными бликами.</li>
+</ul>
+
+<h2>v1.0.0</h2>
+<div class="release-meta">
+  <span class="release-date">4 ноя 2026</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.0.0">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.0.0">GitHub ↗</a>
+</div>
+<ul>
+  <li>Первый стабильный релиз <code>@edinstvo/glass</code>: веб-компоненты <code>&lt;edinstvo-glass&gt;</code> и <code>&lt;edinstvo-glass-group&gt;</code> на WebGL2 без зависимостей, многослойное преломление, жидкое слияние по SDF, пружинная физика и автоматический CSS-фолбэк на <code>backdrop-filter</code>.</li>
+</ul>

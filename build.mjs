@@ -35,7 +35,7 @@ const nav = [
   ["Architecture", [["how", "How glass works"], ["web-components", "Web components"], ["backdrop", "Backdrop", { since: "1.2.0", kind: "updated" }], ["layers", "Layers"]]],
   ["Optics & Physics", [["material", "Material"], ["optics", "Optics", { since: "1.2.0", kind: "updated" }], ["lighting", "Lighting"], ["geometry", "Geometry", { since: "1.2.0", kind: "updated" }], ["motion", "Motion", { since: "1.2.0", kind: "updated" }], ["merge", "Merge", { since: "1.2.0", kind: "updated" }], ["adaptation", "Adaptation"]]],
   ["Guides", [["text-on-glass", "Text on glass"], ["text-behind-glass", "Text behind glass"], ["gradients", "CSS gradients"], ["cross-origin", "Images from other domains"], ["figma", "Figma"]]],
-  ["Reference", [["reference", "API"]]],
+  ["Reference", [["reference", "API"], ["changelog", "Changelog"]]],
 ];
 
 const ru = JSON.parse(readFileSync("content/ru.json", "utf8"));
@@ -208,7 +208,7 @@ ${themeBoot}
   <span class="frame-node right" aria-hidden="true"></span>
   <div class="brand">
   <a class="logo" href="${landingHref()}"><img class="logo-dark" src="${base}/logo.png" alt="Glassy" width="94" height="34"><img class="logo-light" src="${base}/logo-light.png" alt="Glassy" width="94" height="34"></a>
-  <span class="version"><span>v${version}</span></span>
+  <a class="version" href="${href("changelog")}" title="${t("Changelog")}"><span>v${version}</span></a>
   </div>
   <button class="search-open" type="button" aria-label="${t("Search")}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>${t("Search the docs")}</span><kbd data-search-shortcut>⌘ K</kbd></button>
   <div class="tools">
@@ -257,7 +257,7 @@ ${themeBoot}
   <div>
     <img class="logo-dark" src="${base}/logo.png" alt="Glassy" width="88" height="32"><img class="logo-light" src="${base}/logo-light.png" alt="Glassy" width="88" height="32">
     <p>${t("Docs")}<a href="${href("installation")}">${t("Installation")}</a><a href="${href("playground")}">${t("Playground")}</a><a href="${href("examples")}">${t("Examples")}</a></p>
-    <p>${t("Project")}<a href="${github}">GitHub</a><a href="https://www.npmjs.com/package/@edinstvo/glass">npm</a><a href="${github}/releases">${t("Releases")}</a><a href="${github}/issues">${t("Issues")}</a></p>
+    <p>${t("Project")}<a href="${github}">GitHub</a><a href="https://www.npmjs.com/package/@edinstvo/glass">npm</a><a href="${href("changelog")}">${t("Changelog")}</a><a href="${github}/releases">${t("Releases")}</a><a href="${github}/issues">${t("Issues")}</a></p>
     <small>MIT / Edinstvo</small>
   </div>
 </footer>
