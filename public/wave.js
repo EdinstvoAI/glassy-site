@@ -544,14 +544,30 @@ export async function switchLanguageSmoothly(href, mode = "docs", button = null)
           curLang.href = nxtLang.getAttribute("href");
           curLang.textContent = nxtLang.textContent;
         }
+        const curLogo = document.querySelector(".logo");
+        const nxtLogo = doc.querySelector(".logo");
+        if (curLogo && nxtLogo) curLogo.href = nxtLogo.getAttribute("href");
+        const curVer = document.querySelector(".version");
+        const nxtVer = doc.querySelector(".version");
+        if (curVer && nxtVer) {
+          curVer.href = nxtVer.getAttribute("href");
+          curVer.title = nxtVer.title;
+        }
+        const curNavHeading = document.querySelector(".nav-heading span");
+        const nxtNavHeading = doc.querySelector(".nav-heading span");
+        if (curNavHeading && nxtNavHeading) curNavHeading.textContent = nxtNavHeading.textContent;
         const curSearch = document.querySelector(".search-open span");
         const nxtSearch = doc.querySelector(".search-open span");
         if (curSearch && nxtSearch) curSearch.textContent = nxtSearch.textContent;
+        const curInput = document.querySelector("dialog.search input");
+        const nxtInput = doc.querySelector("dialog.search input");
+        if (curInput && nxtInput) curInput.placeholder = nxtInput.placeholder;
         const newMain = document.querySelector("main");
         if (newMain?.querySelector("[data-stage], [data-playground]")) {
           const b = document.body.dataset.base ?? "";
           import(`${b}/demo.js`).then(m => m.mountDemos?.(newMain)).catch(() => {});
         }
+        dispatchEvent(new Event("docs:lang"));
         dispatchEvent(new Event("docs:route"));
       }
     };

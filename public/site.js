@@ -7,8 +7,8 @@ resumeDocsWave();
 const versionPill = document.querySelector(".version");
 if (versionPill) attachLiquidMetal(versionPill, { idleStatic: true });
 
-const home = document.body.dataset.home;
-const russian = document.documentElement.lang === "ru";
+const getHome = () => document.body.dataset.home;
+const isRussian = () => document.documentElement.lang === "ru";
 const root = document.documentElement;
 
 const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : true);
@@ -24,10 +24,11 @@ document.querySelector(".theme").addEventListener("click", event => {
   });
 });
 
-document.querySelector(".lang")?.addEventListener("click", event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+document.addEventListener("click", event => {
+  const langLink = event.target.closest?.(".lang");
+  if (!langLink || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  switchLanguageSmoothly(event.currentTarget.href, "docs", event.currentTarget);
+  switchLanguageSmoothly(langLink.href, "docs", langLink);
 });
 
 const sidebar = document.querySelector(".sidebar");
@@ -115,7 +116,7 @@ document.addEventListener("click", async (event) => {
     await navigator.clipboard.writeText(text);
     const span = copyPage.querySelector("span");
     const label = span.textContent;
-    span.textContent = russian ? "Скопировано" : "Copied";
+    span.textContent = isRussian() ? "Скопировано" : "Copied";
     setTimeout(() => (span.textContent = label), 1200);
     return;
   }
@@ -123,7 +124,7 @@ document.addEventListener("click", async (event) => {
   if (!button) return;
   await navigator.clipboard.writeText(button.nextElementSibling.textContent);
   const label = button.textContent;
-  button.textContent = russian ? "Скопировано" : "Copied";
+  button.textContent = isRussian() ? "Скопировано" : "Copied";
   setTimeout(() => (button.textContent = label), 1200);
 });
 
@@ -136,8 +137,9 @@ async function open() {
   navigationMenu(false, false);
   dialog.showModal();
   input.select();
-  index ??= await fetch(`${home}/search.json`).then((response) => response.json());
+  index ??= await fetch(`${getHome()}/search.json`).then((response) => response.json());
 }
+addEventListener("docs:lang", () => { index = null; });
 addEventListener("docs:search", async event => {
   await open(); input.value = event.detail ?? ""; input.dispatchEvent(new Event("input"));
 });

@@ -109,10 +109,11 @@ if (mascotIcon && mascotCanvas && mascotImg && !reducedMotion) {
   scheduleBlink();
 }
 
-document.querySelector(".rs-lang")?.addEventListener("click", event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+document.addEventListener("click", event => {
+  const langLink = event.target.closest?.(".rs-lang");
+  if (!langLink || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  switchLanguageSmoothly(event.currentTarget.href, "landing", event.currentTarget);
+  switchLanguageSmoothly(langLink.href, "landing", langLink);
 });
 
 // Copy install command button (delegated so it keeps working after in-place language switch!)
