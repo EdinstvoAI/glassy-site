@@ -9,6 +9,6 @@
     "dev": "node build.mjs && node serve.mjs"
   },
   "dependencies": {
-    "@edinstvo/glass": "^1.1.6"
+    "@edinstvo/glass": "^1.2.0"
   }
 }

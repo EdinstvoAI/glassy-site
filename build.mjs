@@ -186,7 +186,6 @@ ${themeBoot}
   <aside class="sidebar" id="docs-navigation" aria-label="${t("Docs")}">
     <div class="nav-heading"><span>${t("Docs")}</span><button class="tool nav-close" type="button" aria-label="${t("Close")}"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
     <nav>${sidebar}</nav>
-    <a class="sidebar-pill" href="${href("playground")}"><span class="status-dot" aria-hidden="true"></span><span>${t("Playground")}</span><small>v${version} ›</small></a>
   </aside>
   <main>
     <div class="doc-head">
