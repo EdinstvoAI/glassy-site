@@ -46,6 +46,7 @@ function navigationMenu(open, focus = true) {
   menu.setAttribute("aria-expanded", String(menuOpen));
   for (const element of document.querySelectorAll("header, main, .toc, footer.site")) element.inert = menuOpen;
   if (focus) (menuOpen ? document.querySelector(".nav-close") : menu).focus();
+  if (menuOpen) revealCurrent();
 }
 menu.addEventListener("click", () => navigationMenu(true));
 document.querySelector(".nav-close").addEventListener("click", () => navigationMenu(false));
@@ -81,9 +82,10 @@ function revealCurrent() {
   syncSidebarSubsections();
   const active = sidebar.querySelector("a[aria-current]");
   if (!active) return;
-  const item = active.getBoundingClientRect(), frame = sidebar.getBoundingClientRect();
-  if (item.top < frame.top + 16) sidebar.scrollTop += item.top - frame.top - 16;
-  else if (item.bottom > frame.bottom - 16) sidebar.scrollTop += item.bottom - frame.bottom + 16;
+  const scroller = narrow.matches ? (sidebar.querySelector("nav") ?? sidebar) : sidebar;
+  const item = active.getBoundingClientRect(), frame = scroller.getBoundingClientRect();
+  if (item.top < frame.top + 16) scroller.scrollTop += item.top - frame.top - 16;
+  else if (item.bottom > frame.bottom - 16) scroller.scrollTop += item.bottom - frame.bottom + 16;
 }
 addEventListener("docs:route", revealCurrent);
 addEventListener("pagehide", () => { try { sessionStorage.setItem("glass-docs-nav-scroll", sidebar.scrollTop); } catch {} });
