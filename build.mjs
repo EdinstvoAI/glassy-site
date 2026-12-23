@@ -6,11 +6,27 @@ const github = "https://github.com/EdinstvoAI/edinstvo-glass";
 const localEngine = "../edinstvo-glass";
 const engineSource = process.env.GLASS_SOURCE ?? (existsSync(join(localEngine, "dist/index.js")) ? localEngine : "node_modules/@edinstvo/glass");
 const version = JSON.parse(readFileSync(join(engineSource, "package.json"), "utf8")).version;
-const [curMajor, curMinor] = version.split(".").map(Number);
+const parseVer = (v) => String(v).split(".").map((n) => Number(n) || 0);
+const [curMajor, curMinor] = parseVer(version);
 const isActiveSince = (since) => {
   if (!since) return false;
-  const [maj, min] = String(since).split(".").map(Number);
+  const [maj, min] = parseVer(since);
   return maj === curMajor && min === curMinor;
+};
+const compareVer = (a, b) => {
+  const pa = parseVer(a), pb = parseVer(b);
+  for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] - pb[i];
+  return 0;
+};
+const latestActiveSince = (slug, explicitSince) => {
+  const raw = readFileSync(`content/${slug || "index"}.html`, "utf8");
+  const found = [];
+  if (explicitSince && isActiveSince(explicitSince)) found.push(explicitSince);
+  for (const [, v] of raw.matchAll(/data-since="([^"]+)"/g)) {
+    if (isActiveSince(v)) found.push(v);
+  }
+  if (!found.length) return null;
+  return found.sort(compareVer).at(-1);
 };
 
 const nav = [
@@ -33,6 +49,7 @@ const icons = {
 };
 const icon = (group) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[group]}</svg>`;
 const pages = nav.flatMap(([group, items]) => items.map(([slug, title, meta]) => ({ group, slug, title, meta })));
+const pageLatestSince = new Map(pages.map(({ slug, meta }) => [slug, latestActiveSince(slug, meta?.since)]));
 let lang = "en";
 const t = (text) => (lang === "ru" ? ru.ui[text] ?? text : text);
 const home = (language) => `${base}${language === "ru" ? "/ru" : ""}/docs`;
@@ -43,7 +60,7 @@ function versionChip(since, kind = "new") {
   const title = lang === "ru"
     ? (kind === "updated" ? `Обновлено в v${label}` : `Новое в v${label}`)
     : (kind === "updated" ? `Updated in v${label}` : `New in v${label}`);
-  return `<span class="ver-chip${kind === "updated" ? " is-updated" : " is-new"}" data-since="${label}" title="${title}">${label}</span>`;
+  return `<span class="ver-chip" data-since="${label}" title="${title}">${label}</span>`;
 }
 
 function translate(slug, raw) {
@@ -136,7 +153,10 @@ function render(page, index) {
       toc.push([id, plain(cleanText), activeSince, kind || "new"]);
       return `<h2 id="${id}"${activeSince ? ` data-since="${escape(activeSince)}"` : ""}><a href="#${id}">${cleanText}</a>${chip}</h2>`;
     });
-  const sidebar = nav.map(([group, items]) => `<section class="nav-group"><h2 class="nav-caption">${icon(group)}<span>${t(group)}</span></h2><ul>${items.map(([slug, title, meta]) => `<li><a href="${href(slug)}"${slug === page.slug ? ' aria-current="page"' : ""}><span class="nav-label">${t(title)}</span>${meta ? versionChip(meta.since, meta.kind) : ""}</a></li>`).join("")}</ul></section>`).join("");
+  const sidebar = nav.map(([group, items]) => `<section class="nav-group"><h2 class="nav-caption">${icon(group)}<span>${t(group)}</span></h2><ul>${items.map(([slug, title, meta]) => {
+    const badgeSince = pageLatestSince.get(slug);
+    return `<li><a href="${href(slug)}"${slug === page.slug ? ' aria-current="page"' : ""}><span class="nav-label">${t(title)}</span>${badgeSince ? versionChip(badgeSince, meta?.kind || "new") : ""}</a></li>`;
+  }).join("")}</ul></section>`).join("");
   const links = [[github, "GitHub"], ["https://www.npmjs.com/package/@edinstvo/glass", "npm"], [`${base}/llms.txt`, "llms.txt"]];
   const prev = pages[index - 1];
   const next = pages[index + 1];
