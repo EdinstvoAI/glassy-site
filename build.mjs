@@ -35,7 +35,7 @@ const nav = [
   ["Architecture", [["how", "How glass works"], ["web-components", "Web components"], ["backdrop", "Backdrop", { since: "1.2.0", kind: "updated" }], ["layers", "Layers"]]],
   ["Optics & Physics", [["material", "Material"], ["optics", "Optics", { since: "1.2.0", kind: "updated" }], ["lighting", "Lighting"], ["geometry", "Geometry", { since: "1.2.0", kind: "updated" }], ["motion", "Motion", { since: "1.2.0", kind: "updated" }], ["merge", "Merge", { since: "1.2.0", kind: "updated" }], ["adaptation", "Adaptation"]]],
   ["Guides", [["text-on-glass", "Text on glass"], ["text-behind-glass", "Text behind glass"], ["gradients", "CSS gradients"], ["cross-origin", "Images from other domains"], ["figma", "Figma"]]],
-  ["Reference", [["reference", "API"], ["changelog", "Changelog"]]],
+  ["Reference", [["reference", "API"], ["changelog", "Changelog", { since: "1.2.1", kind: "new" }]]],
 ];
 
 const ru = JSON.parse(readFileSync("content/ru.json", "utf8"));
