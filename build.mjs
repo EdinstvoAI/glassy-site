@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } fr
 import { dirname, join } from "node:path";
 
 const base = process.env.BASE ?? "";
-const github = "https://github.com/EdinstvoAI/edinstvo-glass";
+const github = "https://github.com/EdinstvoAI/glassy";
 const localEngine = "../edinstvo-glass";
 const engineSource = process.env.GLASS_SOURCE ?? (existsSync(join(localEngine, "dist/index.js")) ? localEngine : "node_modules/@edinstvo/glass");
 const version = JSON.parse(readFileSync(join(engineSource, "package.json"), "utf8")).version;
@@ -161,7 +161,7 @@ function render(page, index) {
   const prev = pages[index - 1];
   const next = pages[index + 1];
   const firstParagraph = plain(raw.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? "") || (lang === "ru" ? "Настоящее преломляющее стекло на WebGL2 без зависимостей." : "Real refractive liquid glass for the web, powered by WebGL2 with zero dependencies.");
-  const pageTitle = `${t(page.title)} / Edinstvo Glass`;
+  const pageTitle = `${t(page.title)} / Glassy`;
   const pathEn = `/docs/${page.slug ? `${page.slug}/` : ""}`;
   const pathRu = `/ru/docs/${page.slug ? `${page.slug}/` : ""}`;
   const docLd = [
@@ -469,9 +469,9 @@ const asText = (html) => html
   .replace(/\n{3,}/g, "\n\n").trim();
 const site = "https://glass.makark.ru/docs";
 const url = (slug) => `${site}/${slug ? `${slug}/` : ""}`;
-const summary = "Edinstvo Glass is a WebGL web component that draws a glass surface over a page. Package: @edinstvo/glass.";
-writeFileSync("dist/llms.txt", `# Edinstvo Glass\n\n> ${summary}\n\nFull text: https://glass.makark.ru/llms-full.txt\n\n${nav.map(([group, items]) => `## ${group}\n\n${items.map(([slug, title]) => `- [${title}](${url(slug)})`).join("\n")}`).join("\n\n")}\n`);
-writeFileSync("dist/llms-full.txt", `# Edinstvo Glass\n\n> ${summary}\n\n${pages.map((page) => `# ${page.title}\n\nSource: ${url(page.slug)}\n\n${asText(readFileSync(`content/${page.slug || "index"}.html`, "utf8"))}`).join("\n\n")}\n`);
+const summary = "Glassy (@edinstvo/glass) is a zero-dependency WebGL2 web component that draws real refractive liquid glass over a page.";
+writeFileSync("dist/llms.txt", `# Glassy (@edinstvo/glass)\n\n> ${summary}\n\nFull text: https://glass.makark.ru/llms-full.txt\n\n${nav.map(([group, items]) => `## ${group}\n\n${items.map(([slug, title]) => `- [${title}](${url(slug)})`).join("\n")}`).join("\n\n")}\n`);
+writeFileSync("dist/llms-full.txt", `# Glassy (@edinstvo/glass)\n\n> ${summary}\n\n${pages.map((page) => `# ${page.title}\n\nSource: ${url(page.slug)}\n\n${asText(readFileSync(`content/${page.slug || "index"}.html`, "utf8"))}`).join("\n\n")}\n`);
 writeFileSync("dist/index.html", renderLanding("en"));
 writeFileSync("dist/ru/index.html", renderLanding("ru"));
 

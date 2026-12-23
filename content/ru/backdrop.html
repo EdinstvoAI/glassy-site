@@ -12,10 +12,10 @@
 <pre data-code="js">const glass = document.querySelector("edinstvo-glass");
 glass.source = canvas; // принимает также HTMLImageElement, HTMLVideoElement или селектор
 glass.invalidate();    // вызови после перерисовки canvas</pre>
-<h2>Динамический фон</h2>
-<p>Воспроизводимое <code>&lt;video&gt;</code> обновляется само. Если ты рисуешь на <code>&lt;canvas&gt;</code> каждый кадр, вызывай <code>glass.invalidate()</code> после отрисовки или добавь атрибут <code>live</code>:</p>
+<h2 data-since="1.2.1">Динамический фон</h2>
+<p>Источники <code>&lt;video&gt;</code> автоматически реагируют на события <code>play</code>, <code>pause</code>, <code>seeked</code> и <code>ended</code>, а динамическая смена <code>&lt;img&gt;.src</code> переснимает текстуру сразу после загрузки. Если ты рисуешь на <code>&lt;canvas&gt;</code> каждый кадр, вызывай <code>glass.invalidate()</code> или добавь атрибут <code>live</code>:</p>
 <pre data-code="html"><edinstvo-glass source="#animated-canvas" live></edinstvo-glass></pre>
-<aside class="note"><p>Включай <code>live</code> только там, где фон меняется постоянно — в покое стекло вообще не нагружает GPU.</p></aside>
+<aside class="note"><p>Включай <code>live</code> только там, где фон меняется постоянно — в покое стекло не нагружает GPU, а при удалении элемента или смене <code>source</code> все наблюдатели, таймеры, канвасы и GPU-текстуры освобождаются автоматически.</p></aside>
 <h2 data-since="1.2.0">Старт без мигания и восстановление</h2>
 <p>Пока фон загружается или компилируется первый кадр WebGL2, Glassy оставляет видимым CSS-фолбэк на <code>backdrop-filter</code> — элемент не мигает прозрачным. После первого успешного кадра выставляется атрибут <code>data-glass-ready</code> и управление переходит шейдеру.</p>
 <p>Если WebGL отключён или картинка с другого домена не отдала заголовки <a href="../cross-origin/">CORS</a>, элемент работает в режиме <code>data-engine="css"</code>. При смене <code>source</code> на доступный или после восстановления WebGL-контекста поверхность автоматически возвращается в WebGL2.</p>

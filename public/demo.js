@@ -222,14 +222,15 @@ if (playground) {
     fields.set(key, { input, value });
   }
   const choices = [];
-  for (const [key, options] of [["adaptation", ["off", "tint", "contrast", "full"]], ["dispersionMode", ["artistic", "physical"]], ["shape", ["rounded-rect", "circle", "ellipse", "superellipse", "path"]], ["tempo", ["default", "quick"]]]) {
-    if (key === "adaptation" && !engine.setSceneMaterial || key === "shape" && !engine.geometryDefaults || key === "dispersionMode" && !engine.geometryDefaults || key === "tempo" && !engine.setMotionTempo) continue;
+  for (const [key, options] of [["adaptation", ["off", "tint", "contrast", "full"]], ["dispersionMode", ["artistic", "physical"]], ["shape", ["rounded-rect", "circle", "ellipse", "superellipse", "path"]], ["tempo", ["default", "quick"]], ["material", ["custom", "regular", "clear"]]]) {
+    if (key === "adaptation" && !engine.setSceneMaterial || key === "shape" && !engine.geometryDefaults || key === "dispersionMode" && !engine.geometryDefaults || key === "tempo" && !engine.setMotionTempo || key === "material" && !engine.materialPresets) continue;
     const label = document.createElement("label"), input = document.createElement("select");
     label.textContent = name(key); input.setAttribute("aria-label", name(key));
     for (const option of options) input.add(new Option(option, option));
     label.append(input); controls.prepend(label); choices.push({ key, input, options });
     input.addEventListener("change", () => {
-      selected.setAttribute(name(key), input.value);
+      if (key === "material" && input.value === "custom") selected.removeAttribute("material");
+      else selected.setAttribute(name(key), input.value);
       if (key === "shape" && input.value === "path") { selected.setAttribute("path", "M50 0L100 100H0Z"); selected.setAttribute("view-box", "0 0 100 100"); }
       select(selected);
     });

@@ -11,15 +11,14 @@
   <a href="playground/">Открыть песочницу</a>
   <code>npm i @edinstvo/glass</code>
 </div>
-<h2 data-since="1.2.0">Что нового</h2>
+<h2 data-since="1.2.1">Что нового</h2>
 <table>
   <tr><th>Возможность</th><th>Что это даёт</th></tr>
-  <tr><td>Canvas2D DOM-отрисовщик</td><td><code>source="auto"</code> автоматически захватывает составной HTML-фон: градиенты, раздельные радиусы углов, рамки, <code>clip-path</code>, вёрстку текста, картинки, canvas, видео и inline SVG — без костылей с <code>foreignObject</code>.</td></tr>
-  <tr><td>7-точечная спектральная дисперсия</td><td>Улучшенное разложение света с мягкими тёплыми каустиками на внутренней фаске при субпиксельном расхождении.</td></tr>
-  <tr><td>SDF-тени по контуру</td><td>Двухслойные тени (<code>shadow</code>, по умолчанию <code>0.22</code>), которые рисуются прямо в фрагментном шейдере и повторяют любую форму и слитую группу.</td></tr>
-  <tr><td>Смешение оттенков при слиянии</td><td>Капли внутри <code>&lt;edinstvo-glass-group&gt;</code> плавно смешивают собственный <code>tint</code> и свечение нажатия прямо по жидкой перемычке.</td></tr>
-  <tr><td>Аналитические пружины 60/120 Гц</td><td>Точные гармонические осцилляторы, не зависящие от частоты экрана, с «жидким» колебанием, резиновым <code>pull</code> и режимом <code>tempo="quick"</code>.</td></tr>
-  <tr><td>4 радиуса углов и старт без мигания</td><td>Поддержка асимметричного <code>border-radius</code> (<code>24px 24px 8px 24px</code>) и бесшовный переход с CSS-фолбэка через <code>data-glass-ready</code>.</td></tr>
+  <tr><td>HTML-атрибут <code>material</code></td><td>Переключай встроенные пресеты прямо в разметке через <code>material="regular"</code> / <code>material="clear"</code> или CSS <code>--glass-material</code>.</td></tr>
+  <tr><td>Оптическая волна по клику (<code>ripple</code>)</td><td>Преломляющая волна от точки нажатия через <code>ripple="0.8"</code> / <code>--glass-ripple</code> с поддержкой <code>prefers-reduced-motion</code>.</td></tr>
+  <tr><td>Реактивные CSS-переменные <code>--glass-*</code></td><td>Изменение <code>--glass-*</code> в <code>:hover</code>, <code>:active</code>, <code>:focus</code> или при смене <code>class</code> / <code>data-theme</code> обновляет WebGL2-шейдер на лету.</td></tr>
+  <tr><td>Авто-тон и плавная адаптация</td><td>Атрибут <code>data-glass-tone="light" | "dark"</code> и <code>--glass-ink</code>, плавные переходы <code>500 мс</code> (до <code>2000 мс</code>), сэмплинг <code>80 мс</code> и кристальная чёткость при <code>frost="0"</code>.</td></tr>
+  <tr><td>Canvas2D DOM-отрисовщик и оптика</td><td><code>source="auto"</code> захватывает составной HTML автоматически — вместе с 7-точечной дисперсией, SDF-тенями, 4 радиусами углов и аналитическими пружинами 60/120 Гц.</td></tr>
 </table>
 <div class="cards">
   <a href="material/"><b>Материал и оптика</b><span>Преломление, 7-точечная дисперсия, гауссово размытие, SDF-тени и пресеты.</span></a>

@@ -12,10 +12,10 @@
 <pre data-code="js">const glass = document.querySelector("edinstvo-glass");
 glass.source = canvas; // also accepts HTMLImageElement, HTMLVideoElement or selector
 glass.invalidate();    // call after redrawing the canvas</pre>
-<h2>Live &amp; dynamic backdrops</h2>
-<p>A playing <code>&lt;video&gt;</code> updates automatically. For an animated <code>&lt;canvas&gt;</code> or DOM region that changes every frame, either call <code>glass.invalidate()</code> when you draw, or add <code>live</code> to redraw continuously:</p>
+<h2 data-since="1.2.1">Live &amp; dynamic backdrops</h2>
+<p><code>&lt;video&gt;</code> sources automatically react to <code>play</code>, <code>pause</code>, <code>seeked</code> and <code>ended</code> events, and dynamic <code>&lt;img&gt;</code> <code>src</code> swaps recapture automatically once loaded. For an animated <code>&lt;canvas&gt;</code> or DOM region that changes every frame, either call <code>glass.invalidate()</code> when you draw, or add <code>live</code> to redraw continuously:</p>
 <pre data-code="html"><edinstvo-glass source="#animated-canvas" live></edinstvo-glass></pre>
-<aside class="note"><p>Use <code>live</code> only when the backdrop changes continuously — idle surfaces otherwise do zero GPU work.</p></aside>
+<aside class="note"><p>Use <code>live</code> only when the backdrop changes continuously — idle surfaces do zero GPU work, and disconnecting or switching <code>source</code> releases all observers, timers, canvases and GPU textures automatically.</p></aside>
 <h2 data-since="1.2.0">Zero-flash readiness &amp; fallback recovery</h2>
 <p>While the backdrop is loading or the first WebGL2 frame is being compiled, Glassy keeps its CSS <code>backdrop-filter</code> fallback visible so the element never flashes transparent. Once the first WebGL2 frame paints, Glassy sets <code>data-glass-ready</code> on the host and smoothly hands over to the shader.</p>
 <p>If WebGL is unavailable or an image is blocked by <a href="../cross-origin/">CORS</a>, the host switches to <code>data-engine="css"</code>. Updating <code>source</code> to a readable target or recovering from a WebGL context loss automatically restores the WebGL2 surface.</p>

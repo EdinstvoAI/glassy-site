@@ -1,4 +1,4 @@
-<p>Complete reference for <code>@edinstvo/glass</code> v1.2.0 — tags, attributes, properties, methods, CSS custom properties, data attributes and JavaScript exports.</p>
+<p>Complete reference for <code>@edinstvo/glass</code> v1.2.1 — tags, attributes, properties, methods, CSS custom properties, data attributes and JavaScript exports.</p>
 <h2>Three words first</h2>
 <p>An <i>attribute</i> is written in HTML inside the tag. A <i>property</i> is set from JavaScript on the element. A <i>method</i> is a function you call on the element to trigger an action.</p>
 <pre data-code="html"><!-- attribute -->
@@ -32,6 +32,7 @@
 <p>Optical and motion attributes are detailed in <a href="../material/">Material</a>, <a href="../optics/">Optics</a>, <a href="../geometry/">Geometry</a>, <a href="../lighting/">Lighting</a> and <a href="../motion/">Motion</a>. These control backdrop, layering and lifecycle:</p>
 <table>
   <tr><th>Attribute</th><th>Values</th><th>What it does</th></tr>
+  <tr><td><code>material</code></td><td><code>regular</code> | <code>clear</code></td><td>Applies a built-in material preset directly from HTML (or via <code>--glass-material</code>).</td></tr>
   <tr><td><code>source</code></td><td>CSS selector | <code>auto</code></td><td>Backdrop target (default <code>auto</code> uses the Canvas2D DOM painter for composite HTML or picks direct media).</td></tr>
   <tr><td><code>live</code></td><td>boolean</td><td>Redraw every frame for continuously animated canvases.</td></tr>
   <tr><td><code>appear</code></td><td>boolean</td><td>Run coordinated lens-formation entrance on mount.</td></tr>
@@ -41,8 +42,9 @@
   <tr><td><code>curvature</code> / <code>path</code> / <code>view-box</code> / <code>fill-rule</code></td><td>number / SVG path / box / rule</td><td>Parameters for <code>superellipse</code> and custom SVG <code>path</code> contours.</td></tr>
   <tr><td><code>shadow</code></td><td><code>0</code>–<code>1</code> (default <code>0.22</code>)</td><td>Contour-hugging dual-layer SDF drop shadow rendered in the fragment shader.</td></tr>
   <tr><td><code>pull</code></td><td><code>0</code>–<code>1</code> (default <code>0.35</code>)</td><td>Volume-preserving rubber-band stretch while dragging.</td></tr>
+  <tr><td><code>ripple</code></td><td><code>0</code>–<code>1</code> (default <code>0</code>)</td><td>Optical click refraction wave expanding from pointer down.</td></tr>
   <tr><td><code>dispersion-mode</code></td><td><code>artistic</code> | <code>physical</code></td><td>Selects ray-linked 7-tap artistic dispersion or physical Cauchy model.</td></tr>
-  <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>mode / <code>0–1</code> / <code>0–1000</code> ms / color</td><td>WCAG-targeted backdrop contrast adaptation and automatic text color.</td></tr>
+  <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>mode / <code>0–1</code> / <code>0–2000</code> ms / color</td><td>Smooth backdrop contrast adaptation (default <code>500 ms</code>) and automatic text color.</td></tr>
 </table>
 <h2>Element properties &amp; methods</h2>
 <table>
@@ -62,27 +64,31 @@ glass.source = document.querySelector("video");
 
 await glass.hide();
 glass.remove();</pre>
-<h2>Runtime data attributes</h2>
+<h2 data-since="1.2.1" data-kind="updated">Runtime data attributes</h2>
 <table>
   <tr><th>Attribute</th><th>Meaning</th></tr>
   <tr><td><code>data-engine</code></td><td><code>"webgl"</code> when running on WebGL2, or <code>"css"</code> when in CSS <code>backdrop-filter</code> fallback.</td></tr>
   <tr><td><code>data-glass-ready</code></td><td>Present once the first WebGL2 frame has painted (hides the CSS fallback cleanly with zero flash).</td></tr>
+  <tr><td><code>data-glass-tone</code></td><td><code>"light"</code> or <code>"dark"</code> backdrop tone when adaptation is active.</td></tr>
   <tr><td><code>data-glass-contrast</code></td><td>Sampled contrast ratio estimate when <code>adaptation</code> is <code>contrast</code> or <code>full</code>.</td></tr>
   <tr><td><code>data-glass-adapting</code></td><td>Present while an adaptive material transition (<code>adaptationDuration</code>) is interpolating.</td></tr>
 </table>
-<h2>CSS custom properties</h2>
-<p>Prefix any material parameter with <code>--glass-</code> to drive it from CSS themes:</p>
+<h2 data-since="1.2.1" data-kind="updated">CSS custom properties</h2>
+<p>Prefix any material or motion parameter with <code>--glass-</code> to drive it reactively from CSS — including <code>:hover</code>, <code>:active</code>, <code>:focus</code> and root <code>class</code> / <code>data-theme</code> changes:</p>
 <pre data-code="css">:root {
+  --glass-material: regular;
   --glass-frost: 0.22;
   --glass-shadow: 0.26;
-  --glass-light-color: #fff3e0;
+  --glass-ripple: 0.6;
   --glass-radius: 20px;
 }</pre>
 <table>
   <tr><th>Variable</th><th>What it controls</th></tr>
+  <tr><td><code>--glass-material</code></td><td>Built-in preset name (<code>regular</code> or <code>clear</code>)</td></tr>
+  <tr><td><code>--glass-ripple</code></td><td>Optical click refraction wave intensity (<code>0</code>–<code>1</code>)</td></tr>
   <tr><td><code>--glass-radius</code></td><td>Default corner radius (overridden by CSS <code>border-radius</code>, including 4 asymmetric corners)</td></tr>
   <tr><td><code>--glass-shadow</code></td><td>Shadow intensity for the fragment-shader SDF shadow (or fallback box-shadow before ready)</td></tr>
-  <tr><td><code>--glass-foreground</code></td><td>Published adaptive text colour in <code>contrast</code> and <code>full</code> modes</td></tr>
+  <tr><td><code>--glass-foreground</code> / <code>--glass-ink</code></td><td>Published adaptive text &amp; icon colour synced in <code>contrast</code> and <code>full</code> modes</td></tr>
   <tr><td><code>--glass-fallback</code></td><td>Background fill used in CSS fallback before <code>data-glass-ready</code></td></tr>
 </table>
 <h2>JavaScript functions &amp; exports</h2>

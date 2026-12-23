@@ -13,16 +13,32 @@ element.material = { ...materialPresets.regular, lightAngle: 35 };
 // Or set defaults for the whole page
 setSceneMaterial({ ...materialPresets.clear, shadow: 0.25 });</pre>
 <div class="stage" data-stage>
-  <edinstvo-glass class="card" frost="0" transparency="0.99" lift="0" refraction="0.72" depth="18" dispersion="0.35" rim="0.45" shadow="0.28"></edinstvo-glass>
-  <edinstvo-glass class="card" frost="0.22" refraction="0.65" depth="12" shadow="0.22"></edinstvo-glass>
+  <edinstvo-glass class="card" material="clear" dispersion="0.35">Clear</edinstvo-glass>
+  <edinstvo-glass class="card" material="regular">Regular</edinstvo-glass>
 </div>
-<h2>Built-in presets</h2>
-<p><code>materialPresets</code> exports two opt-in material layers tuned for common interfaces:</p>
+<h2 data-since="1.2.1">Built-in presets &amp; material attribute</h2>
+<p>Apply a preset directly in HTML with <code>material="regular"</code> or <code>material="clear"</code>, via CSS <code>--glass-material</code>, or in JavaScript with <code>materialPresets</code>:</p>
+<pre data-code="html"><edinstvo-glass material="regular">Navigation pill</edinstvo-glass>
+<edinstvo-glass material="clear" dispersion="0.35">Photo overlay</edinstvo-glass></pre>
 <table>
   <tr><th>Preset</th><th>Best for</th><th>Key characteristics</th></tr>
-  <tr><td><code>materialPresets.regular</code></td><td>Navigation bars, panels, cards over busy UI</td><td>Soft frost (<code>0.075</code>), strong edge refraction (<code>0.88</code>), subtle reflection (<code>0.18</code>) and automatic <code>adaptation: "full"</code>.</td></tr>
-  <tr><td><code>materialPresets.clear</code></td><td>Controls floating over photos and video</td><td>Zero frost (<code>0</code>), full transparency (<code>1</code>), crisp refraction (<code>0.96</code>) and sharp glint (<code>0.6</code>).</td></tr>
+  <tr><td><code>regular</code></td><td>Navigation bars, panels, cards over busy UI</td><td>Soft frost (<code>0.075</code>), strong edge refraction (<code>0.88</code>), subtle reflection (<code>0.18</code>) and automatic <code>adaptation: "full"</code>.</td></tr>
+  <tr><td><code>clear</code></td><td>Controls floating over photos and video</td><td>Crystal-sharp zero frost (<code>0</code>), full transparency (<code>1</code>), crisp refraction (<code>0.96</code>) and sharp glint (<code>0.6</code>).</td></tr>
 </table>
+<h2 data-since="1.2.1">Reactive CSS variables</h2>
+<p>All <code>--glass-*</code> custom properties react automatically to <code>:hover</code>, <code>:active</code>, <code>:focus</code>, and root <code>class</code> or <code>data-theme</code> changes — no JavaScript glue needed:</p>
+<pre data-code="css">edinstvo-glass.card {
+  --glass-material: regular;
+  --glass-frost: 0.14;
+  --glass-shadow: 0.22;
+}
+edinstvo-glass.card:hover {
+  --glass-frost: 0;
+  --glass-dispersion: 0.35;
+}
+:root[data-theme="dark"] edinstvo-glass.card {
+  --glass-rim: 0.32;
+}</pre>
 <h2 data-since="1.2.0" data-kind="updated">All material settings</h2>
 <table>
   <tr><th>Attribute</th><th>Range</th><th>Default</th><th>What it does</th></tr>
@@ -33,7 +49,7 @@ setSceneMaterial({ ...materialPresets.clear, shadow: 0.25 });</pre>
   <tr><td><code>splay</code></td><td>0 to 1</td><td>0</td><td>Spreads the bevel curvature inward towards the centre</td></tr>
   <tr><td><code>dispersion</code></td><td>0 to 1</td><td>0.2</td><td>Chromatic separation (7-tap spectral pass when spread ≥ 0.2 px)</td></tr>
   <tr><td><code>dispersion-mode</code></td><td>artistic | physical</td><td>artistic</td><td>Artistic ray-linked RGB split or physical Cauchy approximation</td></tr>
-  <tr><td><code>frost</code></td><td>0 to 1</td><td>0.18</td><td>True 17-sample Gaussian blur (also controls reflection roughness)</td></tr>
+  <tr><td><code>frost</code></td><td>0 to 1</td><td>0.18</td><td>True 17-sample Gaussian blur (<code>0</code> stays crystal-sharp with zero mip-LOD softening, even under <code>adaptation="full"</code>)</td></tr>
   <tr><td><code>transparency</code></td><td>0 to 1</td><td>0.96</td><td>Mix between refracted backdrop and <code>tint</code></td></tr>
   <tr><td><code>tint</code></td><td>CSS colour | auto</td><td>auto</td><td>Surface tint. In groups, each child’s tint blends smoothly across merged bridges</td></tr>
   <tr><td><code>shadow</code></td><td>0 to 1</td><td>0.22</td><td>Contour-hugging dual-layer SDF drop shadow rendered in the fragment shader</td></tr>
