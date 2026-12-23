@@ -541,7 +541,7 @@ main a:not(footer a, h2 a, .doc-action, .doc-pager a, .start a, .cards a):hover 
   transition: color .18s, border-color .18s;
 }
 .release-meta a:hover { color: var(--text) !important; border-color: var(--line-strong); }
-.version { text-decoration: none; cursor: pointer; }
+.version, .version:hover, .version:focus, .version > span { text-decoration: none !important; cursor: pointer; }
 
 /* Code blocks */
 code {
