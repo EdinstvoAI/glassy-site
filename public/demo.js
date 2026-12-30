@@ -1,9 +1,10 @@
 import { mountShowcase, mountRecipes } from "./examples.js";
 
 const base = document.body.dataset.base;
-const engine = await import(`${base}/glass/index.js`);
+const ver = document.body.dataset.version ? `?v=${encodeURIComponent(document.body.dataset.version)}` : "";
+const engine = await import(`${base}/glass/index.js${ver}`);
 const { defaults, motionDefaults, motionRanges, ranges, setSceneLight } = engine;
-await import(`${base}/glass/define.js`);
+await import(`${base}/glass/define.js${ver}`);
 
 const ru = location.pathname.includes("/ru/");
 let photo = null;

@@ -33,7 +33,7 @@ const nav = [
   ["Getting started", [["", "Introduction"], ["installation", "Installation"], ["first", "Your first glass"], ["frameworks", "Frameworks"], ["ai", "AI & Agents", { since: "1.2.0", kind: "new" }]]],
   ["Interactive", [["examples", "Examples", { since: "1.2.0", kind: "new" }], ["playground", "Playground"], ["debugger", "Debugger", { since: "1.2.3", kind: "new" }], ["performance", "Load test"]]],
   ["Architecture", [["how", "How glass works"], ["web-components", "Web components"], ["backdrop", "Backdrop", { since: "1.2.0", kind: "updated" }], ["layers", "Layers"]]],
-  ["Optics & Physics", [["material", "Material"], ["optics", "Optics", { since: "1.2.0", kind: "updated" }], ["lighting", "Lighting"], ["geometry", "Geometry", { since: "1.2.0", kind: "updated" }], ["motion", "Motion", { since: "1.2.0", kind: "updated" }], ["merge", "Merge", { since: "1.2.0", kind: "updated" }], ["adaptation", "Adaptation"]]],
+  ["Optics & Physics", [["material", "Material"], ["optics", "Optics", { since: "1.2.0", kind: "updated" }], ["lighting", "Lighting"], ["geometry", "Geometry", { since: "1.2.0", kind: "updated" }], ["motion", "Motion", { since: "1.2.0", kind: "updated" }], ["effects", "Click effects", { since: "1.2.4", kind: "new" }], ["merge", "Merge", { since: "1.2.0", kind: "updated" }], ["adaptation", "Adaptation"]]],
   ["Guides", [["text-on-glass", "Text on glass"], ["text-behind-glass", "Text behind glass"], ["gradients", "CSS gradients"], ["cross-origin", "Images from other domains"], ["figma", "Figma"]]],
   ["Reference", [["reference", "API"], ["changelog", "Changelog", { since: "1.2.4", kind: "updated" }]]],
 ];
@@ -201,7 +201,7 @@ ${themeBoot}
 <script type="module" src="${base}/site.js"></script>
 <script type="module" src="${base}/chrome.js"></script>
 </head>
-<body data-base="${base}" data-home="${home(lang)}">
+<body data-base="${base}" data-home="${home(lang)}" data-version="${version}">
 <canvas id="site-scene" aria-hidden="true"></canvas>
 <header>
   <span class="frame-node left" aria-hidden="true"></span>

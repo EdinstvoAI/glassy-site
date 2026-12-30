@@ -22,36 +22,7 @@
   <edinstvo-glass class="pill" material="clear" ripple="0.85" press="0.5" glow="0.6">Нажми на меня</edinstvo-glass>
 </div>
 <pre data-code="html"><edinstvo-glass ripple="0.75" press="0.5" glow="0.6">Нажми на меня</edinstvo-glass></pre>
-<h2 data-since="1.2.4">Интерактивные эффекты по клику (<code>click-effect</code>)</h2>
-<p>Помимо <code>ripple</code>, в Glassy есть гибкая система шейдерных эффектов по клику — нажми на любую карточку ниже:</p>
-<div class="stage" data-stage>
-  <edinstvo-glass class="card" material="clear" click-effect="freeze" click-mode="toggle" effect-strength="0.88" effect-grain="0.5">Лёд (freeze)</edinstvo-glass>
-  <edinstvo-glass class="card" material="clear" click-effect="crack" click-mode="toggle" effect-strength="0.88" effect-spread="1.3">Трещины (crack)</edinstvo-glass>
-  <edinstvo-glass class="card" frost="0.65" click-effect="defrost" click-mode="toggle" effect-duration="1500">Оттаивание (defrost)</edinstvo-glass>
-  <edinstvo-glass class="card" material="clear" click-effect="prism" click-mode="pulse" effect-tint="#38bdf8" effect-width="1.2" effect-spread="1.5">Призма (prism)</edinstvo-glass>
-</div>
-<table>
-  <tr><th>Атрибут / CSS-переменная</th><th>Значения / Диапазон</th><th>По умолчанию</th><th>За что отвечает</th></tr>
-  <tr><td><code>click-effect</code> / <code>--glass-click-effect</code></td><td><code>off</code> | <code>freeze</code> | <code>melt</code> | <code>defrost</code> | <code>crack</code> | <code>prism</code> | <code>ripple</code></td><td><code>off</code></td><td>Выбирает шейдерный эффект по клику (короткий атрибут <code>freeze</code> также включает <code>freeze</code>).</td></tr>
-  <tr><td><code>click-mode</code> / <code>--glass-click-mode</code></td><td><code>toggle</code> | <code>hold</code> | <code>pulse</code> | <code>once</code></td><td><code>toggle</code> (<code>pulse</code> для <code>prism</code>/<code>ripple</code>)</td><td>Режим срабатывания: переключение, удержание, одиночный импульс или фиксация до <code>clearEffect()</code>.</td></tr>
-  <tr><td><code>effect-strength</code> / <code>--glass-effect-strength</code></td><td><code>0–1</code></td><td><code>0.75</code></td><td>Общая оптическая сила эффекта.</td></tr>
-  <tr><td><code>effect-duration</code> / <code>--glass-effect-duration</code></td><td><code>100–4000</code> мс</td><td><code>650</code> (<code>1300</code> для <code>melt</code>/<code>defrost</code>)</td><td>Длительность анимации или пролёта волны в миллисекундах.</td></tr>
-  <tr><td><code>effect-grain</code> / <code>--glass-effect-grain</code></td><td><code>0–1</code></td><td><code>0.35</code></td><td>Плотность пузырьков в <code>freeze</code> или детализация осколков в <code>crack</code>.</td></tr>
-  <tr><td><code>effect-width</code> / <code>--glass-effect-width</code></td><td><code>0.2–2.5</code></td><td><code>1</code></td><td>Ширина кольца волны (<code>prism</code> / <code>ripple</code>) или зоны оттаивания (<code>melt</code> / <code>defrost</code>).</td></tr>
-  <tr><td><code>effect-spread</code> / <code>--glass-effect-spread</code></td><td><code>0–2.5</code></td><td><code>1</code></td><td>Сила хроматического разложения RGB для <code>prism</code> и граней <code>crack</code>.</td></tr>
-  <tr><td><code>effect-tint</code> / <code>--glass-effect-tint</code></td><td>CSS-цвет | <code>auto</code> | <code>none</code></td><td><code>auto</code></td><td>Свой цвет волны или льда (<code>auto</code> — радужный спектр для <code>prism</code>, ледяной бирюзовый для <code>freeze</code>).</td></tr>
-</table>
-<pre data-code="js">// Программное управление на &lt;edinstvo-glass&gt; или attachGlass()
-glass.triggerEffect({ x: 180, y: 90, effect: "crack" });
-glass.clearEffect();
-glass.toggleEffect();
-glass.freeze();
-glass.unfreeze();
-glass.toggleFreeze();
-
-glass.addEventListener("glass-effect", (e) => {
-  console.log(e.detail); // { effect: "freeze", active: true }
-});</pre>
+<p>Нужны <code>freeze</code>, <code>crack</code>, <code>melt</code>, <code>defrost</code> или настраиваемые волны <code>prism</code>? Открой отдельный раздел <a href="../effects/">Эффекты по клику</a> с живыми демками и настройками каждого эффекта.</p>
 <h2 data-since="1.2.4">Реактивная оптика (<code>reactive</code> и <code>bindOptics</code>)</h2>
 <p>Свет фаски, блик, преломление, лупа и дисперсия плавно реагируют на курсор, близость или скролл страницы — на одном общем passive-слушателе без лишних кадров в покое:</p>
 <div class="stage" data-stage>

@@ -1,0 +1,84 @@
+<p>Шейдерные оптические эффекты по клику или из JavaScript. Каждый эффект работает прямо в фрагментном WebGL2-шейдере без лишних canvas, учитывает <code>prefers-reduced-motion</code> и не тратит кадры в покое.</p>
+
+<h2 data-since="1.2.4">Прозрачный лёд (<code>freeze</code>)</h2>
+<p>Замораживает стекло в прозрачный глубокий лёд (как байкальский), не убивая прозрачность: 3-слойные параллакс-разломы, внутреннее преломление толщи льда и 2 слоя вмороженных пузырьков воздуха расходятся от точки клика. Повторный клик размораживает.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" material="clear" click-effect="freeze" click-mode="toggle" effect-strength="0.88" effect-grain="0.5" effect-duration="700" env-light="0.5">Нажми — Лёд</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass material="clear" click-effect="freeze" click-mode="toggle"
+  effect-strength="0.88" effect-grain="0.5" effect-tint="#5cccf5" effect-duration="700">
+  Нажми — Лёд
+</edinstvo-glass>
+
+<!-- Короткая запись -->
+<edinstvo-glass material="clear" freeze>Нажми — Лёд</edinstvo-glass></pre>
+<p>Плотность пузырьков задаётся через <code>effect-grain</code> (<code>0–1</code>), оттенок льда — через <code>effect-tint</code> (по умолчанию ледяной бирюзовый <code>auto</code>), скорость — через <code>effect-duration</code> (мс). Методы: <code>glass.freeze()</code>, <code>glass.unfreeze()</code>, <code>glass.toggleFreeze()</code>.</p>
+
+<h2 data-since="1.2.4">Физические трещины стекла (<code>crack</code>)</h2>
+<p>Раскалывает стекло от точной координаты клика радиальными и концентрическими трещинами. Каждый осколок получает собственный 3D-наклон и поворот UV, так что фон реально ломается и съезжает на стыках, а по граням скола идёт тонкий блик и RGB-дисперсия. Повторный клик «заживляет» стекло.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" material="clear" click-effect="crack" click-mode="toggle" effect-strength="0.88" effect-grain="0.5" effect-spread="1.3" effect-duration="480" env-light="0.45">Нажми — Трещины</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass material="clear" click-effect="crack" click-mode="toggle"
+  effect-strength="0.88" effect-grain="0.5" effect-spread="1.3" effect-duration="480">
+  Нажми — Трещины
+</edinstvo-glass></pre>
+<p>Детализация осколков — <code>effect-grain</code> (<code>0–1</code>), сила сдвига — <code>effect-strength</code>, хроматическое расщепление на гранях — <code>effect-spread</code> (<code>0–2.5</code>).</p>
+
+<h2 data-since="1.2.4">Тепловая проталина (<code>melt</code>)</h2>
+<p>Для матового стекла (<code>frost &gt; 0</code>): от точки клика расходится плавная зона теплового оттаивания — центр постепенно проясняется через промежуточное размытие, а вдоль тёплой границы бегут преломляющие капли конденсата и влажный мениск.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" frost="0.65" click-effect="melt" click-mode="toggle" effect-strength="0.95" effect-width="1.15" effect-duration="1150" env-light="0.5">Нажми — Проталина</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass frost="0.65" click-effect="melt" click-mode="toggle"
+  effect-width="1.15" effect-duration="1150">
+  Нажми — Проталина
+</edinstvo-glass></pre>
+<p>Ширина зоны плавного оттаивания регулируется через <code>effect-width</code> (<code>0.2–2.5</code>), скорость — через <code>effect-duration</code> (по умолчанию <code>1300</code> мс).</p>
+
+<h2 data-since="1.2.4">Оттаивание островками (<code>defrost</code>)</h2>
+<p>Растворяет туман на матовом стекле в органических случайных проталинках по всей площади одновременно — островки растут и сливаются, пока стекло не станет полностью прозрачным, а при повторном клике так же плавно запотевает обратно.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" frost="0.68" click-effect="defrost" click-mode="toggle" effect-strength="0.95" effect-width="1.0" effect-duration="1500" env-light="0.5">Нажми — Оттаивание</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass frost="0.68" click-effect="defrost" click-mode="toggle"
+  effect-width="1.0" effect-duration="1500">
+  Нажми — Оттаивание
+</edinstvo-glass></pre>
+
+<h2 data-since="1.2.4">Настраиваемые волны (<code>prism</code> и <code>ripple</code>)</h2>
+<p><code>prism</code> запускает 7-точечную спектральную волну с настройкой цвета, ширины кольца и RGB-разложения; <code>ripple</code> — чистую оптическую волну преломления.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" material="clear" click-effect="prism" click-mode="pulse" effect-tint="#38bdf8" effect-width="1.2" effect-spread="1.4" effect-duration="800">Волна (#38bdf8)</edinstvo-glass>
+  <edinstvo-glass class="card" material="clear" click-effect="prism" click-mode="pulse" effect-tint="auto" effect-width="1.2" effect-spread="1.5" effect-duration="800">Волна (радуга)</edinstvo-glass>
+</div>
+<pre data-code="html"><!-- Волна своего цвета -->
+<edinstvo-glass material="clear" click-effect="prism" effect-tint="#38bdf8"
+  effect-width="1.2" effect-spread="1.4" effect-duration="800"></edinstvo-glass>
+
+<!-- Радужная спектральная волна -->
+<edinstvo-glass material="clear" click-effect="prism" effect-tint="auto"
+  effect-width="1.2" effect-spread="1.5"></edinstvo-glass></pre>
+
+<h2 data-since="1.2.4">Режимы, атрибуты и JS API</h2>
+<table>
+  <tr><th>Атрибут / CSS-переменная</th><th>Значения / Диапазон</th><th>По умолчанию</th><th>За что отвечает</th></tr>
+  <tr><td><code>click-effect</code> / <code>--glass-click-effect</code></td><td><code>off</code> | <code>freeze</code> | <code>melt</code> | <code>defrost</code> | <code>crack</code> | <code>prism</code> | <code>ripple</code></td><td><code>off</code></td><td>Выбирает активный шейдерный эффект по клику.</td></tr>
+  <tr><td><code>click-mode</code> / <code>--glass-click-mode</code></td><td><code>toggle</code> | <code>hold</code> | <code>pulse</code> | <code>once</code></td><td><code>toggle</code> (<code>pulse</code> для <code>prism</code>/<code>ripple</code>)</td><td>Переключение по клику, удержание, одиночный импульс или фиксация до <code>clearEffect()</code>.</td></tr>
+  <tr><td><code>effect-strength</code> / <code>--glass-effect-strength</code></td><td><code>0–1</code></td><td><code>0.75</code></td><td>Общая оптическая интенсивность.</td></tr>
+  <tr><td><code>effect-duration</code> / <code>--glass-effect-duration</code></td><td><code>100–4000</code> мс</td><td><code>650</code> (<code>1300</code> для <code>melt</code>/<code>defrost</code>)</td><td>Длительность перехода или пролёта волны.</td></tr>
+  <tr><td><code>effect-grain</code> / <code>--glass-effect-grain</code></td><td><code>0–1</code></td><td><code>0.35</code></td><td>Плотность пузырьков (<code>freeze</code>) или осколков (<code>crack</code>).</td></tr>
+  <tr><td><code>effect-width</code> / <code>--glass-effect-width</code></td><td><code>0.2–2.5</code></td><td><code>1</code></td><td>Ширина кольца волны (<code>prism</code>/<code>ripple</code>) или зоны оттаивания (<code>melt</code>/<code>defrost</code>).</td></tr>
+  <tr><td><code>effect-spread</code> / <code>--glass-effect-spread</code></td><td><code>0–2.5</code></td><td><code>1</code></td><td>Сила хроматического разложения RGB (<code>prism</code>, <code>crack</code>).</td></tr>
+  <tr><td><code>effect-tint</code> / <code>--glass-effect-tint</code></td><td>CSS-цвет | <code>auto</code> | <code>none</code></td><td><code>auto</code></td><td>Свой цвет волны или льда.</td></tr>
+</table>
+<pre data-code="js">glass.triggerEffect({ x: 180, y: 90, effect: "crack" });
+glass.clearEffect();
+glass.toggleEffect();
+glass.freeze();
+glass.unfreeze();
+glass.toggleFreeze();
+
+glass.addEventListener("glass-effect", (e) => {
+  console.log(e.detail); // { effect: "freeze", active: true }
+});</pre>

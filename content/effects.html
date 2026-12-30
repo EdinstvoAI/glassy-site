@@ -1,0 +1,84 @@
+<p>Shader-driven optical effects triggered by pointer click or programmatically. Every effect runs directly in the WebGL2 fragment shader with zero extra canvases, respects <code>prefers-reduced-motion</code>, and settles to zero idle frames.</p>
+
+<h2 data-since="1.2.4">Transparent ice (<code>freeze</code>)</h2>
+<p>Freezes the glass into transparent deep Baikal-style ice without turning the backdrop opaque: 3-layer parallax angular fractures, internal slab refraction, and 2-layer suspended air bubbles expand organically from the click point. Click again to thaw.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" material="clear" click-effect="freeze" click-mode="toggle" effect-strength="0.88" effect-grain="0.5" effect-duration="700" env-light="0.5">Click to Freeze</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass material="clear" click-effect="freeze" click-mode="toggle"
+  effect-strength="0.88" effect-grain="0.5" effect-tint="#5cccf5" effect-duration="700">
+  Click to Freeze
+</edinstvo-glass>
+
+<!-- Shorthand attribute -->
+<edinstvo-glass material="clear" freeze>Click to Freeze</edinstvo-glass></pre>
+<p>Tune bubble density with <code>effect-grain</code> (<code>0–1</code>), ice color with <code>effect-tint</code> (default cyan <code>auto</code>), and freeze speed with <code>effect-duration</code> (ms). Shorthand methods: <code>glass.freeze()</code>, <code>glass.unfreeze()</code>, <code>glass.toggleFreeze()</code>.</p>
+
+<h2 data-since="1.2.4">Physical glass fracture (<code>crack</code>)</h2>
+<p>Shatters the glass from the exact click coordinate with radial and concentric fracture lines. Each shard applies its own 3D tilt/twist UV displacement so the backdrop physically breaks across crack edges, paired with razor-thin light/dark facets and chromatic RGB dispersion splits. Click again to heal.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" material="clear" click-effect="crack" click-mode="toggle" effect-strength="0.88" effect-grain="0.5" effect-spread="1.3" effect-duration="480" env-light="0.45">Click to Crack</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass material="clear" click-effect="crack" click-mode="toggle"
+  effect-strength="0.88" effect-grain="0.5" effect-spread="1.3" effect-duration="480">
+  Click to Crack
+</edinstvo-glass></pre>
+<p>Tune shard density with <code>effect-grain</code> (<code>0–1</code>), refractive offset intensity with <code>effect-strength</code>, and RGB facet split with <code>effect-spread</code> (<code>0–2.5</code>).</p>
+
+<h2 data-since="1.2.4">Thermal radial thaw (<code>melt</code>)</h2>
+<p>Designed for frosted glass (<code>frost &gt; 0</code>): clicking radiates a warm de-fogging zone outward from the touch point with progressive intermediate blur, glistening condensation micro-droplets, and a refractive water meniscus rim.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" frost="0.65" click-effect="melt" click-mode="toggle" effect-strength="0.95" effect-width="1.15" effect-duration="1150" env-light="0.5">Click to Melt</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass frost="0.65" click-effect="melt" click-mode="toggle"
+  effect-width="1.15" effect-duration="1150">
+  Click to Melt
+</edinstvo-glass></pre>
+<p>Tune the softness of the thaw transition zone with <code>effect-width</code> (<code>0.2–2.5</code>) and speed with <code>effect-duration</code> (default <code>1300</code> ms).</p>
+
+<h2 data-since="1.2.4">Organic pocket defrost (<code>defrost</code>)</h2>
+<p>Dissolves fog across the entire frosted glass pane in organic random expanding pockets that merge until the glass is crystal clear, then re-fogs smoothly on toggle.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" frost="0.68" click-effect="defrost" click-mode="toggle" effect-strength="0.95" effect-width="1.0" effect-duration="1500" env-light="0.5">Click to Defrost</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass frost="0.68" click-effect="defrost" click-mode="toggle"
+  effect-width="1.0" effect-duration="1500">
+  Click to Defrost
+</edinstvo-glass></pre>
+
+<h2 data-since="1.2.4">Tunable shockwaves (<code>prism</code> &amp; <code>ripple</code>)</h2>
+<p><code>prism</code> fires an expanding 7-tap chromatic shockwave with tunable width, RGB spread, and custom or rainbow color; <code>ripple</code> fires a pure refractive pressure wave.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" material="clear" click-effect="prism" click-mode="pulse" effect-tint="#38bdf8" effect-width="1.2" effect-spread="1.4" effect-duration="800">Prism (#38bdf8)</edinstvo-glass>
+  <edinstvo-glass class="card" material="clear" click-effect="prism" click-mode="pulse" effect-tint="auto" effect-width="1.2" effect-spread="1.5" effect-duration="800">Prism (rainbow)</edinstvo-glass>
+</div>
+<pre data-code="html"><!-- Custom-colored wave -->
+<edinstvo-glass material="clear" click-effect="prism" effect-tint="#38bdf8"
+  effect-width="1.2" effect-spread="1.4" effect-duration="800"></edinstvo-glass>
+
+<!-- Rainbow spectrum wave -->
+<edinstvo-glass material="clear" click-effect="prism" effect-tint="auto"
+  effect-width="1.2" effect-spread="1.5"></edinstvo-glass></pre>
+
+<h2 data-since="1.2.4">Trigger modes, attributes &amp; JS API</h2>
+<table>
+  <tr><th>Attribute / CSS var</th><th>Values / Range</th><th>Default</th><th>What it does</th></tr>
+  <tr><td><code>click-effect</code> / <code>--glass-click-effect</code></td><td><code>off</code> | <code>freeze</code> | <code>melt</code> | <code>defrost</code> | <code>crack</code> | <code>prism</code> | <code>ripple</code></td><td><code>off</code></td><td>Selects the active click shader effect.</td></tr>
+  <tr><td><code>click-mode</code> / <code>--glass-click-mode</code></td><td><code>toggle</code> | <code>hold</code> | <code>pulse</code> | <code>once</code></td><td><code>toggle</code> (<code>pulse</code> for <code>prism</code>/<code>ripple</code>)</td><td>Toggle on click, hold while pressed, single pulse, or lock until <code>clearEffect()</code>.</td></tr>
+  <tr><td><code>effect-strength</code> / <code>--glass-effect-strength</code></td><td><code>0–1</code></td><td><code>0.75</code></td><td>Overall optical intensity.</td></tr>
+  <tr><td><code>effect-duration</code> / <code>--glass-effect-duration</code></td><td><code>100–4000</code> ms</td><td><code>650</code> (<code>1300</code> for <code>melt</code>/<code>defrost</code>)</td><td>Transition or wave duration.</td></tr>
+  <tr><td><code>effect-grain</code> / <code>--glass-effect-grain</code></td><td><code>0–1</code></td><td><code>0.35</code></td><td>Bubble density (<code>freeze</code>) or shard density (<code>crack</code>).</td></tr>
+  <tr><td><code>effect-width</code> / <code>--glass-effect-width</code></td><td><code>0.2–2.5</code></td><td><code>1</code></td><td>Wave ring width (<code>prism</code>/<code>ripple</code>) or thaw band width (<code>melt</code>/<code>defrost</code>).</td></tr>
+  <tr><td><code>effect-spread</code> / <code>--glass-effect-spread</code></td><td><code>0–2.5</code></td><td><code>1</code></td><td>Chromatic RGB split (<code>prism</code>, <code>crack</code>).</td></tr>
+  <tr><td><code>effect-tint</code> / <code>--glass-effect-tint</code></td><td>CSS color | <code>auto</code> | <code>none</code></td><td><code>auto</code></td><td>Custom wave or ice color.</td></tr>
+</table>
+<pre data-code="js">glass.triggerEffect({ x: 180, y: 90, effect: "crack" });
+glass.clearEffect();
+glass.toggleEffect();
+glass.freeze();
+glass.unfreeze();
+glass.toggleFreeze();
+
+glass.addEventListener("glass-effect", (e) => {
+  console.log(e.detail); // { effect: "freeze", active: true }
+});</pre>
