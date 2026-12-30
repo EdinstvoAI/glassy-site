@@ -1,0 +1,26 @@
+<p>Glassy — обычный HTML-тег, поэтому он работает в любом фреймворке, а для React и Next.js дополнительно есть официальный типизированный адаптер <code>@edinstvo/glass/react</code> без лишних зависимостей.</p>
+<h2 data-since="1.2.3">React и Next.js (<code>@edinstvo/glass/react</code>)</h2>
+<p>Импортируй <code>Glass</code> и <code>GlassGroup</code>. Адаптер безопасен для SSR (включая Next.js App Router), регистрирует веб-компоненты только на клиенте, пробрасывает <code>ref</code>, конвертирует <code>className</code> и сам синхронизирует объектные пропы (<code>material</code>, <code>geometry</code>, <code>source</code>). <code>react &gt;= 18</code> указан как опциональная peer-зависимость.</p>
+<pre data-code="tsx">import { Glass, GlassGroup } from "@edinstvo/glass/react";
+
+export function Dock() {
+  return (
+    &lt;GlassGroup merge={24} envLight={1} quality="auto"&gt;
+      &lt;Glass material="regular" style={{ padding: "12px 24px", borderRadius: 999 }}&gt;
+        Glassy React
+      &lt;/Glass&gt;
+    &lt;/GlassGroup&gt;
+  );
+}</pre>
+<p>В React 19 также можно использовать сам кастомный тег <code>&lt;edinstvo-glass&gt;</code> напрямую после одного импорта <code>@edinstvo/glass/define</code>.</p>
+<h2>Vue</h2>
+<p>Сообщи компилятору, что теги <code>edinstvo-*</code> — это нативные веб-компоненты:</p>
+<pre data-code="js">vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("edinstvo-") } } })</pre>
+<h2>Svelte</h2>
+<p>Никакой настройки не требуется — используй тег как есть.</p>
+<h2>Серверный рендеринг (SSR)</h2>
+<p>Импорт <code>@edinstvo/glass</code> и <code>@edinstvo/glass/react</code> на сервере безопасен. Если используешь сырой веб-компонент, подключай <code>@edinstvo/glass/define</code> на клиенте — до гидратации элемент выглядит как обычный блок с твоим CSS.</p>
+<h2>TypeScript</h2>
+<p>Все типы идут в пакете: <code>Material</code>, <code>Motion</code>, <code>GlassOptions</code>, <code>GlassSource</code>, <code>GlassQuality</code>, <code>MaterialTransitionOptions</code>, <code>GlassInspection</code> и <code>GlassProps</code>.</p>
+<h2>Браузеры</h2>
+<p>Любой браузер с WebGL 2: актуальные Chrome, Edge, Firefox, Safari, а также webview в Tauri и Electron. Без WebGL 2 включается автоматический CSS-фолбэк на <code>backdrop-filter</code>.</p>

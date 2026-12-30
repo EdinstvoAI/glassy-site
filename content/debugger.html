@@ -1,0 +1,48 @@
+<p>Glassy ships a two-tier Optical Debugger: zero-overhead <code>debug</code> and <code>inspect()</code> hooks in the core, plus an opt-in Figma-style developer inspector at <code>@edinstvo/glass/debug</code> that never enters your production bundle unless imported.</p>
+
+<h2 data-since="1.2.3">Developer mode HUD</h2>
+<p>Enable the inspector in development only. By default it starts collapsed as a compact Glassy logo button in the bottom-right corner; clicking <code>✕</code> collapses it back to the logo.</p>
+<pre data-code="js">if (import.meta.env.DEV) {
+  import("@edinstvo/glass/debug").then(({ enableGlassDebugger }) => {
+    enableGlassDebugger();
+  });
+}</pre>
+<p>Click below to try the live inspector directly on this page:</p>
+<div class="stage" data-stage>
+  <edinstvo-glass id="dbg-sample-1" class="card" material="regular" env-light="0.8">Regular + env-light</edinstvo-glass>
+  <edinstvo-glass id="dbg-sample-2" class="card" material="clear" dispersion="0.4">Clear lens</edinstvo-glass>
+</div>
+<p><button type="button" id="launch-debugger" style="padding:8px 16px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;font:600 13px/1.2 inherit;cursor:pointer;">Toggle Glassy Inspector</button></p>
+<script type="module">
+  const btn = document.getElementById("launch-debugger");
+  let handle = null;
+  btn?.addEventListener("click", async () => {
+    if (handle) { handle.destroy(); handle = null; return; }
+    const { enableGlassDebugger } = await import("/glass/debug.js");
+    handle = enableGlassDebugger({ collapsed: false });
+  });
+</script>
+
+<h2 data-since="1.2.3">What you can inspect</h2>
+<ul>
+  <li><strong>Persistent picker (<code>⌖</code>):</strong> hover any glass surface with a crosshair and click to inspect without triggering underlying clicks or drags. Press <code>Esc</code> to exit pick mode.</li>
+  <li><strong>Multi-selection &amp; Page mode:</strong> hold <code>Shift</code> or <code>Cmd/Ctrl</code> to select multiple surfaces at once, or click <code>Clear</code> (or empty space) to control <code>Stage</code>, <code>Quality Policy</code>, <code>Design</code> sliders, <code>↻</code> recapture and <code>CSS</code> fallback globally across every glass element on the page.</li>
+  <li><strong>Render stages:</strong> switch live between <code>Final</code>, <code>Normals</code>, <code>Shift</code> (refraction displacement), <code>Bevel</code> (SDF depth) and <code>Fresnel</code>.</li>
+  <li><strong>Backdrop preview &amp; Layers:</strong> inspect the exact captured <code>uBackdrop</code> texture at true aspect ratio, and browse the Figma-style <code>Layers</code> list with <code>z</code> order, dimensions and overlap arrows (<code>↑</code> / <code>↓</code>).</li>
+  <li><strong>Visual conflict detector:</strong> automatically flags <code>overflow: hidden/clip</code>, double CSS <code>backdrop-filter</code>, opaque backgrounds, ancestor CSS <code>filter</code>, clamped bevel <code>depth</code>, low WCAG contrast and CSS fallback reasons, with one-click <code>Copy JSON</code>.</li>
+</ul>
+
+<h2 data-since="1.2.3">Core API (without HUD)</h2>
+<p>Set <code>debug="normals" | "displacement" | "bevel" | "fresnel"</code> on any <code>&lt;edinstvo-glass&gt;</code>, or call <code>inspect()</code> on an element or <code>attachGlass()</code> handle:</p>
+<pre data-code="js">const glass = document.querySelector("edinstvo-glass");
+console.log(glass.inspect());
+// {
+//   engine: "webgl",
+//   ready: true,
+//   quality: "high",
+//   lastFrameMs: 0.4,
+//   backdrop: { kind: "capture", width: 888, height: 888, live: false },
+//   materialSources: { frost: "local", envLight: "css" },
+//   skippedEffects: ["reflection (0)", "adaptation (off)"],
+//   issues: []
+// }</pre>

@@ -1,9 +1,34 @@
 <p>Complete release archive for <code>@edinstvo/glass</code> — every optical upgrade, physics milestone and API addition from <code>v1.0.0</code> to <code>v{{version}}</code>. Install any archived release with <code>npm i @edinstvo/glass@&lt;version&gt;</code>.</p>
 
+<h2>v1.2.3</h2>
+<div class="release-meta">
+  <span class="release-date">30 Dec 2026</span>
+  <span class="release-tag is-latest">Latest</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.3">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.3">GitHub ↗</a>
+</div>
+<ul>
+  <li><strong>Official React &amp; Next.js adapter (<code>@edinstvo/glass/react</code>):</strong> zero-dependency, SSR-safe <code>&lt;Glass&gt;</code> and <code>&lt;GlassGroup&gt;</code> components with <code>forwardRef</code>, full TypeScript props and automatic DOM property syncing (<code>react &gt;= 18</code> optional peer).</li>
+  <li><strong>Environment-aware rim lighting (<code>env-light</code>):</strong> per-pixel mipmap color catching along the glass bevel and outer edge with soft inward color scatter (zero CPU readbacks, <code>0</code> cost when off).</li>
+  <li><strong>Material-to-material transitions (<code>transitionTo</code>):</strong> smoothly morph one glass element between materials (<code>ease</code>, <code>linear</code>, <code>spring</code>) with seamless <code>frost="0"</code> crossfade, linear-energy RGB mixing, shortest-arc <code>lightAngle</code> and mid-flight spring momentum.</li>
+  <li><strong>Adaptive performance scaling (<code>quality</code>):</strong> <code>quality="auto" | "low" | "high"</code>, <code>--glass-quality</code> and <code>setGlassQuality()</code> automatically step down to <code>low</code> (DPR 1, 3-tap dispersion, <code>512px</code> blur cap) on sustained heavy frames and recover when fast.</li>
+  <li><strong>Optical Debugger (<code>@edinstvo/glass/debug</code>, <code>debug</code> &amp; <code>inspect()</code>):</strong> zero-overhead core diagnostics and a Figma-style developer inspector HUD with Glassy logo collapse button, persistent element picker, multi-selection (<code>Shift+Click</code>), global <code>Page · All</code> stage switching, proportional backdrop preview, visual CSS conflict detection, live sliders and layers list.</li>
+  <li><strong>Backdrop &amp; transition fixes:</strong> notify all glass surfaces sharing an async <code>background: url(...)</code> / inline <code>&lt;svg&gt;</code> on load, reset <code>--glass-foreground</code> on <code>transitionTo</code> into <code>adaptation="off"</code>, and remove spurious <code>BackdropAnalyzer</code> timers on animated canvases.</li>
+</ul>
+
+<h2>v1.2.2</h2>
+<div class="release-meta">
+  <span class="release-date">30 Dec 2026</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.2">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.2">GitHub ↗</a>
+</div>
+<ul>
+  <li><strong>Documentation refresh:</strong> synced <code>README.md</code>, <code>SKILL.md</code> and <code>docs/recipes.md</code> for <code>1.2.x</code> features and added Adaptive Header &amp; Reactive Hover Card recipes.</li>
+</ul>
+
 <h2>v1.2.1</h2>
 <div class="release-meta">
   <span class="release-date">23 Dec 2026</span>
-  <span class="release-tag is-latest">Latest</span>
   <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.1">npm ↗</a>
   <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.1">GitHub ↗</a>
 </div>

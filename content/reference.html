@@ -12,8 +12,10 @@
 <h2>Package entrypoints</h2>
 <table>
   <tr><th>Import</th><th>What it provides</th></tr>
-  <tr><td><code>@edinstvo/glass</code></td><td><code>attachGlass</code>, <code>defineGlass</code>, <code>setSceneLight</code>, <code>setSceneMaterial</code>, <code>getSceneMaterial</code>, <code>setMotionTempo</code>, <code>getMotionTempo</code>, <code>materialPresets</code>, <code>defaults</code>, <code>ranges</code>, <code>motionDefaults</code>, <code>motionRanges</code>, <code>geometryDefaults</code>, resolvers and classes.</td></tr>
+  <tr><td><code>@edinstvo/glass</code></td><td><code>attachGlass</code>, <code>defineGlass</code>, <code>setSceneLight</code>, <code>setSceneMaterial</code>, <code>getSceneMaterial</code>, <code>setMotionTempo</code>, <code>getMotionTempo</code>, <code>setGlassQuality</code>, <code>getGlassQuality</code>, <code>materialPresets</code>, <code>MaterialTransition</code>, <code>QualityMonitor</code>, <code>defaults</code>, <code>ranges</code>, resolvers and classes.</td></tr>
   <tr><td><code>@edinstvo/glass/define</code></td><td>Side-effect import that registers <code>&lt;edinstvo-glass&gt;</code> and <code>&lt;edinstvo-glass-group&gt;</code>.</td></tr>
+  <tr><td><code>@edinstvo/glass/react</code></td><td>SSR-safe React / Next.js <code>&lt;Glass&gt;</code> and <code>&lt;GlassGroup&gt;</code> components (optional <code>react &gt;= 18</code> peer).</td></tr>
+  <tr><td><code>@edinstvo/glass/debug</code></td><td>Opt-in Figma-style Optical Debugger HUD (<code>enableGlassDebugger()</code>) for dev mode.</td></tr>
   <tr><td><code>@edinstvo/glass/glass.css</code></td><td>Base <code>backdrop-filter</code> styles for no-JS or non-GPU fallback.</td></tr>
 </table>
 <h2>Tags</h2>
@@ -43,6 +45,9 @@
   <tr><td><code>shadow</code></td><td><code>0</code>–<code>1</code> (default <code>0.22</code>)</td><td>Contour-hugging dual-layer SDF drop shadow rendered in the fragment shader.</td></tr>
   <tr><td><code>pull</code></td><td><code>0</code>–<code>1</code> (default <code>0.35</code>)</td><td>Volume-preserving rubber-band stretch while dragging.</td></tr>
   <tr><td><code>ripple</code></td><td><code>0</code>–<code>1</code> (default <code>0</code>)</td><td>Optical click refraction wave expanding from pointer down.</td></tr>
+  <tr><td><code>env-light</code></td><td><code>0</code>–<code>1</code> (default <code>0</code>)</td><td>Per-pixel environment rim colour catch &amp; soft inward edge scatter.</td></tr>
+  <tr><td><code>quality</code></td><td><code>auto</code> | <code>low</code> | <code>high</code> (default <code>auto</code>)</td><td>Adaptive GPU tier (<code>low</code> caps DPR to <code>1</code>, 3-tap dispersion, <code>512px</code> blur cap).</td></tr>
+  <tr><td><code>debug</code></td><td><code>off</code> | <code>normals</code> | <code>displacement</code> | <code>bevel</code> | <code>fresnel</code></td><td>Visualises shader diagnostic stages with zero overhead when <code>off</code>.</td></tr>
   <tr><td><code>dispersion-mode</code></td><td><code>artistic</code> | <code>physical</code></td><td>Selects ray-linked 7-tap artistic dispersion or physical Cauchy model.</td></tr>
   <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>mode / <code>0–1</code> / <code>0–2000</code> ms / color</td><td>Smooth backdrop contrast adaptation (default <code>500 ms</code>) and automatic text color.</td></tr>
 </table>
@@ -54,6 +59,8 @@
   <tr><td><code>source</code></td><td>property</td><td>Selector string, <code>"auto"</code>, or a direct <code>HTMLImageElement</code>, <code>HTMLVideoElement</code> or <code>HTMLCanvasElement</code>.</td></tr>
   <tr><td><code>invalidate()</code></td><td>method</td><td>Forces a backdrop recapture and redraw on the next frame.</td></tr>
   <tr><td><code>show()</code> / <code>hide()</code></td><td>method</td><td>Animates the glass in or out and returns a Promise resolving on completion.</td></tr>
+  <tr><td><code>transitionTo(target, opts?)</code></td><td>method</td><td>Smoothly transitions between <code>"clear"</code>, <code>"regular"</code> or a <code>MaterialLayer</code> (<code>ease</code> | <code>linear</code> | <code>spring</code>).</td></tr>
+  <tr><td><code>inspect()</code></td><td>method</td><td>Returns live pipeline diagnostics (engine, quality, timing, backdrop, overrides, skipped effects and visual conflicts).</td></tr>
 </table>
 <pre data-code="js">import { materialPresets } from "@edinstvo/glass";
 
@@ -72,6 +79,8 @@ glass.remove();</pre>
   <tr><td><code>data-glass-tone</code></td><td><code>"light"</code> or <code>"dark"</code> backdrop tone when adaptation is active.</td></tr>
   <tr><td><code>data-glass-contrast</code></td><td>Sampled contrast ratio estimate when <code>adaptation</code> is <code>contrast</code> or <code>full</code>.</td></tr>
   <tr><td><code>data-glass-adapting</code></td><td>Present while an adaptive material transition (<code>adaptationDuration</code>) is interpolating.</td></tr>
+  <tr><td><code>data-glass-transitioning</code></td><td>Present while <code>transitionTo()</code> is actively interpolating.</td></tr>
+  <tr><td><code>data-glass-quality</code></td><td>Resolved quality tier (<code>"high"</code> or <code>"low"</code>).</td></tr>
 </table>
 <h2 data-since="1.2.1" data-kind="updated">CSS custom properties</h2>
 <p>Prefix any material or motion parameter with <code>--glass-</code> to drive it reactively from CSS — including <code>:hover</code>, <code>:active</code>, <code>:focus</code> and root <code>class</code> / <code>data-theme</code> changes:</p>
@@ -97,6 +106,7 @@ glass.remove();</pre>
   <tr><td><code>setSceneLight(light)</code></td><td>Sets directional lighting for the whole page. Pass <code>null</code> to clear.</td></tr>
   <tr><td><code>setSceneMaterial(layer)</code> / <code>getSceneMaterial()</code></td><td>Sets or reads page-wide default material settings (e.g. <code>adaptation</code>, <code>adaptationDuration</code>, <code>shadow</code>). Pass <code>null</code> to clear.</td></tr>
   <tr><td><code>setMotionTempo(tempo)</code> / <code>getMotionTempo()</code></td><td>Sets or reads global analytical spring tempo (<code>"default"</code> or <code>"quick"</code>).</td></tr>
+  <tr><td><code>setGlassQuality(quality)</code> / <code>getGlassQuality()</code></td><td>Sets or reads global quality policy (<code>"auto"</code>, <code>"low"</code> or <code>"high"</code>).</td></tr>
   <tr><td><code>materialPresets</code></td><td>Frozen opt-in presets: <code>materialPresets.regular</code> and <code>materialPresets.clear</code>.</td></tr>
   <tr><td><code>attachGlass(element, options)</code></td><td>Turns any HTML element into a glass surface without custom tags. Returns <code>{ set, invalidate, show, hide, destroy }</code>.</td></tr>
   <tr><td><code>defineGlass(tagName)</code></td><td>Registers custom elements under a custom tag prefix (e.g. <code>my-glass</code> and <code>my-glass-group</code>).</td></tr>
