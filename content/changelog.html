@@ -1,9 +1,22 @@
 <p>Complete release archive for <code>@edinstvo/glass</code> — every optical upgrade, physics milestone and API addition from <code>v1.0.0</code> to <code>v{{version}}</code>. Install any archived release with <code>npm i @edinstvo/glass@&lt;version&gt;</code>.</p>
 
-<h2>v1.2.3</h2>
+<h2>v1.2.4</h2>
 <div class="release-meta">
   <span class="release-date">30 Dec 2026</span>
   <span class="release-tag is-latest">Latest</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.4">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.4">GitHub ↗</a>
+</div>
+<ul>
+  <li><strong>Optical magnification lens (<code>magnify</code>):</strong> new <code>magnify</code> material property (<code>0.5–3</code>, default <code>1</code>, <code>--glass-magnify</code>) turns any glass surface into a real optical magnifying loupe (<code>&gt; 1</code>) or concave lens (<code>&lt; 1</code>) with smooth bevel blending, <code>transitionTo()</code> and React support.</li>
+  <li><strong>Interactive click optical effects (<code>click-effect</code>):</strong> shader-driven <code>freeze</code> (transparent deep Baikal-style ice with 3-layer parallax fractures, internal slab refraction and trapped air bubbles), <code>crack</code> (physical per-shard 3D tilt/twist UV displacement with razor-thin light/dark facets and RGB edge split), <code>melt</code> (progressive radial thermal thaw with condensation droplets), <code>defrost</code> (multi-octave organic fog dissolution across random pockets), <code>prism</code> (tunable chromatic shockwave) and <code>ripple</code>.</li>
+  <li><strong>Flexible effect controls &amp; JS API:</strong> <code>click-mode="toggle | hold | pulse | once"</code>, <code>effect-strength</code>, <code>effect-duration</code>, <code>effect-grain</code>, <code>effect-width</code>, <code>effect-spread</code>, <code>effect-tint</code> (custom color or <code>auto</code> rainbow), shorthand <code>freeze</code> attribute, element/surface methods <code>triggerEffect()</code>, <code>clearEffect()</code>, <code>toggleEffect()</code>, <code>freeze()</code>, <code>unfreeze()</code>, <code>toggleFreeze()</code>, runtime attributes <code>data-glass-effect-active</code> / <code>data-glass-frozen</code> and <code>glass-effect</code> event.</li>
+  <li><strong>Reactive optics (<code>reactive</code> &amp; <code>bindOptics()</code>):</strong> declarative <code>reactive="pointer | proximity | scroll | off"</code> + <code>reactive-strength</code> (<code>--glass-reactive</code> / <code>--glass-reactive-strength</code>) and programmatic <code>glass.bindOptics({ source, radius?, map })</code> for smoothly mapping pointer, proximity or scroll signals to any numeric material property.</li>
+</ul>
+
+<h2>v1.2.3</h2>
+<div class="release-meta">
+  <span class="release-date">30 Dec 2026</span>
   <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.3">npm ↗</a>
   <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.3">GitHub ↗</a>
 </div>

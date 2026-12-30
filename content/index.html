@@ -11,14 +11,14 @@
   <a href="playground/">Open the playground</a>
   <code>npm i @edinstvo/glass</code>
 </div>
-<h2 data-since="1.2.3">What’s new</h2>
+<h2 data-since="1.2.4">What’s new</h2>
 <table>
   <tr><th>Capability</th><th>What it gives you</th></tr>
-  <tr><td>Official React adapter</td><td>SSR-safe <code>&lt;Glass&gt;</code> and <code>&lt;GlassGroup&gt;</code> components from <code>@edinstvo/glass/react</code> with full TypeScript props and zero runtime overhead.</td></tr>
-  <tr><td>Environment rim lighting (<code>env-light</code>)</td><td>Per-pixel mipmap color catch along the glass bevel and hairline that picks up nearby vivid colors with zero CPU readbacks.</td></tr>
-  <tr><td>Material transitions (<code>transitionTo</code>)</td><td>Smoothly morph between <code>"clear"</code>, <code>"regular"</code> or custom material layers on one element with <code>ease</code>, <code>linear</code> or velocity-preserving <code>spring</code> easing.</td></tr>
-  <tr><td>Adaptive quality (<code>quality</code>)</td><td><code>quality="auto" | "low" | "high"</code> (or <code>setGlassQuality()</code>) measures real GPU work time, steps down DPR/blur/dispersion under load and recovers automatically.</td></tr>
-  <tr><td>Optical Debugger</td><td>Shader debug views (<code>debug="normals|displacement|bevel|fresnel"</code>), <code>glass.inspect()</code> conflict diagnostics and a Figma-style HUD via <code>@edinstvo/glass/debug</code>.</td></tr>
+  <tr><td>Optical magnification (<code>magnify</code>)</td><td>Turn any glass surface into a real optical magnifying loupe (<code>magnify="1.55"</code>) or concave lens (<code>&lt; 1</code>), with <code>--glass-magnify</code> and <code>transitionTo()</code> support.</td></tr>
+  <tr><td>Interactive click effects</td><td>Shader-driven <code>click-effect="freeze | crack | melt | defrost | prism | ripple"</code> with flexible <code>click-mode</code> (<code>toggle</code>, <code>hold</code>, <code>pulse</code>, <code>once</code>), custom wave color (<code>effect-tint</code>), width, spread, and JS methods.</td></tr>
+  <tr><td>Reactive optics (<code>reactive</code>)</td><td>Drive light angle, glint, zoom and dispersion live from <code>pointer</code>, <code>proximity</code> or <code>scroll</code> via HTML attributes or <code>glass.bindOptics()</code>.</td></tr>
+  <tr><td>Official React adapter &amp; <code>env-light</code></td><td>SSR-safe <code>&lt;Glass&gt;</code> / <code>&lt;GlassGroup&gt;</code> from <code>@edinstvo/glass/react</code>, per-pixel backdrop rim catching (<code>env-light</code>), and smooth <code>transitionTo()</code> morphing.</td></tr>
+  <tr><td>Adaptive <code>quality</code> &amp; Optical Debugger</td><td>Automatic GPU tiering (<code>quality="auto|low|high"</code>), <code>glass.inspect()</code> conflict diagnostics, and the Figma-style inspector at <code>@edinstvo/glass/debug</code>.</td></tr>
 </table>
 <div class="cards">
   <a href="material/"><b>Material &amp; Optics</b><span>Refraction, 7-tap dispersion, true gaussian frost, <code>transitionTo()</code> and presets.</span></a>
