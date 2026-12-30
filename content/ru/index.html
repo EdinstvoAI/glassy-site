@@ -11,18 +11,18 @@
   <a href="playground/">Открыть песочницу</a>
   <code>npm i @edinstvo/glass</code>
 </div>
-<h2 data-since="1.2.1">Что нового</h2>
+<h2 data-since="1.2.3">Что нового</h2>
 <table>
   <tr><th>Возможность</th><th>Что это даёт</th></tr>
-  <tr><td>HTML-атрибут <code>material</code></td><td>Переключай встроенные пресеты прямо в разметке через <code>material="regular"</code> / <code>material="clear"</code> или CSS <code>--glass-material</code>.</td></tr>
-  <tr><td>Оптическая волна по клику (<code>ripple</code>)</td><td>Преломляющая волна от точки нажатия через <code>ripple="0.8"</code> / <code>--glass-ripple</code> с поддержкой <code>prefers-reduced-motion</code>.</td></tr>
-  <tr><td>Реактивные CSS-переменные <code>--glass-*</code></td><td>Изменение <code>--glass-*</code> в <code>:hover</code>, <code>:active</code>, <code>:focus</code> или при смене <code>class</code> / <code>data-theme</code> обновляет WebGL2-шейдер на лету.</td></tr>
-  <tr><td>Авто-тон и плавная адаптация</td><td>Атрибут <code>data-glass-tone="light" | "dark"</code> и <code>--glass-ink</code>, плавные переходы <code>500 мс</code> (до <code>2000 мс</code>), сэмплинг <code>80 мс</code> и кристальная чёткость при <code>frost="0"</code>.</td></tr>
-  <tr><td>Canvas2D DOM-отрисовщик и оптика</td><td><code>source="auto"</code> захватывает составной HTML автоматически — вместе с 7-точечной дисперсией, SDF-тенями, 4 радиусами углов и аналитическими пружинами 60/120 Гц.</td></tr>
+  <tr><td>Официальный адаптер для React</td><td>SSR-безопасные компоненты <code>&lt;Glass&gt;</code> и <code>&lt;GlassGroup&gt;</code> из <code>@edinstvo/glass/react</code> с полной типизацией и без лишних зависимостей.</td></tr>
+  <tr><td>Цветная подсветка кромки (<code>env-light</code>)</td><td>Попиксельный захват оттенков соседних ярких элементов вдоль фаски и каёмки стекла без CPU readback.</td></tr>
+  <tr><td>Переходы материалов (<code>transitionTo</code>)</td><td>Плавный морфинг между <code>"clear"</code>, <code>"regular"</code> и кастомными слоями на одном элементе с <code>ease</code>, <code>linear</code> и пружинным <code>spring</code>.</td></tr>
+  <tr><td>Адаптивное качество (<code>quality</code>)</td><td><code>quality="auto" | "low" | "high"</code> (или <code>setGlassQuality()</code>) измеряет реальное время кадра, снижает DPR/размытие под нагрузкой и сам возвращается на high.</td></tr>
+  <tr><td>Оптический отладчик</td><td>Режимы шейдера (<code>debug="normals|displacement|bevel|fresnel"</code>), <code>glass.inspect()</code> с поиском CSS-конфликтов и инспектор <code>@edinstvo/glass/debug</code>.</td></tr>
 </table>
 <div class="cards">
-  <a href="material/"><b>Материал и оптика</b><span>Преломление, 7-точечная дисперсия, гауссово размытие, SDF-тени и пресеты.</span></a>
-  <a href="motion/"><b>Движение</b><span>Аналитические пружины 60/120 Гц, натяжение <code>pull</code>, желе и темп.</span></a>
-  <a href="merge/"><b>Слияние</b><span>Капли сливаются в одну форму и смешивают оттенки на перемычке.</span></a>
+  <a href="material/"><b>Материал и оптика</b><span>Преломление, 7-точечная дисперсия, гауссово размытие, <code>transitionTo()</code> и пресеты.</span></a>
+  <a href="lighting/"><b>Освещение</b><span>Свет сцены, локальные источники, отражения и цветная кромка <code>env-light</code>.</span></a>
+  <a href="debugger/"><b>Отладчик</b><span>Интерактивный инспектор в стиле Figma, режимы шейдера, превью фона и диагностика конфликтов.</span></a>
   <a href="examples/"><b>Примеры и рецепты</b><span>Интерактивные сцены и готовые паттерны: бегущая линза, свайп-подтверждение и поповеры.</span></a>
 </div>

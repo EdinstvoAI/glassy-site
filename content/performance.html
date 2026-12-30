@@ -15,3 +15,17 @@
 <h2>What adds load</h2>
 <p>Moving pieces, large areas of glass, and sources that change every frame, such as video or <code>live</code>. Pieces that stand still add almost nothing, and glass off screen is skipped.</p>
 <p>Glass that overlaps other glass is the most expensive case, because it has to redraw what lies under it. Up to 8 such pieces do this per frame. The rest look straight through to the backdrop, so a dense crowd stays smooth.</p>
+<h2 data-since="1.2.3">Adaptive quality (<code>quality</code>)</h2>
+<p>By default, every glass surface runs with <code>quality="auto"</code>. Glassy measures actual WebGL2 <code>update()</code> work time (not wall-clock gaps from idle tabs). If 20 consecutive active frames exceed <code>12 ms</code>, the surface automatically steps down to the <code>low</code> tier; once 60 frames stay below <code>5 ms</code>, it recovers back to <code>high</code>.</p>
+<table>
+  <tr><th>Tier</th><th>DPR cap</th><th>Dispersion</th><th>Blur target</th></tr>
+  <tr><td><code>high</code></td><td>Native (up to 2×)</td><td>7-tap spectral</td><td>1024 px</td></tr>
+  <tr><td><code>low</code></td><td>1×</td><td>3-tap RGB</td><td>512 px</td></tr>
+  <tr><td><code>auto</code></td><td colspan="3">Starts at <code>high</code>, steps down to <code>low</code> under sustained load, recovers automatically</td></tr>
+</table>
+<pre data-code="html"><edinstvo-glass quality="auto"></edinstvo-glass>
+<edinstvo-glass quality="low"></edinstvo-glass></pre>
+<pre data-code="js">import { setGlassQuality } from "@edinstvo/glass";
+
+// Global default for all surfaces (or override per-element via --glass-quality)
+setGlassQuality("auto");</pre>
