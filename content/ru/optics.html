@@ -7,6 +7,13 @@
   Содержимое
 </edinstvo-glass></pre>
 <p>На скользящих углах фаски шейдер подмешивает более чёткий сэмпл фона, поэтому изгиб заметен даже на матовом стекле. Если видно только размытие, убедись, что активен WebGL2 (<code>data-engine="webgl"</code>) и за стеклом есть фон с деталями.</p>
+<h2 data-since="1.2.4">Оптическая лупа (<code>magnify</code>)</h2>
+<p>Параметр <code>magnify</code> (диапазон <code>0.5–3</code>, по умолчанию <code>1</code>, также <code>--glass-magnify</code> в CSS) превращает любое стекло в увеличительную лупу (<code>&gt; 1</code>) или вогнутую линзу (<code>&lt; 1</code>). UV-координаты плавно масштабируются от центра элемента и бесшовно переходят в изогнутую фаску с полным преломлением, дисперсией и поддержкой <code>transitionTo()</code>. Потащи линзы ниже:</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="dot big" data-drag material="clear" magnify="1.55" depth="16" dispersion="0.24" env-light="0.55" shape="circle">1.55×</edinstvo-glass>
+  <edinstvo-glass class="dot big" data-drag material="clear" magnify="0.7" depth="16" dispersion="0.2" shape="circle">0.7×</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass material="clear" magnify="1.55" shape="circle" depth="16" dispersion="0.22"></edinstvo-glass></pre>
 <h2 data-since="1.2.0">7-точечная дисперсия и каустики</h2>
 <table>
   <tr><th>Режим</th><th>Поведение</th></tr>

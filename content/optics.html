@@ -7,6 +7,13 @@
   Content
 </edinstvo-glass></pre>
 <p>At grazing bevel angles, the shader blends in a sharper backdrop sample so the glass edge stays crisp even on frosted surfaces. If the glass only blurs, check that it is rendering in WebGL2 (<code>data-engine="webgl"</code>) over a backdrop with visible detail.</p>
+<h2 data-since="1.2.4">Optical magnification (<code>magnify</code>)</h2>
+<p>Set <code>magnify</code> (range <code>0.5–3</code>, default <code>1</code>, or <code>--glass-magnify</code> in CSS) to turn any glass surface into a real optical magnifying loupe (<code>&gt; 1</code>) or a concave wide-angle lens (<code>&lt; 1</code>). UV coordinates scale smoothly around the glass center and blend naturally into the curved bevel with full refraction, dispersion and <code>transitionTo()</code> support. Drag the loupe below:</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="dot big" data-drag material="clear" magnify="1.55" depth="16" dispersion="0.24" env-light="0.55" shape="circle">1.55×</edinstvo-glass>
+  <edinstvo-glass class="dot big" data-drag material="clear" magnify="0.7" depth="16" dispersion="0.2" shape="circle">0.7×</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass material="clear" magnify="1.55" shape="circle" depth="16" dispersion="0.22"></edinstvo-glass></pre>
 <h2 data-since="1.2.0">7-tap spectral dispersion &amp; caustics</h2>
 <table>
   <tr><th>Mode</th><th>Behavior</th></tr>

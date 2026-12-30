@@ -22,6 +22,51 @@
   <edinstvo-glass class="pill" material="clear" ripple="0.85" press="0.5" glow="0.6">Click me</edinstvo-glass>
 </div>
 <pre data-code="html"><edinstvo-glass ripple="0.75" press="0.5" glow="0.6">Click me</edinstvo-glass></pre>
+<h2 data-since="1.2.4">Interactive click effects (<code>click-effect</code>)</h2>
+<p>Beyond <code>ripple</code>, Glassy ships a flexible shader-driven click effects system — click any card below to toggle or fire each effect:</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" material="clear" click-effect="freeze" click-mode="toggle" effect-strength="0.88" effect-grain="0.5">Freeze (Baikal ice)</edinstvo-glass>
+  <edinstvo-glass class="card" material="clear" click-effect="crack" click-mode="toggle" effect-strength="0.88" effect-spread="1.3">Crack (shards)</edinstvo-glass>
+  <edinstvo-glass class="card" frost="0.65" click-effect="defrost" click-mode="toggle" effect-duration="1500">Defrost (pockets)</edinstvo-glass>
+  <edinstvo-glass class="card" material="clear" click-effect="prism" click-mode="pulse" effect-tint="#38bdf8" effect-width="1.2" effect-spread="1.5">Prism wave</edinstvo-glass>
+</div>
+<table>
+  <tr><th>Attribute / CSS var</th><th>Values / Range</th><th>Default</th><th>What it does</th></tr>
+  <tr><td><code>click-effect</code> / <code>--glass-click-effect</code></td><td><code>off</code> | <code>freeze</code> | <code>melt</code> | <code>defrost</code> | <code>crack</code> | <code>prism</code> | <code>ripple</code></td><td><code>off</code></td><td>Selects the shader click effect (shorthand <code>freeze</code> attribute also enables <code>freeze</code>).</td></tr>
+  <tr><td><code>click-mode</code> / <code>--glass-click-mode</code></td><td><code>toggle</code> | <code>hold</code> | <code>pulse</code> | <code>once</code></td><td><code>toggle</code> (<code>pulse</code> for <code>prism</code>/<code>ripple</code>)</td><td>Controls whether clicking toggles, holds while pressed, fires a single pulse, or locks until cleared.</td></tr>
+  <tr><td><code>effect-strength</code> / <code>--glass-effect-strength</code></td><td><code>0–1</code></td><td><code>0.75</code></td><td>Scales overall optical intensity of the effect.</td></tr>
+  <tr><td><code>effect-duration</code> / <code>--glass-effect-duration</code></td><td><code>100–4000</code> ms</td><td><code>650</code> (<code>1300</code> for <code>melt</code>/<code>defrost</code>)</td><td>Animation or wave propagation duration in milliseconds.</td></tr>
+  <tr><td><code>effect-grain</code> / <code>--glass-effect-grain</code></td><td><code>0–1</code></td><td><code>0.35</code></td><td>Bubble density in <code>freeze</code> or fracture shard density in <code>crack</code>.</td></tr>
+  <tr><td><code>effect-width</code> / <code>--glass-effect-width</code></td><td><code>0.2–2.5</code></td><td><code>1</code></td><td>Wave ring width for <code>prism</code> / <code>ripple</code>, or thaw transition width for <code>melt</code> / <code>defrost</code>.</td></tr>
+  <tr><td><code>effect-spread</code> / <code>--glass-effect-spread</code></td><td><code>0–2.5</code></td><td><code>1</code></td><td>Chromatic RGB split width for <code>prism</code> and fractured <code>crack</code> facets.</td></tr>
+  <tr><td><code>effect-tint</code> / <code>--glass-effect-tint</code></td><td>CSS color | <code>auto</code> | <code>none</code></td><td><code>auto</code></td><td>Custom wave or ice color (<code>auto</code> = rainbow spectrum for <code>prism</code>, deep cyan for <code>freeze</code>).</td></tr>
+</table>
+<pre data-code="js">// Programmatic control on &lt;edinstvo-glass&gt; or attachGlass()
+glass.triggerEffect({ x: 180, y: 90, effect: "crack" });
+glass.clearEffect();
+glass.toggleEffect();
+glass.freeze();
+glass.unfreeze();
+glass.toggleFreeze();
+
+glass.addEventListener("glass-effect", (e) => {
+  console.log(e.detail); // { effect: "freeze", active: true }
+});</pre>
+<h2 data-since="1.2.4">Reactive optics (<code>reactive</code> &amp; <code>bindOptics</code>)</h2>
+<p>Drive glass lighting, glint, refraction, magnification or dispersion live from cursor position, proximity or viewport scroll — using a single shared passive listener and zero idle frames:</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" material="clear" reactive="pointer" reactive-strength="0.95" light="0.45" glint="0.5" env-light="0.45">Move cursor around</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass material="clear" reactive="pointer" reactive-strength="0.9"></edinstvo-glass></pre>
+<pre data-code="js">const unbind = glass.bindOptics({
+  source: "proximity", // "pointer" | "proximity" | "scroll"
+  radius: 260,
+  map: {
+    magnify: [1, 1.24],
+    dispersion: [0.05, 0.5],
+    envLight: [0.25, 0.9],
+  },
+});</pre>
 <h2 data-since="1.2.0">Global tempo</h2>
 <p>Set <code>tempo="quick"</code> on snappy controls like tabs or sliders, or change the default tempo for the whole page:</p>
 <pre data-code="js">import { setMotionTempo, getMotionTempo } from "@edinstvo/glass";

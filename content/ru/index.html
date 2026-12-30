@@ -11,14 +11,14 @@
   <a href="playground/">Открыть песочницу</a>
   <code>npm i @edinstvo/glass</code>
 </div>
-<h2 data-since="1.2.3">Что нового</h2>
+<h2 data-since="1.2.4">Что нового</h2>
 <table>
   <tr><th>Возможность</th><th>Что это даёт</th></tr>
-  <tr><td>Официальный адаптер для React</td><td>SSR-безопасные компоненты <code>&lt;Glass&gt;</code> и <code>&lt;GlassGroup&gt;</code> из <code>@edinstvo/glass/react</code> с полной типизацией и без лишних зависимостей.</td></tr>
-  <tr><td>Цветная подсветка кромки (<code>env-light</code>)</td><td>Попиксельный захват оттенков соседних ярких элементов вдоль фаски и каёмки стекла без CPU readback.</td></tr>
-  <tr><td>Переходы материалов (<code>transitionTo</code>)</td><td>Плавный морфинг между <code>"clear"</code>, <code>"regular"</code> и кастомными слоями на одном элементе с <code>ease</code>, <code>linear</code> и пружинным <code>spring</code>.</td></tr>
-  <tr><td>Адаптивное качество (<code>quality</code>)</td><td><code>quality="auto" | "low" | "high"</code> (или <code>setGlassQuality()</code>) измеряет реальное время кадра, снижает DPR/размытие под нагрузкой и сам возвращается на high.</td></tr>
-  <tr><td>Оптический отладчик</td><td>Режимы шейдера (<code>debug="normals|displacement|bevel|fresnel"</code>), <code>glass.inspect()</code> с поиском CSS-конфликтов и инспектор <code>@edinstvo/glass/debug</code>.</td></tr>
+  <tr><td>Оптическая лупа (<code>magnify</code>)</td><td>Настоящее увеличение фона (<code>magnify="1.55"</code>) или вогнутая линза (<code>&lt; 1</code>) с плавным переходом к фаске, <code>--glass-magnify</code> и <code>transitionTo()</code>.</td></tr>
+  <tr><td>Эффекты по клику (<code>click-effect</code>)</td><td>Шейдерные <code>freeze</code> (прозрачный байкальский лёд), <code>crack</code> (физический скол осколков), <code>melt</code>, <code>defrost</code>, настраиваемая волна <code>prism</code> и <code>ripple</code> с режимами <code>toggle | hold | pulse | once</code>.</td></tr>
+  <tr><td>Реактивная оптика (<code>reactive</code>)</td><td>Свет, блик, зум и дисперсия живьём реагируют на <code>pointer</code>, <code>proximity</code> или <code>scroll</code> через HTML-атрибуты или <code>glass.bindOptics()</code>.</td></tr>
+  <tr><td>React-адаптер и <code>env-light</code></td><td>SSR-безопасные <code>&lt;Glass&gt;</code> / <code>&lt;GlassGroup&gt;</code> из <code>@edinstvo/glass/react</code>, цветная кромка от окружения (<code>env-light</code>) и переходы <code>transitionTo()</code>.</td></tr>
+  <tr><td>Адаптивное <code>quality</code> и Отладчик</td><td>Авто-масштабирование GPU (<code>quality="auto|low|high"</code>), диагностика <code>glass.inspect()</code> и инспектор в стиле Figma в <code>@edinstvo/glass/debug</code>.</td></tr>
 </table>
 <div class="cards">
   <a href="material/"><b>Материал и оптика</b><span>Преломление, 7-точечная дисперсия, гауссово размытие, <code>transitionTo()</code> и пресеты.</span></a>
