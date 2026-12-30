@@ -39,6 +39,14 @@ edinstvo-glass.card:hover {
 :root[data-theme="dark"] edinstvo-glass.card {
   --glass-rim: 0.32;
 }</pre>
+<h2 data-since="1.2.3">Material-to-material transitions (<code>transitionTo</code>)</h2>
+<p>Smoothly morph a single glass surface from frosted to crystal-clear (or any custom material layer) with <code>glass.transitionTo(target, { duration, easing })</code>. Supports <code>"ease"</code>, <code>"linear"</code> and <code>"spring"</code> (preserving momentum on mid-flight interruption), seamless <code>frost="0"</code> crossfade, linear-energy colour mixing and shortest-arc <code>lightAngle</code>:</p>
+<pre data-code="js">await glass.transitionTo("clear", { duration: 480, easing: "spring" });
+
+await glass.transitionTo(
+  { frost: 0.65, transparency: 0.84, tint: "#101116", adaptation: "off" },
+  { duration: 480, easing: "ease" },
+);</pre>
 <h2 data-since="1.2.0" data-kind="updated">All material settings</h2>
 <table>
   <tr><th>Attribute</th><th>Range</th><th>Default</th><th>What it does</th></tr>
@@ -60,6 +68,7 @@ edinstvo-glass.card:hover {
   <tr><td><code>stroke-thickness</code></td><td>0 to 8 px</td><td>1</td><td>Visible rim stroke width independent of optical thickness</td></tr>
   <tr><td><code>glint</code></td><td>0 to 1</td><td>0.35</td><td>Sharp specular highlight driven by surface normal and light half-vector</td></tr>
   <tr><td><code>reflection</code></td><td>0 to 1</td><td>0</td><td>Dielectric Fresnel environment reflection from the backdrop</td></tr>
+  <tr><td><code>env-light</code></td><td>0 to 1</td><td>0</td><td>Per-pixel environment rim colour catch &amp; soft inward edge scatter from bright nearby elements</td></tr>
   <tr><td><code>bloom</code></td><td>0 to 1</td><td>0.08</td><td>Soft internal glow along bright highlights</td></tr>
   <tr><td><code>adaptation</code></td><td>off | tint | contrast | full</td><td>off</td><td>Automatic contrast adaptation and <code>--glass-foreground</code> text colour</td></tr>
 </table>

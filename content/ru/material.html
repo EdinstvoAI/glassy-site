@@ -39,6 +39,14 @@ edinstvo-glass.card:hover {
 :root[data-theme="dark"] edinstvo-glass.card {
   --glass-rim: 0.32;
 }</pre>
+<h2 data-since="1.2.3">Плавные переходы между материалами (<code>transitionTo</code>)</h2>
+<p>Превращай одно и то же стекло из матового в кристально прозрачное (или в любой кастомный слой материала) через <code>glass.transitionTo(target, { duration, easing })</code>. Поддерживаются <code>"ease"</code>, <code>"linear"</code> и <code>"spring"</code> (с сохранением скорости при перехвате на лету), бесшовный выход из <code>frost="0"</code>, линейная энергия цветов и кратчайшая дуга <code>lightAngle</code>:</p>
+<pre data-code="js">await glass.transitionTo("clear", { duration: 480, easing: "spring" });
+
+await glass.transitionTo(
+  { frost: 0.65, transparency: 0.84, tint: "#101116", adaptation: "off" },
+  { duration: 480, easing: "ease" },
+);</pre>
 <h2 data-since="1.2.0" data-kind="updated">Все параметры материала</h2>
 <table>
   <tr><th>Атрибут</th><th>Диапазон</th><th>По умолчанию</th><th>За что отвечает</th></tr>
@@ -60,6 +68,7 @@ edinstvo-glass.card:hover {
   <tr><td><code>stroke-thickness</code></td><td>0 – 8 px</td><td>1</td><td>Толщина световой кромки независимо от оптической толщины</td></tr>
   <tr><td><code>glint</code></td><td>0 – 1</td><td>0.35</td><td>Острый блик по нормали и вектору полуугла света</td></tr>
   <tr><td><code>reflection</code></td><td>0 – 1</td><td>0</td><td>Отражение окружения по уравнениям Френеля</td></tr>
+  <tr><td><code>env-light</code></td><td>0 – 1</td><td>0</td><td>Локальный попиксельный захват цвета соседних ярких элементов по каёмке и мягкое внутреннее свечение</td></tr>
   <tr><td><code>bloom</code></td><td>0 – 1</td><td>0.08</td><td>Мягкое свечение ярких бликов</td></tr>
   <tr><td><code>adaptation</code></td><td>off | tint | contrast | full</td><td>off</td><td>Автоматическая адаптация контраста и цвет текста <code>--glass-foreground</code></td></tr>
 </table>

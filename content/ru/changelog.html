@@ -1,9 +1,34 @@
 <p>Полный архив версий <code>@edinstvo/glass</code> — все улучшения оптики, физики и API от <code>v1.0.0</code> до <code>v{{version}}</code>. Любую версию из архива можно поставить командой <code>npm i @edinstvo/glass@&lt;версия&gt;</code>.</p>
 
+<h2>v1.2.3</h2>
+<div class="release-meta">
+  <span class="release-date">30 дек 2026</span>
+  <span class="release-tag is-latest">Актуальная</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.3">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.3">GitHub ↗</a>
+</div>
+<ul>
+  <li><strong>Официальный React / Next.js адаптер (<code>@edinstvo/glass/react</code>):</strong> SSR-безопасные компоненты <code>&lt;Glass&gt;</code> и <code>&lt;GlassGroup&gt;</code> без зависимостей, с <code>forwardRef</code>, полной типизацией TypeScript и автосинхронизацией DOM-свойств (опциональный peer <code>react &gt;= 18</code>).</li>
+  <li><strong>Локальный свет окружения по каёмке (<code>env-light</code>):</strong> попиксельный захват цвета соседних ярких элементов вдоль фаски и внешней кромки + мягкое внутреннее свечение из mipmap'ов <code>uBackdrop</code> без CPU readback'ов.</li>
+  <li><strong>Переходы между материалами (<code>transitionTo</code>):</strong> плавное превращение одного стекла (<code>ease</code>, <code>linear</code>, <code>spring</code>) с бесшовным выходом из <code>frost="0"</code>, линейной энергией цветов, кратчайшей дугой <code>lightAngle</code> и сохранением инерции при перехвате на лету.</li>
+  <li><strong>Авто-адаптация производительности (<code>quality</code>):</strong> <code>quality="auto" | "low" | "high"</code>, <code>--glass-quality</code> и <code>setGlassQuality()</code> автоматически снижают тир до <code>low</code> (DPR 1, 3-tap дисперсия, blur cap <code>512px</code>) на тяжёлых кадрах и восстанавливаются на быстрых.</li>
+  <li><strong>Оптический отладчик (<code>@edinstvo/glass/debug</code>, <code>debug</code> и <code>inspect()</code>):</strong> нулевой оверхед в ядре + чистый Figma-инспектор в режиме разработчика с кнопкой-логотипом Glassy, постоянным выбором <code>⌖</code>, мультивыбором (<code>Shift+Click</code>), общим режимом <code>Page · All</code>, превью фона, детектором визуальных CSS-конфликтов, живыми слайдерами и списком слоёв.</li>
+  <li><strong>Фиксы фона и переходов:</strong> оповещение всех стёкол при асинхронной загрузке общего <code>background: url(...)</code> / inline <code>&lt;svg&gt;</code>, сброс <code>--glass-foreground</code> при <code>transitionTo</code> в <code>adaptation="off"</code> и устранение лишнего таймера <code>BackdropAnalyzer</code> на анимированных canvas.</li>
+</ul>
+
+<h2>v1.2.2</h2>
+<div class="release-meta">
+  <span class="release-date">30 дек 2026</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.2">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.2">GitHub ↗</a>
+</div>
+<ul>
+  <li><strong>Обновление документации:</strong> синхронизированы <code>README.md</code>, <code>SKILL.md</code> и <code>docs/recipes.md</code> под <code>1.2.x</code>, добавлены рецепты адаптивного хедера и реактивной hover-карточки.</li>
+</ul>
+
 <h2>v1.2.1</h2>
 <div class="release-meta">
   <span class="release-date">23 дек 2026</span>
-  <span class="release-tag is-latest">Актуальная</span>
   <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.1">npm ↗</a>
   <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.1">GitHub ↗</a>
 </div>

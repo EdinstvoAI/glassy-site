@@ -12,8 +12,10 @@
 <h2>Точки входа пакета</h2>
 <table>
   <tr><th>Импорт</th><th>Что даёт</th></tr>
-  <tr><td><code>@edinstvo/glass</code></td><td><code>attachGlass</code>, <code>defineGlass</code>, <code>setSceneLight</code>, <code>setSceneMaterial</code>, <code>getSceneMaterial</code>, <code>setMotionTempo</code>, <code>getMotionTempo</code>, <code>materialPresets</code>, <code>defaults</code>, <code>ranges</code>, <code>motionDefaults</code>, <code>motionRanges</code>, <code>geometryDefaults</code>, резолверы и классы.</td></tr>
+  <tr><td><code>@edinstvo/glass</code></td><td><code>attachGlass</code>, <code>defineGlass</code>, <code>setSceneLight</code>, <code>setSceneMaterial</code>, <code>getSceneMaterial</code>, <code>setMotionTempo</code>, <code>getMotionTempo</code>, <code>setGlassQuality</code>, <code>getGlassQuality</code>, <code>materialPresets</code>, <code>MaterialTransition</code>, <code>QualityMonitor</code>, <code>defaults</code>, <code>ranges</code>, резолверы и классы.</td></tr>
   <tr><td><code>@edinstvo/glass/define</code></td><td>Регистрирует веб-компоненты <code>&lt;edinstvo-glass&gt;</code> и <code>&lt;edinstvo-glass-group&gt;</code>.</td></tr>
+  <tr><td><code>@edinstvo/glass/react</code></td><td>SSR-безопасные компоненты <code>&lt;Glass&gt;</code> и <code>&lt;GlassGroup&gt;</code> для React и Next.js (опциональный peer <code>react &gt;= 18</code>).</td></tr>
+  <tr><td><code>@edinstvo/glass/debug</code></td><td>Оптический отладчик в стиле Figma (<code>enableGlassDebugger()</code>) для режима разработчика.</td></tr>
   <tr><td><code>@edinstvo/glass/glass.css</code></td><td>Базовые стили на <code>backdrop-filter</code> для страниц без JS или GPU.</td></tr>
 </table>
 <h2>Теги</h2>
@@ -43,6 +45,9 @@
   <tr><td><code>shadow</code></td><td><code>0</code>–<code>1</code> (по умолчанию <code>0.22</code>)</td><td>Двухслойная SDF-тень по контуру прямо в фрагментном шейдере.</td></tr>
   <tr><td><code>pull</code></td><td><code>0</code>–<code>1</code> (по умолчанию <code>0.35</code>)</td><td>Резиновое растяжение с сохранением объёма при перетаскивании.</td></tr>
   <tr><td><code>ripple</code></td><td><code>0</code>–<code>1</code> (по умолчанию <code>0</code>)</td><td>Оптическая преломляющая волна от точки нажатия.</td></tr>
+  <tr><td><code>env-light</code></td><td><code>0</code>–<code>1</code> (по умолчанию <code>0</code>)</td><td>Локальный захват цвета соседних ярких элементов по каёмке и мягкое внутреннее свечение.</td></tr>
+  <tr><td><code>quality</code></td><td><code>auto</code> | <code>low</code> | <code>high</code> (по умолчанию <code>auto</code>)</td><td>Адаптивное качество GPU (<code>low</code> ограничивает DPR до <code>1</code>, 3-tap дисперсия, blur cap <code>512px</code>).</td></tr>
+  <tr><td><code>debug</code></td><td><code>off</code> | <code>normals</code> | <code>displacement</code> | <code>bevel</code> | <code>fresnel</code></td><td>Режим визуализации стадий шейдера с нулевой ценой при <code>off</code>.</td></tr>
   <tr><td><code>dispersion-mode</code></td><td><code>artistic</code> | <code>physical</code></td><td>Художественная 7-точечная дисперсия вдоль луча или физическая модель Коши.</td></tr>
   <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>режим / <code>0–1</code> / <code>0–2000</code> мс / цвет</td><td>Плавная автоадаптация контраста (по умолчанию <code>500 мс</code>) и расчёт цвета текста <code>--glass-foreground</code>.</td></tr>
 </table>
@@ -54,6 +59,8 @@
   <tr><td><code>source</code></td><td>свойство</td><td>Селектор, <code>"auto"</code> или DOM-элемент <code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code>.</td></tr>
   <tr><td><code>invalidate()</code></td><td>метод</td><td>Принудительно переснимает фон и перерисовывает стекло на следующем кадре.</td></tr>
   <tr><td><code>show()</code> / <code>hide()</code></td><td>метод</td><td>Анимируют появление или скрытие стекла и возвращают Promise по завершении.</td></tr>
+  <tr><td><code>transitionTo(target, opts?)</code></td><td>метод</td><td>Плавно переводит стекло в <code>"clear"</code>, <code>"regular"</code> или любой <code>MaterialLayer</code> (<code>ease</code> | <code>linear</code> | <code>spring</code>).</td></tr>
+  <tr><td><code>inspect()</code></td><td>метод</td><td>Возвращает живую диагностику (движок, качество, тайминг, фон, переопределения, пропущенные эффекты и визуальные конфликты).</td></tr>
 </table>
 <pre data-code="js">import { materialPresets } from "@edinstvo/glass";
 
@@ -72,6 +79,8 @@ glass.remove();</pre>
   <tr><td><code>data-glass-tone</code></td><td>Тон фона под стеклом (<code>"light"</code> или <code>"dark"</code>) при активной адаптации.</td></tr>
   <tr><td><code>data-glass-contrast</code></td><td>Оценка контрастности в режимах <code>contrast</code> и <code>full</code>.</td></tr>
   <tr><td><code>data-glass-adapting</code></td><td>Присутствует во время плавного перехода адаптации (<code>adaptationDuration</code>).</td></tr>
+  <tr><td><code>data-glass-transitioning</code></td><td>Присутствует во время работы <code>transitionTo()</code>.</td></tr>
+  <tr><td><code>data-glass-quality</code></td><td>Активный тир качества (<code>"high"</code> или <code>"low"</code>).</td></tr>
 </table>
 <h2 data-since="1.2.1" data-kind="updated">CSS-переменные</h2>
 <p>Любой параметр материала или движения можно задавать реактивно через <code>--glass-</code> — включая <code>:hover</code>, <code>:active</code>, <code>:focus</code> и смену <code>class</code> / <code>data-theme</code>:</p>
@@ -97,6 +106,7 @@ glass.remove();</pre>
   <tr><td><code>setSceneLight(light)</code></td><td>Задаёт свет для всей страницы. <code>null</code> сбрасывает настройку.</td></tr>
   <tr><td><code>setSceneMaterial(layer)</code> / <code>getSceneMaterial()</code></td><td>Задаёт или читает базовый материал страницы (включая <code>adaptation</code>, <code>adaptationDuration</code>, <code>shadow</code>). <code>null</code> очищает.</td></tr>
   <tr><td><code>setMotionTempo(tempo)</code> / <code>getMotionTempo()</code></td><td>Устанавливает или читает глобальный темп пружин (<code>"default"</code> или <code>"quick"</code>).</td></tr>
+  <tr><td><code>setGlassQuality(quality)</code> / <code>getGlassQuality()</code></td><td>Устанавливает или читает глобальную политику качества (<code>"auto"</code>, <code>"low"</code> или <code>"high"</code>).</td></tr>
   <tr><td><code>materialPresets</code></td><td>Готовые пресеты: <code>materialPresets.regular</code> и <code>materialPresets.clear</code>.</td></tr>
   <tr><td><code>attachGlass(element, options)</code></td><td>Превращает любой HTML-элемент в стекло без кастомных тегов. Возвращает <code>{ set, invalidate, show, hide, destroy }</code>.</td></tr>
   <tr><td><code>defineGlass(tagName)</code></td><td>Регистрирует теги под твоим именем (например, <code>my-glass</code> и <code>my-glass-group</code>).</td></tr>

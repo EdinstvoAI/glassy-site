@@ -1,0 +1,48 @@
+<p>В Glassy встроен двухуровневый оптический отладчик: бесплатные хуки <code>debug</code> и <code>inspect()</code> в ядре и отдельный Figma-инспектор в <code>@edinstvo/glass/debug</code>, который не попадает в прод-бандл без явного импорта.</p>
+
+<h2 data-since="1.2.3">Режим разработчика (HUD)</h2>
+<p>Включай отладчик только в dev-режиме. По умолчанию он стартует свёрнутым в кнопку с логотипом Glassy в правом нижнем углу; клик по <code>✕</code> сворачивает панель обратно в логотип.</p>
+<pre data-code="js">if (import.meta.env.DEV) {
+  import("@edinstvo/glass/debug").then(({ enableGlassDebugger }) => {
+    enableGlassDebugger();
+  });
+}</pre>
+<p>Попробуй живой инспектор прямо на этой странице:</p>
+<div class="stage" data-stage>
+  <edinstvo-glass id="dbg-sample-1" class="card" material="regular" env-light="0.8">Regular + env-light</edinstvo-glass>
+  <edinstvo-glass id="dbg-sample-2" class="card" material="clear" dispersion="0.4">Clear lens</edinstvo-glass>
+</div>
+<p><button type="button" id="launch-debugger" style="padding:8px 16px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;font:600 13px/1.2 inherit;cursor:pointer;">Открыть Glassy Inspector</button></p>
+<script type="module">
+  const btn = document.getElementById("launch-debugger");
+  let handle = null;
+  btn?.addEventListener("click", async () => {
+    if (handle) { handle.destroy(); handle = null; return; }
+    const { enableGlassDebugger } = await import("/glass/debug.js");
+    handle = enableGlassDebugger({ collapsed: false });
+  });
+</script>
+
+<h2 data-since="1.2.3">Возможности инспектора</h2>
+<ul>
+  <li><strong>Постоянный выбор (<code>⌖</code>):</strong> курсор <code>crosshair</code> подсвечивает любое стекло при наведении и выбирает кликом без проваливания нажатий и драга в интерфейс. Выход — <code>Esc</code>.</li>
+  <li><strong>Мультивыбор и общий режим <code>Page · All</code>:</strong> зажми <code>Shift</code> или <code>Cmd/Ctrl</code> для выбора нескольких элементов, или нажми <code>Clear</code> (либо кликни по пустому месту), чтобы переключать <code>Stage</code>, <code>Quality Policy</code>, слайдеры <code>Design</code>, <code>↻</code> и <code>CSS</code> сразу для всех стёкол на странице.</li>
+  <li><strong>Стадии рендера:</strong> живое переключение <code>Final</code>, <code>Normals</code>, <code>Shift</code> (смещение преломления), <code>Bevel</code> (SDF-фаска) и <code>Fresnel</code>.</li>
+  <li><strong>Превью фона и слои:</strong> пропорциональное превью захваченного <code>uBackdrop</code> и вкладка <code>Layers</code> в стиле Figma с <code>z</code>-порядком, размерами и стрелками перекрытий (<code>↑</code> / <code>↓</code>).</li>
+  <li><strong>Детектор визуальных конфликтов:</strong> автоматически ловит <code>overflow: hidden/clip</code>, двойной CSS <code>backdrop-filter</code>, непрозрачный фон, CSS <code>filter</code> на предках, пережатый <code>depth</code>, низкий WCAG-контраст и причины CSS-фолбэка, плюс <code>Copy JSON</code> в один клик.</li>
+</ul>
+
+<h2 data-since="1.2.3">API в ядре (без HUD)</h2>
+<p>Задай <code>debug="normals" | "displacement" | "bevel" | "fresnel"</code> прямо на элементе или вызови <code>inspect()</code> у <code>&lt;edinstvo-glass&gt;</code> / <code>attachGlass()</code>:</p>
+<pre data-code="js">const glass = document.querySelector("edinstvo-glass");
+console.log(glass.inspect());
+// {
+//   engine: "webgl",
+//   ready: true,
+//   quality: "high",
+//   lastFrameMs: 0.4,
+//   backdrop: { kind: "capture", width: 888, height: 888, live: false },
+//   materialSources: { frost: "local", envLight: "css" },
+//   skippedEffects: ["reflection (0)", "adaptation (off)"],
+//   issues: []
+// }</pre>
