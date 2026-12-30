@@ -9,7 +9,9 @@ description: Integrate and configure Glassy (@edinstvo/glass) WebGL2 liquid-glas
 
 - **Package name:** `@edinstvo/glass` (zero runtime dependencies, WebGL2 + Canvas2D DOM backdrop painter, automatic CSS `backdrop-filter` fallback).
 - **Web Components:** `import "@edinstvo/glass/define";` registers `<edinstvo-glass>` and `<edinstvo-glass-group>`.
-- **Programmatic API:** `import { attachGlass, setSceneLight, setSceneMaterial, setMotionTempo } from "@edinstvo/glass";`
+- **React / Next.js:** `import { Glass, GlassGroup } from "@edinstvo/glass/react";` (SSR-safe, typed, optional `react >= 18` peer).
+- **Optical Debugger (dev-only HUD):** `import { enableGlassDebugger } from "@edinstvo/glass/debug";`
+- **Programmatic API:** `import { attachGlass, setSceneLight, setSceneMaterial, setMotionTempo, setGlassQuality } from "@edinstvo/glass";`
 - **No-JS / CSS fallback stylesheet:** `import "@edinstvo/glass/glass.css";`
 - **Plain HTML (no bundler):** `import "https://esm.sh/@edinstvo/glass/define";`
 
@@ -17,8 +19,8 @@ description: Integrate and configure Glassy (@edinstvo/glass) WebGL2 liquid-glas
 
 | Attribute / Prop | Range / Values | Default | Notes |
 | --- | --- | --- | --- |
-| `material` | `regular` \| `clear` | — | Built-in preset directly in HTML (or `--glass-material` in CSS) |
-| `frost` | `0`–`1` | `0.18` | Frosted Gaussian blur strength (`0` stays crystal-sharp even under `adaptation="full"`) |
+| `material` | `regular` \| `clear` | — | Built-in material preset (also via `--glass-material`) |
+| `frost` | `0`–`1` | `0.18` | Frosted Gaussian blur strength (`0` = crystal sharp, no blur) |
 | `refraction` | `0`–`1` | `0.65` | Snell refraction bend strength |
 | `ior` | `1`–`2.4` | `1.5` | Refractive index (`1` = no bend) |
 | `thickness` | `0`–`96` | `18` | Optical thickness in CSS px |
@@ -30,19 +32,28 @@ description: Integrate and configure Glassy (@edinstvo/glass) WebGL2 liquid-glas
 | `shadow` | `0`–`1` | `0.22` | Fragment-shader SDF drop shadow (works on all shapes & groups) |
 | `light` / `glint` / `rim` | `0`–`1` | `0.3` / `0.35` / `0.25` | Studio light, specular highlight, edge rim |
 | `reflection` | `0`–`1` | `0` | Dielectric Fresnel environment reflection |
-| `adaptation` | `off` \| `tint` \| `contrast` \| `full` | `off` | Smooth adaptive contrast (`500ms` default, up to `2000ms`), sets `data-glass-tone="light"\|"dark"`, `--glass-foreground` & `--glass-ink` |
+| `adaptation` | `off` \| `tint` \| `contrast` \| `full` | `off` | WCAG-targeted adaptive contrast, `data-glass-tone="light\|dark"`, `--glass-foreground` / `--glass-ink` |
+| `adaptation-duration` | `0`–`2000` | `500` | Smooth adaptive transition duration in ms |
 | `shape` | `rounded-rect` \| `circle` \| `ellipse` \| `superellipse` \| `path` | `rounded-rect` | `rounded-rect` supports 4 individual CSS `border-radius` corners |
 | `tempo` | `default` \| `quick` | `default` | Analytical spring speed preset |
 | `merge` | `0`–`64` | `0` | Smooth SDF union radius inside `<edinstvo-glass-group>` |
 | `pull` / `press` / `jelly` | `0`–`1` | `0.35` / `0.5` / `0.6` | Rubber-band drag pull, press swell, out-of-phase liquid wobble |
-| `ripple` | `0`–`1` | `0` | Optical click refraction wave (`--glass-ripple`), respects `prefers-reduced-motion` |
+| `ripple` | `0`–`1` (or boolean) | `0` | Optical click refraction wave (`<edinstvo-glass ripple>` or `--glass-ripple`) |
+| `quality` | `auto` \| `low` \| `high` | `auto` | Adaptive GPU scaling (`low` caps DPR to `1`, 3-tap dispersion, `512px` blur; also `--glass-quality` and `setGlassQuality`) |
+| `env-light` | `0`–`1` | `0` | Per-pixel environment-aware rim color catch & soft inward edge scatter |
+| `debug` | `off` \| `normals` \| `displacement` \| `bevel` \| `fresnel` | `off` | Shader diagnostic visualization (pair with `el.inspect()` or `@edinstvo/glass/debug`) |
 
-## Reactive CSS Custom Properties (v1.2.1+)
+## Transitions & Inspection
 
-- All `--glass-*` custom properties (including `--glass-material`, `--glass-frost`, `--glass-ripple`) react automatically to `:hover`, `:active`, `:focus`, and root `class` / `data-theme` changes.
+- `await el.transitionTo("clear" | "regular" | MaterialLayer, { duration?: number, easing?: "ease" | "linear" | "spring" })` smoothly morphs material optics on one element with mid-flight retargeting.
+- `el.inspect()` returns engine status, quality tier, backdrop metadata, effective material, skipped effects, frame timing, and actionable diagnostics.
+
+## Reactive CSS Custom Properties
+
+- All `--glass-*` tokens (`--glass-frost`, `--glass-tint`, `--glass-depth`, `--glass-material`, `--glass-ripple`, etc.) automatically re-evaluate on `:hover`, `:active`, `:focus-visible`, `@media (prefers-color-scheme: dark)`, and `class` / `data-theme` changes on `<html>` or `<body>`.
 
 ## Backdrop & Readiness
 
-- `source="auto"` (default) auto-detects `<img>`, `<canvas>`, `<video>`, CSS backgrounds, and composite HTML content behind the glass via the built-in Canvas2D DOM painter. `<video>` reacts to `play`/`pause`/`seeked`/`ended`, and dynamic `<img>.src` swaps recapture automatically.
+- `source="auto"` (default) auto-detects `<img>`, `<canvas>`, `<video>`, CSS backgrounds, and composite HTML content behind the glass via the built-in Canvas2D DOM painter.
 - CSS fallback remains visible until `[data-glass-ready]` is set after the first successful WebGL2 paint (zero init flash).
 - Cross-origin `<img>` backdrops require `crossorigin="anonymous"` and valid CORS headers; otherwise Glassy falls back cleanly to CSS (`data-engine="css"`) and recovers automatically when `source` is updated to a valid target.

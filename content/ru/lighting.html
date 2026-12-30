@@ -1,0 +1,78 @@
+<p>Настрой свет один раз для всей страницы — каждое стекло подхватит его автоматически, а любой отдельный элемент может переопределить только один параметр, не трогая остальные.</p>
+<pre data-code="js">import { setSceneLight } from "@edinstvo/glass";
+
+setSceneLight({ direction: "top-left", intensity: "80%", color: "white", softness: 0.6, diffusion: 0.2 });</pre>
+<div class="lights" data-lights>
+  <label><span>Направление</span><input type="range" name="direction" min="-180" max="180" value="-45"></label>
+  <label><span>Сила</span><input type="range" name="intensity" min="0" max="1" step="0.01" value="0.8"></label>
+  <label><span>Цвет</span><input type="color" name="color" value="#ffffff"></label>
+  <label><span>Мягкость</span><input type="range" name="softness" min="0" max="1" step="0.01" value="0.3"></label>
+  <label><span>Рассеивание</span><input type="range" name="diffusion" min="0" max="1" step="0.01" value="0.1"></label>
+  <label><input type="checkbox" name="dynamic-refraction"><span>Динамическое преломление (бета)</span></label>
+  <label><input type="checkbox" name="reflection"><span>Отражения</span></label>
+  <label><input type="checkbox" name="env-light"><span>Подсветка от окружения (env-light)</span></label>
+</div>
+<p>Эти ползунки управляют реальным движком, и все примеры ниже реагируют на них в реальном времени.</p>
+<h2>Глобальный свет</h2>
+<p>У этих трёх элементов не задано ни одного атрибута света — все они берут свет сцены, поэтому при повороте блики двигаются синхронно.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="dot big" frost="0.1" rim="0.6" glint="0.6" bloom="0.3"></edinstvo-glass>
+  <edinstvo-glass class="dot big" frost="0.1" rim="0.6" glint="0.6" bloom="0.3"></edinstvo-glass>
+  <edinstvo-glass class="dot big" frost="0.1" rim="0.6" glint="0.6" bloom="0.3"></edinstvo-glass>
+</div>
+<h2>Локальный свет</h2>
+<p>Каждый элемент здесь задаёт собственный свет. Направление и цвет сцены больше не влияют на переопределённые свойства.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="dot big" frost="0.1" rim="0.6" glint="0.6" bloom="0.3" light="1" light-angle="right" light-color="#ff5a36"></edinstvo-glass>
+  <edinstvo-glass class="dot big" frost="0.1" rim="0.6" glint="0.6" bloom="0.3" light="1" light-angle="bottom" light-color="#35d07f"></edinstvo-glass>
+  <edinstvo-glass class="dot big" frost="0.1" rim="0.6" glint="0.6" bloom="0.3" light="1" light-angle="left" light-color="#4d8dff"></edinstvo-glass>
+</div>
+<h2>Смешанный свет</h2>
+<p>Средний элемент меняет только цвет. Покрути направление — он поворачивается вместе с соседями. Поменяй цвет сцены — он останется синим.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="dot big" frost="0.1" rim="0.6" glint="0.6" bloom="0.3"></edinstvo-glass>
+  <edinstvo-glass class="dot big" frost="0.1" rim="0.6" glint="0.6" bloom="0.3" light-color="#2f7bff"></edinstvo-glass>
+  <edinstvo-glass class="dot big" frost="0.1" rim="0.6" glint="0.6" bloom="0.3"></edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass light-color="blue"></edinstvo-glass></pre>
+<p>Каждый параметр света работает независимо и может находиться в одном из трёх состояний:</p>
+<table>
+  <tr><th>Значение</th><th>Что делает</th></tr>
+  <tr><td><code>inherit</code></td><td>Берёт значение родителя: группа, затем CSS, затем сцена. То же, что и не указывать атрибут</td></tr>
+  <tr><td>значение</td><td>Переопределяет только этот параметр</td></tr>
+  <tr><td><code>default</code></td><td>Возвращает базовое значение движка в обход сцены</td></tr>
+</table>
+<h2>Динамическое преломление (бета)</h2>
+<p>Экспериментальный эффект. Стекло преломляет сильнее там, где меняется контент под ним. По умолчанию выключен и ничего не стоит, когда равен 0. Потащи стекло поверх фона.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" data-drag frost="0" transparency="0.99" lift="0" rim="0.5" refraction="0.3" dynamic-refraction="0.8"></edinstvo-glass>
+</div>
+<h2>Отражения окружения</h2>
+<p>Изогнутая фаска зеркалит реальное окружение вокруг стекла, а не статичный градиент, и реагирует на свет сцены. Потащи карточку, чтобы увидеть смену отражения.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" data-drag frost="0" transparency="0.99" lift="0" depth="44" rim="0.4" reflection="0.9"></edinstvo-glass>
+</div>
+<h2 data-since="1.2.3">Подсветка кромки от окружения (<code>env-light</code>)</h2>
+<p>В отличие от направленного студийного света, <code>env-light</code> попиксельно сэмплирует мипмап фона вдоль фаски и каёмки: яркие цвета рядом со стеклом мягко перетекают на край и рассеиваются внутрь. Работает целиком в фрагментном шейдере без CPU readback. Потащи карточки над яркими участками фона.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" data-drag material="regular" env-light="0.85" rim="0.45">env-light="0.85"</edinstvo-glass>
+  <edinstvo-glass class="card" data-drag material="clear" env-light="0.7" rim="0.4">Clear + env-light</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass material="regular" env-light="0.85"></edinstvo-glass></pre>
+<h2>Комбинация эффектов</h2>
+<p>Свет сцены, локальный цвет, динамическое преломление и отражения в одном проходе.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" data-drag frost="0" transparency="0.99" depth="28" rim="0.6" glint="0.6" dynamic-refraction="0.6" reflection="0.6"></edinstvo-glass>
+  <edinstvo-glass class="dot big" data-drag frost="0" depth="28" rim="0.6" glint="0.6" light-color="#ff5a36" dynamic-refraction="0.6" reflection="0.6"></edinstvo-glass>
+</div>
+<h2>Настройки</h2>
+<table>
+  <tr><th>Атрибут</th><th>Сцена</th><th>Что делает</th></tr>
+  <tr><td><code>light-angle</code></td><td><code>direction</code></td><td>Направление света: градусы или слова вроде <code>top-left</code></td></tr>
+  <tr><td><code>light</code></td><td><code>intensity</code></td><td>Сила света, от 0 до 1 или в процентах</td></tr>
+  <tr><td><code>light-color</code></td><td><code>color</code></td><td>Цвет света, любой CSS-цвет</td></tr>
+  <tr><td><code>light-softness</code></td><td><code>softness</code></td><td>Оборачивает свет вокруг кромки, от 0 до 1</td></tr>
+  <tr><td><code>light-diffusion</code></td><td><code>diffusion</code></td><td>Рассеивает свет по всей поверхности, от 0 до 1</td></tr>
+  <tr><td><code>env-light</code></td><td>—</td><td>Попиксельный захват цвета фона вдоль фаски и каёмки, от 0 до 1 (по умолчанию 0)</td></tr>
+</table>
+<p><code>dynamic-refraction</code> (бета), <code>reflection</code> и <code>env-light</code> принимают значения от 0 до 1 на элемент; 0 отключает эффект. Всё это работает и через CSS-переменные, например <code>--glass-light-color</code> или <code>--glass-env-light</code>.</p>

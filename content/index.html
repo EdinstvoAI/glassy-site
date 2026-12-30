@@ -11,18 +11,18 @@
   <a href="playground/">Open the playground</a>
   <code>npm i @edinstvo/glass</code>
 </div>
-<h2 data-since="1.2.1">What’s new</h2>
+<h2 data-since="1.2.3">What’s new</h2>
 <table>
   <tr><th>Capability</th><th>What it gives you</th></tr>
-  <tr><td>HTML <code>material</code> attribute</td><td>Switch presets right in markup with <code>material="regular"</code> or <code>material="clear"</code> (or <code>--glass-material</code> in CSS).</td></tr>
-  <tr><td>Click refraction wave (<code>ripple</code>)</td><td>Optical refraction ripple expanding from the click point via <code>ripple="0.8"</code> / <code>--glass-ripple</code>, respecting <code>prefers-reduced-motion</code>.</td></tr>
-  <tr><td>Reactive <code>--glass-*</code> CSS vars</td><td>Changing <code>--glass-*</code> on <code>:hover</code>, <code>:active</code>, <code>:focus</code> or root <code>class</code> / <code>data-theme</code> updates the WebGL2 shader live.</td></tr>
-  <tr><td>Auto-tone &amp; smoother adaptation</td><td>Exposes <code>data-glass-tone="light" | "dark"</code> and <code>--glass-ink</code>, with smoother <code>500 ms</code> transitions (up to <code>2000 ms</code>), <code>80 ms</code> sampling and crystal-sharp <code>frost="0"</code>.</td></tr>
-  <tr><td>Canvas2D DOM painter &amp; optics</td><td><code>source="auto"</code> captures composite HTML automatically, paired with 7-tap dispersion, SDF drop shadows, 4-corner radii and analytical 60/120 Hz springs.</td></tr>
+  <tr><td>Official React adapter</td><td>SSR-safe <code>&lt;Glass&gt;</code> and <code>&lt;GlassGroup&gt;</code> components from <code>@edinstvo/glass/react</code> with full TypeScript props and zero runtime overhead.</td></tr>
+  <tr><td>Environment rim lighting (<code>env-light</code>)</td><td>Per-pixel mipmap color catch along the glass bevel and hairline that picks up nearby vivid colors with zero CPU readbacks.</td></tr>
+  <tr><td>Material transitions (<code>transitionTo</code>)</td><td>Smoothly morph between <code>"clear"</code>, <code>"regular"</code> or custom material layers on one element with <code>ease</code>, <code>linear</code> or velocity-preserving <code>spring</code> easing.</td></tr>
+  <tr><td>Adaptive quality (<code>quality</code>)</td><td><code>quality="auto" | "low" | "high"</code> (or <code>setGlassQuality()</code>) measures real GPU work time, steps down DPR/blur/dispersion under load and recovers automatically.</td></tr>
+  <tr><td>Optical Debugger</td><td>Shader debug views (<code>debug="normals|displacement|bevel|fresnel"</code>), <code>glass.inspect()</code> conflict diagnostics and a Figma-style HUD via <code>@edinstvo/glass/debug</code>.</td></tr>
 </table>
 <div class="cards">
-  <a href="material/"><b>Material &amp; Optics</b><span>Refraction, 7-tap dispersion, true gaussian frost, SDF shadows and presets.</span></a>
-  <a href="motion/"><b>Motion</b><span>Analytical 60/120 Hz springs, rubber-band pull, liquid wobble and tempo.</span></a>
-  <a href="merge/"><b>Merge</b><span>Pieces melt into one shape and smoothly blend tint across the bridge.</span></a>
+  <a href="material/"><b>Material &amp; Optics</b><span>Refraction, 7-tap dispersion, true gaussian frost, <code>transitionTo()</code> and presets.</span></a>
+  <a href="lighting/"><b>Lighting</b><span>Scene &amp; local lights, Fresnel reflections and environment-aware <code>env-light</code> rim catch.</span></a>
+  <a href="debugger/"><b>Optical Debugger</b><span>Live Figma-style inspector, shader modes, backdrop preview and CSS conflict checks.</span></a>
   <a href="examples/"><b>Examples &amp; Recipes</b><span>Interactive showcase plus copy-paste travelling tabs, slide-to-confirm and popovers.</span></a>
 </div>

@@ -1,0 +1,31 @@
+<p>Проверь, сколько стоит стекло на твоём устройстве. Выбери количество элементов и включи или останови движение — цифры замеряются в этом браузере прямо сейчас.</p>
+<div class="lights" data-load-controls>
+  <label><span>Элементов</span><input type="range" name="count" min="1" max="64" value="12"></label>
+  <label><input type="checkbox" name="moving" checked><span>Движение</span></label>
+</div>
+<div class="readout">
+  <div><b>Кадров в секунду</b><output data-fps>–</output></div>
+  <div><b>Средний кадр</b><output data-average>–</output></div>
+  <div><b>Самый долгий кадр</b><output data-worst>–</output></div>
+</div>
+<div class="stage load" data-stage data-load></div>
+<h2>Как читать цифры</h2>
+<p>Потолок задаёт частота экрана — обычно 60 или 120 кадров в секунду. Кадр быстрее 16 мс держит стабильные 60 fps. Если показатели ровные при нужном тебе числе элементов, запаса достаточно.</p>
+<p>Отключи «Движение», и стекло вообще перестанет перерисовываться. Счётчик продолжает тикать, потому что тикает браузер, а не движок.</p>
+<h2>Что даёт нагрузку</h2>
+<p>Движущиеся элементы, крупные площади стекла и источники, меняющиеся каждый кадр (например, видео или <code>live</code>). Статичное стекло почти ничего не стоит, а элементы за пределами экрана пропускаются.</p>
+<p>Самый дорогой случай — стекло поверх другого стекла, потому что приходится перерисовывать нижний слой. За кадр так обновляется до 8 перекрытий; остальные смотрят напрямую в фон, чтобы плотная сцена не тормозила.</p>
+<h2 data-since="1.2.3">Адаптивное качество (<code>quality</code>)</h2>
+<p>По умолчанию каждая поверхность работает в режиме <code>quality="auto"</code>. Glassy измеряет реальное время работы WebGL2-кадра (игнорируя паузы фоновых вкладок). Если 20 активных кадров подряд занимают больше <code>12 мс</code>, движок снижает уровень до <code>low</code>; когда 60 кадров подряд укладываются в <code>5 мс</code>, он автоматически возвращается на <code>high</code>.</p>
+<table>
+  <tr><th>Уровень</th><th>Лимит DPR</th><th>Дисперсия</th><th>Буфер размытия</th></tr>
+  <tr><td><code>high</code></td><td>Нативный (до 2×)</td><td>7-точечная спектральная</td><td>1024 px</td></tr>
+  <tr><td><code>low</code></td><td>1×</td><td>3-точечная RGB</td><td>512 px</td></tr>
+  <tr><td><code>auto</code></td><td colspan="3">Стартует с <code>high</code>, снижается до <code>low</code> под нагрузкой и сам восстанавливается</td></tr>
+</table>
+<pre data-code="html"><edinstvo-glass quality="auto"></edinstvo-glass>
+<edinstvo-glass quality="low"></edinstvo-glass></pre>
+<pre data-code="js">import { setGlassQuality } from "@edinstvo/glass";
+
+// Глобальный режим (или точечно через CSS --glass-quality)
+setGlassQuality("auto");</pre>

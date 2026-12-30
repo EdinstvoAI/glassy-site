@@ -222,8 +222,8 @@ if (playground) {
     fields.set(key, { input, value });
   }
   const choices = [];
-  for (const [key, options] of [["adaptation", ["off", "tint", "contrast", "full"]], ["dispersionMode", ["artistic", "physical"]], ["shape", ["rounded-rect", "circle", "ellipse", "superellipse", "path"]], ["tempo", ["default", "quick"]], ["material", ["custom", "regular", "clear"]]]) {
-    if (key === "adaptation" && !engine.setSceneMaterial || key === "shape" && !engine.geometryDefaults || key === "dispersionMode" && !engine.geometryDefaults || key === "tempo" && !engine.setMotionTempo || key === "material" && !engine.materialPresets) continue;
+  for (const [key, options] of [["adaptation", ["off", "tint", "contrast", "full"]], ["dispersionMode", ["artistic", "physical"]], ["shape", ["rounded-rect", "circle", "ellipse", "superellipse", "path"]], ["tempo", ["default", "quick"]], ["material", ["custom", "regular", "clear"]], ["quality", ["auto", "low", "high"]], ["debug", ["off", "normals", "displacement", "bevel", "fresnel"]]]) {
+    if (key === "adaptation" && !engine.setSceneMaterial || key === "shape" && !engine.geometryDefaults || key === "dispersionMode" && !engine.geometryDefaults || key === "tempo" && !engine.setMotionTempo || key === "material" && !engine.materialPresets || key === "quality" && !engine.setGlassQuality) continue;
     const label = document.createElement("label"), input = document.createElement("select");
     label.textContent = name(key); input.setAttribute("aria-label", name(key));
     for (const option of options) input.add(new Option(option, option));

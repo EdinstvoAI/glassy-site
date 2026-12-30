@@ -10,6 +10,7 @@ setSceneLight({ direction: "top-left", intensity: "80%", color: "white", softnes
   <label><span>Diffusion</span><input type="range" name="diffusion" min="0" max="1" step="0.01" value="0.1"></label>
   <label><input type="checkbox" name="dynamic-refraction"><span>Dynamic refraction (beta)</span></label>
   <label><input type="checkbox" name="reflection"><span>Reflections</span></label>
+  <label><input type="checkbox" name="env-light"><span>Environment rim (env-light)</span></label>
 </div>
 <p>These controls drive the real engine, and every example below follows them.</p>
 <h2>Global lighting</h2>
@@ -51,6 +52,13 @@ setSceneLight({ direction: "top-left", intensity: "80%", color: "white", softnes
 <div class="stage" data-stage>
   <edinstvo-glass class="card" data-drag frost="0" transparency="0.99" lift="0" depth="44" rim="0.4" reflection="0.9"></edinstvo-glass>
 </div>
+<h2 data-since="1.2.3">Environment rim lighting (<code>env-light</code>)</h2>
+<p>Unlike directional studio light, <code>env-light</code> samples the live backdrop mipmap along the glass bevel and hairline so nearby vivid colors bleed softly into the rim and scatter inward — entirely in the fragment shader with zero CPU readbacks. Drag the glass over bright areas to watch the rim pick up local colors.</p>
+<div class="stage" data-stage>
+  <edinstvo-glass class="card" data-drag material="regular" env-light="0.85" rim="0.45">env-light="0.85"</edinstvo-glass>
+  <edinstvo-glass class="card" data-drag material="clear" env-light="0.7" rim="0.4">Clear + env-light</edinstvo-glass>
+</div>
+<pre data-code="html"><edinstvo-glass material="regular" env-light="0.85"></edinstvo-glass></pre>
 <h2>Combined effects</h2>
 <p>Scene light, a local colour, refraction and reflections, all in one pass.</p>
 <div class="stage" data-stage>
@@ -65,5 +73,6 @@ setSceneLight({ direction: "top-left", intensity: "80%", color: "white", softnes
   <tr><td><code>light-color</code></td><td><code>color</code></td><td>Colour of the light, any CSS colour</td></tr>
   <tr><td><code>light-softness</code></td><td><code>softness</code></td><td>Wraps light around the curve, 0 to 1</td></tr>
   <tr><td><code>light-diffusion</code></td><td><code>diffusion</code></td><td>Spreads it across the surface, 0 to 1</td></tr>
+  <tr><td><code>env-light</code></td><td>—</td><td>Per-pixel backdrop color catch along the bevel and hairline, 0 to 1 (default 0)</td></tr>
 </table>
-<p><code>dynamic-refraction</code> (beta) and <code>reflection</code> take 0 to 1 per element; 0 turns them off. All of this also works as CSS variables, like <code>--glass-light-color</code>.</p>
+<p><code>dynamic-refraction</code> (beta), <code>reflection</code> and <code>env-light</code> take 0 to 1 per element; 0 turns them off. All of this also works as CSS variables, like <code>--glass-light-color</code> or <code>--glass-env-light</code>.</p>
