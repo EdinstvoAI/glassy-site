@@ -17,7 +17,7 @@ function placeSelection() {
   const active = sidebar.querySelector("a[aria-current]");
   if (!active) return;
   const rect = active.getBoundingClientRect(), parent = navigation.getBoundingClientRect();
-  selection.style.transform = `translateY(${rect.top - parent.top}px)`;
+  selection.style.transform = `translateY(${rect.top - parent.top + navigation.scrollTop}px)`;
   selection.style.left = `${rect.left - parent.left}px`;
   selection.style.width = `${rect.width}px`;
   selection.style.height = `${rect.height}px`;
@@ -59,6 +59,7 @@ try {
 addEventListener("resize", repaint, { passive: true });
 addEventListener("resize", placeSelection, { passive: true });
 addEventListener("docs:route", placeSelection);
+addEventListener("docs:nav-pending", placeSelection);
 selection.addEventListener("transitionend", () => selectedSurface?.invalidate());
 new ResizeObserver(placeSelection).observe(navigation);
 darkQuery.addEventListener("change", () => { root.dataset.mode = dark() ? "dark" : "light"; paint(); });

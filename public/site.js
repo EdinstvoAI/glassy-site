@@ -191,13 +191,19 @@ let links = new Map();
 const spy = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
-    for (const link of links.values()) link.classList.remove("here");
-    links.get(entry.target.id)?.classList.add("here");
+    for (const group of links.values()) for (const link of group) link.classList.remove("here");
+    const activeGroup = links.get(entry.target.id);
+    if (activeGroup) for (const link of activeGroup) link.classList.add("here");
   }
 }, { rootMargin: "-120px 0px -70% 0px" });
 function contents() {
   spy.disconnect();
-  links = new Map([...document.querySelectorAll('.toc a[href^="#"]')].map(link => [decodeURIComponent(link.hash.slice(1)), link]));
+  links = new Map();
+  for (const link of document.querySelectorAll('.toc a[href^="#"], .sidebar .nav-sub a[href^="#"]')) {
+    const id = decodeURIComponent(link.hash.slice(1));
+    if (!links.has(id)) links.set(id, []);
+    links.get(id).push(link);
+  }
   for (const id of links.keys()) { const heading = document.getElementById(id); if (heading) spy.observe(heading); }
 }
 addEventListener("docs:route", contents);

@@ -152,7 +152,8 @@ function render(page, index) {
       const chip = activeSince ? versionChip(activeSince, kind || "new") : "";
       toc.push([id, plain(cleanText), activeSince, kind || "new"]);
       return `<h2 id="${id}"${activeSince ? ` data-since="${escape(activeSince)}"` : ""}><a href="#${id}">${cleanText}</a>${chip}</h2>`;
-    });
+    })
+    .replace(/<table\b[\s\S]*?<\/table>/g, (tbl) => `<div class="table-wrap">${tbl}</div>`);
   const sidebar = nav.map(([group, items]) => `<section class="nav-group"><h2 class="nav-caption">${icon(group)}<span>${t(group)}</span></h2><ul>${items.map(([slug, title, meta]) => {
     const badgeSince = pageLatestSince.get(slug);
     return `<li><a href="${href(slug)}"${slug === page.slug ? ' aria-current="page"' : ""}><span class="nav-label">${t(title)}</span>${badgeSince ? versionChip(badgeSince, meta?.kind || "new") : ""}</a></li>`;
@@ -196,10 +197,10 @@ function render(page, index) {
 ${seoMeta({ title: pageTitle, description: firstParagraph, pathEn, pathRu, language: lang, type: "article", jsonLd: docLd })}
 <link rel="icon" href="${base}/icon.png">
 ${fontsLink}
-<link rel="stylesheet" href="${base}/site.css">
+<link rel="stylesheet" href="${base}/site.css?v=${version}">
 ${themeBoot}
 <script type="module" src="${base}/site.js?v=${version}"></script>
-<script type="module" src="${base}/chrome.js"></script>
+<script type="module" src="${base}/chrome.js?v=${version}"></script>
 </head>
 <body data-base="${base}" data-home="${home(lang)}" data-version="${version}">
 <canvas id="site-scene" aria-hidden="true"></canvas>
@@ -361,7 +362,7 @@ function renderLanding(language) {
 <title>${copy.title}</title>
 ${seoMeta({ title: copy.title, description: landingDesc, pathEn: "/", pathRu: "/ru/", language, type: "website", jsonLd: landingLd })}
 <link rel="icon" href="${base}/icon.png">
-<link rel="stylesheet" href="${base}/landing.css">
+<link rel="stylesheet" href="${base}/landing.css?v=${version}">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="module" src="${base}/landing.js?v=${version}"></script>
 </head>

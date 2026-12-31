@@ -47,12 +47,12 @@ function scrollToPage(url, position) {
   else scrollTo({ top: position, behavior: "instant" });
 }
 
-function setSidebarActive(pathname) {
+function setSidebarActive(pathname, sync = true) {
   for (const link of document.querySelectorAll(".sidebar a")) {
     if (new URL(link.href).pathname === pathname) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  dispatchEvent(new Event("docs:route"));
+  dispatchEvent(new Event(sync ? "docs:route" : "docs:nav-pending"));
 }
 
 function prefetchUrl(href) {
@@ -82,8 +82,8 @@ async function navigate(url, { pop = false, position = 0 } = {}) {
   dispatchEvent(new Event("docs:close-menu"));
   document.querySelector("dialog.search")?.close();
 
-  // Immediately glide the WebGL glass sidebar indicator to the target item
-  setSidebarActive(url.pathname);
+  // Immediately glide the WebGL glass sidebar indicator without mutating subsections yet
+  setSidebarActive(url.pathname, false);
 
   try {
     let htmlText = null;
@@ -167,7 +167,8 @@ document.addEventListener("click", event => {
   if (url.origin !== location.origin || !url.pathname.startsWith(`${getHome()}/`)) return;
   const current = new URL(displayed);
   if (url.pathname === current.pathname && url.search === current.search) {
-    if (!url.hash) { event.preventDefault(); dispatchEvent(new Event("docs:close-menu")); scrollTo({ top: 0, behavior: "instant" }); }
+    dispatchEvent(new Event("docs:close-menu"));
+    if (!url.hash) { event.preventDefault(); scrollTo({ top: 0, behavior: "instant" }); }
     return;
   }
   event.preventDefault();
