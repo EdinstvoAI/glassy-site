@@ -1,9 +1,24 @@
 <p>Complete release archive for <code>@edinstvo/glass</code> — every optical upgrade, physics milestone and API addition from <code>v1.0.0</code> to <code>v{{version}}</code>. Install any archived release with <code>npm i @edinstvo/glass@&lt;version&gt;</code>.</p>
 
+<h2>v1.2.5</h2>
+<div class="release-meta">
+  <span class="release-date">31 Dec 2026</span>
+  <span class="release-tag is-latest">Latest</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.5">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.5">GitHub ↗</a>
+</div>
+<ul>
+  <li><strong>Custom Glass Themes &amp; Branded Tags:</strong> <code>registerGlassTheme()</code>, <code>saveGlassTheme()</code> (<code>localStorage</code>), <code>setGlassTheme()</code>, <code>exportGlassThemes()</code>, atomic <code>importGlassThemes()</code>, <code>theme="..."</code> / <code>--glass-theme</code>, and <code>defineGlass(tag, { theme, variant, material })</code>.</li>
+  <li><strong>Role Variants (<code>variant</code>):</strong> <code>variant="button | card | dock | pill | sheet"</code> combines balanced optical defaults with tailored spring motion presets in one attribute.</li>
+  <li><strong>3-Tier WebGL2 Quality &amp; Per-Element Engine:</strong> new <code>quality="medium"</code> (1.5× DPR, 5-tap linear-energy dispersion, 768px blur — ~35–45% lighter on Retina while visually matching <code>high</code>), seamless 360ms optical transitions across <code>high ↔ medium ↔ low</code> (<code>data-glass-quality-transition</code>), 1.5s idle auto-recovery to <code>high</code>, and per-element <code>engine="auto | webgl | css"</code>.</li>
+  <li><strong>Material-Synced CSS Fallback &amp; Auto-Recovery:</strong> CSS fallback mirrors the element's exact <code>frost</code>, <code>tint</code>, <code>transparency</code>, <code>refraction</code>, <code>light</code>, <code>lightAngle</code>, <code>rim</code>, <code>strokeThickness</code>, <code>shadow</code>, <code>bloom</code> and <code>lift</code>, and recovers automatically back to WebGL after transient errors or <code>webglcontextrestored</code>.</li>
+  <li><strong>Element Ergonomics &amp; Upgraded <code>glass.css</code>:</strong> <code>disabled</code> / <code>aria-disabled="true"</code> support, reactive <code>class</code>/<code>style</code>/<code>aria-*</code> CSS state tracking, <code>await el.whenReady()</code>, <code>el.refresh()</code>, <code>el.snapTo()</code> / <code>group.moveIndicator()</code>, lifecycle events (<code>glass-ready</code>, <code>glass-fallback</code>, <code>glass-quality</code>), and faster, crisper <code>@edinstvo/glass/glass.css</code>.</li>
+  <li><strong>Deep Performance &amp; Security Hardening:</strong> 2-phase <code>tick()</code>, cached <code>resolveBackdrop()</code>, shared <code>adoptedStyleSheets</code>, analytical <code>F0</code> Fresnel in shader fast path, <code>globalCompositeOperation="copy"</code> blit, rAF-coalesced reactive optics, tainted <code>probeCanvas</code>/<code>canvasPool</code> isolation, 14 GLSL <code>smoothstep</code> fixes, frosted bevel double-ring fix, debugger XSS escaping, theme prototype-pollution guards, and React prop-clearing fixes.</li>
+</ul>
+
 <h2>v1.2.4</h2>
 <div class="release-meta">
   <span class="release-date">30 Dec 2026</span>
-  <span class="release-tag is-latest">Latest</span>
   <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.4">npm ↗</a>
   <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.4">GitHub ↗</a>
 </div>

@@ -52,12 +52,14 @@
   <tr><td><code>effect-strength</code> / <code>effect-duration</code> / <code>effect-grain</code></td><td><code>0–1</code> / <code>100–4000</code> мс / <code>0–1</code></td><td>Сила, длительность (<code>1300</code> мс по умолчанию для <code>melt</code>/<code>defrost</code>) и плотность пузырьков / сколов.</td></tr>
   <tr><td><code>effect-width</code> / <code>effect-spread</code> / <code>effect-tint</code></td><td><code>0.2–2.5</code> / <code>0–2.5</code> / CSS-цвет | <code>auto</code> | <code>none</code></td><td>Ширина волны/оттаивания, сила RGB-разложения и свой цвет волны или льда.</td></tr>
   <tr><td><code>reactive</code> / <code>reactive-strength</code></td><td><code>off</code> | <code>pointer</code> | <code>proximity</code> | <code>scroll</code> / <code>0–1</code></td><td>Декларативная реактивная оптика от курсора, близости или скролла.</td></tr>
-  <tr><td><code>quality</code></td><td><code>auto</code> | <code>low</code> | <code>high</code> (по умолчанию <code>auto</code>)</td><td>Адаптивное качество GPU (<code>low</code> ограничивает DPR до <code>1</code>, 3-tap дисперсия, blur cap <code>512px</code>).</td></tr>
+  <tr><td><code>theme</code> / <code>variant</code></td><td>имя темы / <code>button</code> | <code>card</code> | <code>dock</code> | <code>pill</code> | <code>sheet</code></td><td>Применяет зарегистрированную кастомную тему или ролевой вариант (оптика + пружины).</td></tr>
+  <tr><td><code>engine</code> / <code>disabled</code></td><td><code>auto</code> | <code>webgl</code> | <code>css</code> / boolean</td><td>Выбор движка на элемент (<code>css</code> включает Material-Synced CSS Fallback); <code>disabled</code> / <code>aria-disabled="true"</code> гасит пружины и эффекты.</td></tr>
+  <tr><td><code>quality</code></td><td><code>auto</code> | <code>low</code> | <code>medium</code> | <code>high</code> (по умолчанию <code>auto</code>)</td><td>3-уровневое качество WebGL2 (<code>medium</code> = 1.5× DPR + 5-tap + 768px; <code>low</code> = 1× DPR + 3-tap + 512px) с плавным 360 мс переходом.</td></tr>
   <tr><td><code>debug</code></td><td><code>off</code> | <code>normals</code> | <code>displacement</code> | <code>bevel</code> | <code>fresnel</code></td><td>Режим визуализации стадий шейдера с нулевой ценой при <code>off</code>.</td></tr>
   <tr><td><code>dispersion-mode</code></td><td><code>artistic</code> | <code>physical</code></td><td>Художественная 7-точечная дисперсия вдоль луча или физическая модель Коши.</td></tr>
   <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>режим / <code>0–1</code> / <code>0–2000</code> мс / цвет</td><td>Плавная автоадаптация контраста (по умолчанию <code>500 мс</code>) и расчёт цвета текста <code>--glass-foreground</code>.</td></tr>
 </table>
-<h2 data-since="1.2.4" data-kind="updated">Свойства и методы элемента</h2>
+<h2 data-since="1.2.5" data-kind="updated">Свойства и методы элемента</h2>
 <table>
   <tr><th>Член</th><th>Тип</th><th>Назначение</th></tr>
   <tr><td><code>material</code></td><td>свойство</td><td>Объект настроек материала (<code>MaterialLayer</code>). HTML-атрибуты имеют приоритет выше.</td></tr>
@@ -65,7 +67,9 @@
   <tr><td><code>source</code></td><td>свойство</td><td>Селектор, <code>"auto"</code> или DOM-элемент <code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code>.</td></tr>
   <tr><td><code>invalidate()</code></td><td>метод</td><td>Принудительно переснимает фон и перерисовывает стекло на следующем кадре.</td></tr>
   <tr><td><code>show()</code> / <code>hide()</code></td><td>метод</td><td>Анимируют появление или скрытие стекла и возвращают Promise по завершении.</td></tr>
-  <tr><td><code>transitionTo(target, opts?)</code></td><td>метод</td><td>Плавно переводит стекло в <code>"clear"</code>, <code>"regular"</code> или любой <code>MaterialLayer</code> (<code>ease</code> | <code>linear</code> | <code>spring</code>).</td></tr>
+  <tr><td><code>transitionTo(target, opts?)</code></td><td>метод</td><td>Плавно переводит стекло в <code>"clear"</code>, <code>"regular"</code>, имя кастомной темы или любой <code>MaterialLayer</code> (<code>ease</code> | <code>linear</code> | <code>spring</code>).</td></tr>
+  <tr><td><code>whenReady()</code> / <code>refresh()</code></td><td>метод</td><td><code>whenReady()</code> возвращает Promise с <code>"webgl" | "css"</code> после первого кадра; <code>refresh()</code> перечитывает CSS-токены.</td></tr>
+  <tr><td><code>snapTo(target, opts?)</code> / <code>moveIndicator(target)</code></td><td>метод</td><td>Плавно перемещает стеклянный индикатор поверх активного элемента (на элементе / группе).</td></tr>
   <tr><td><code>triggerEffect(opts?)</code> / <code>clearEffect()</code> / <code>toggleEffect(opts?)</code></td><td>метод</td><td>Программно запускает, сбрасывает или переключает любой эффект по клику (<code>{ x?, y?, effect? }</code>).</td></tr>
   <tr><td><code>freeze(opts?)</code> / <code>unfreeze()</code> / <code>toggleFreeze(opts?)</code></td><td>метод</td><td>Удобные методы для прозрачного байкальского льда (<code>freeze</code>).</td></tr>
   <tr><td><code>bindOptics(binding)</code></td><td>метод</td><td>Привязывает сигналы <code>pointer</code>, <code>proximity</code> или <code>scroll</code> к любым числовым свойствам материала; возвращает функцию отписки <code>unbind()</code>.</td></tr>
@@ -80,7 +84,7 @@ glass.source = document.querySelector("video");
 
 await glass.hide();
 glass.remove();</pre>
-<h2 data-since="1.2.4" data-kind="updated">Data-атрибуты состояния и события</h2>
+<h2 data-since="1.2.5" data-kind="updated">Data-атрибуты состояния и события</h2>
 <table>
   <tr><th>Атрибут / Событие</th><th>Значение</th></tr>
   <tr><td><code>data-engine</code></td><td><code>"webgl"</code> при работе через WebGL2 или <code>"css"</code> в режиме CSS-фолбэка.</td></tr>
@@ -89,12 +93,13 @@ glass.remove();</pre>
   <tr><td><code>data-glass-contrast</code></td><td>Оценка контрастности в режимах <code>contrast</code> и <code>full</code>.</td></tr>
   <tr><td><code>data-glass-adapting</code></td><td>Присутствует во время плавного перехода адаптации (<code>adaptationDuration</code>).</td></tr>
   <tr><td><code>data-glass-transitioning</code></td><td>Присутствует во время работы <code>transitionTo()</code>.</td></tr>
-  <tr><td><code>data-glass-quality</code></td><td>Активный тир качества (<code>"high"</code> или <code>"low"</code>).</td></tr>
+  <tr><td><code>data-glass-quality</code> / <code>data-glass-quality-transition</code></td><td>Активный тир качества (<code>"high"</code>, <code>"medium"</code> или <code>"low"</code>); атрибут перехода выставляется на время 360 мс кроссфейда.</td></tr>
+  <tr><td><code>data-glass-disabled</code></td><td>Присутствует при активном <code>disabled</code> или <code>aria-disabled="true"</code>.</td></tr>
   <tr><td><code>data-glass-effect-active</code></td><td>Присутствует, пока активен эффект по клику (<code>freeze</code>, <code>crack</code>, <code>melt</code>, <code>defrost</code>, <code>prism</code>).</td></tr>
   <tr><td><code>data-glass-frozen</code></td><td>Присутствует, пока стекло находится в состоянии <code>freeze</code>.</td></tr>
-  <tr><td><code>glass-effect</code> (CustomEvent)</td><td>Всплывающее событие при включении или сбросе эффекта; <code>event.detail</code> содержит <code>{ effect, active }</code>.</td></tr>
+  <tr><td><code>glass-ready</code> / <code>glass-fallback</code> / <code>glass-quality</code> / <code>glass-effect</code></td><td>Всплывающие CustomEvent-события жизненного цикла и эффектов на хосте.</td></tr>
 </table>
-<h2 data-since="1.2.4" data-kind="updated">CSS-переменные</h2>
+<h2 data-since="1.2.5" data-kind="updated">CSS-переменные</h2>
 <p>Любой параметр материала или движения можно задавать реактивно через <code>--glass-</code> — включая <code>:hover</code>, <code>:active</code>, <code>:focus</code> и смену <code>class</code> / <code>data-theme</code>:</p>
 <pre data-code="css">:root {
   --glass-material: regular;
@@ -105,13 +110,14 @@ glass.remove();</pre>
 }</pre>
 <table>
   <tr><th>Переменная</th><th>За что отвечает</th></tr>
-  <tr><td><code>--glass-material</code></td><td>Имя встроенного пресета (<code>regular</code> или <code>clear</code>)</td></tr>
+  <tr><td><code>--glass-material</code> / <code>--glass-theme</code></td><td>Имя встроенного пресета (<code>regular</code> / <code>clear</code>) или зарегистрированной кастомной темы</td></tr>
+  <tr><td><code>--glass-variant</code> / <code>--glass-engine</code></td><td>Ролевой вариант (<code>button</code> | <code>card</code> | <code>dock</code> | <code>pill</code> | <code>sheet</code>) и движок (<code>auto</code> | <code>webgl</code> | <code>css</code>)</td></tr>
   <tr><td><code>--glass-magnify</code></td><td>Оптическая лупа (<code>0.5</code>–<code>3</code>, по умолчанию <code>1</code>)</td></tr>
   <tr><td><code>--glass-env-light</code></td><td>Попиксельный захват цвета окружения по каёмке (<code>0</code>–<code>1</code>)</td></tr>
   <tr><td><code>--glass-click-effect</code> / <code>--glass-click-mode</code></td><td>Тип эффекта по клику и режим срабатывания (<code>toggle</code> | <code>hold</code> | <code>pulse</code> | <code>once</code>)</td></tr>
   <tr><td><code>--glass-effect-strength</code> / <code>-duration</code> / <code>-grain</code> / <code>-width</code> / <code>-spread</code> / <code>-tint</code></td><td>Гибкая настройка эффектов по клику и цвета/ширины/разложения волны из CSS</td></tr>
   <tr><td><code>--glass-reactive</code> / <code>--glass-reactive-strength</code></td><td>Источник реактивной оптики (<code>pointer</code> | <code>proximity</code> | <code>scroll</code>) и сила (<code>0</code>–<code>1</code>)</td></tr>
-  <tr><td><code>--glass-quality</code></td><td>Тир адаптивного качества (<code>auto</code> | <code>low</code> | <code>high</code>)</td></tr>
+  <tr><td><code>--glass-quality</code></td><td>Тир адаптивного качества (<code>auto</code> | <code>low</code> | <code>medium</code> | <code>high</code>)</td></tr>
   <tr><td><code>--glass-ripple</code></td><td>Интенсивность оптической волны по клику (<code>0</code>–<code>1</code>)</td></tr>
   <tr><td><code>--glass-radius</code></td><td>Базовый радиус углов (переопределяется обычным <code>border-radius</code>, включая 4 разных угла)</td></tr>
   <tr><td><code>--glass-shadow</code></td><td>Интенсивность SDF-тени в шейдере (или fallback-тени до <code>data-glass-ready</code>)</td></tr>

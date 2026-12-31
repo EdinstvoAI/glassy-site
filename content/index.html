@@ -11,14 +11,14 @@
   <a href="playground/">Open the playground</a>
   <code>npm i @edinstvo/glass</code>
 </div>
-<h2 data-since="1.2.4">What’s new</h2>
+<h2 data-since="1.2.5">What’s new</h2>
 <table>
   <tr><th>Capability</th><th>What it gives you</th></tr>
-  <tr><td>Optical magnification (<code>magnify</code>)</td><td>Turn any glass surface into a real optical magnifying loupe (<code>magnify="1.55"</code>) or concave lens (<code>&lt; 1</code>), with <code>--glass-magnify</code> and <code>transitionTo()</code> support.</td></tr>
-  <tr><td>Interactive click effects</td><td>Shader-driven <code>click-effect="freeze | crack | melt | defrost | prism | ripple"</code> with flexible <code>click-mode</code> (<code>toggle</code>, <code>hold</code>, <code>pulse</code>, <code>once</code>), custom wave color (<code>effect-tint</code>), width, spread, and JS methods.</td></tr>
-  <tr><td>Reactive optics (<code>reactive</code>)</td><td>Drive light angle, glint, zoom and dispersion live from <code>pointer</code>, <code>proximity</code> or <code>scroll</code> via HTML attributes or <code>glass.bindOptics()</code>.</td></tr>
-  <tr><td>Official React adapter &amp; <code>env-light</code></td><td>SSR-safe <code>&lt;Glass&gt;</code> / <code>&lt;GlassGroup&gt;</code> from <code>@edinstvo/glass/react</code>, per-pixel backdrop rim catching (<code>env-light</code>), and smooth <code>transitionTo()</code> morphing.</td></tr>
-  <tr><td>Adaptive <code>quality</code> &amp; Optical Debugger</td><td>Automatic GPU tiering (<code>quality="auto|low|high"</code>), <code>glass.inspect()</code> conflict diagnostics, and the Figma-style inspector at <code>@edinstvo/glass/debug</code>.</td></tr>
+  <tr><td>Custom Themes &amp; Variants</td><td>Save reusable themes (<code>saveGlassTheme</code>, <code>theme="obsidian"</code>), register branded tags (<code>defineGlass("brand-glass", { theme, variant })</code>), and use <code>variant="button | card | dock | pill | sheet"</code>.</td></tr>
+  <tr><td>3-Tier Quality &amp; <code>engine</code></td><td>New WebGL2 <code>quality="medium"</code> (1.5× DPR, 5-tap dispersion, ~40% lighter on Retina), smooth 360ms quality transitions, idle recovery to <code>high</code>, and per-element <code>engine="auto | webgl | css"</code>.</td></tr>
+  <tr><td>Material-Synced CSS Fallback</td><td>CSS fallback mirrors your exact <code>frost</code>, <code>tint</code>, <code>transparency</code>, <code>light</code>, <code>rim</code>, <code>shadow</code> and <code>bloom</code> — plus automatic WebGL recovery after transient errors or context restores.</td></tr>
+  <tr><td>Element Ergonomics</td><td><code>disabled</code> support, reactive <code>class</code>/<code>aria-*</code> CSS state tracking, <code>await el.whenReady()</code>, lifecycle events (<code>glass-ready</code>, <code>glass-fallback</code>, <code>glass-quality</code>), and <code>snapTo()</code> sliding tab indicators.</td></tr>
+  <tr><td>Click Effects, Loupe &amp; Reactive Optics</td><td><code>magnify</code> optical zoom, shader <code>click-effect</code> (<code>freeze</code>, <code>crack</code>, <code>melt</code>, <code>defrost</code>, <code>prism</code>, <code>ripple</code>), and <code>reactive</code> / <code>bindOptics()</code>.</td></tr>
 </table>
 <div class="cards">
   <a href="material/"><b>Material &amp; Optics</b><span>Refraction, 7-tap dispersion, true gaussian frost, <code>transitionTo()</code> and presets.</span></a>
