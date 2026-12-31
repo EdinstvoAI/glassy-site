@@ -276,6 +276,8 @@ header {
 .sidebar .nav-sub a:hover,
 .sidebar .nav-sub a.here { color: var(--text); }
 .sidebar .nav-sub a.here { font-weight: 550; }
+.sidebar .nav-sub a,
+.sidebar .nav-sub a[aria-current] { background: none; border-color: transparent; }
 .sidebar .nav-label,
 .sidebar .nav-sub-label {
   min-width: 0;
