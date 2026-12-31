@@ -31,7 +31,8 @@ function saveScroll() {
 
 async function prepare(main) {
   if (!main.querySelector("[data-stage], [data-playground]")) return null;
-  examples ??= import(`${base}/demo.js`);
+  const ver = document.body.dataset.version ? `?v=${encodeURIComponent(document.body.dataset.version)}` : "";
+  examples ??= import(`${base}/demo.js${ver}`);
   return examples;
 }
 async function mount(main, id) {
