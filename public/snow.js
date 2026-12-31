@@ -9,7 +9,7 @@ if (typeof window !== "undefined" && !matchMedia("(prefers-reduced-motion: reduc
     width: "100%",
     height: "100%",
     pointerEvents: "none",
-    zIndex: "9999",
+    zIndex: "15",
   });
   document.body.append(canvas);
   const ctx = canvas.getContext("2d");
