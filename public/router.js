@@ -49,7 +49,8 @@ function scrollToPage(url, position) {
 
 function setSidebarActive(pathname, sync = true) {
   for (const link of document.querySelectorAll(".sidebar a")) {
-    if (new URL(link.href).pathname === pathname) link.setAttribute("aria-current", "page");
+    const linkUrl = new URL(link.href);
+    if (!linkUrl.hash && linkUrl.pathname === pathname) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   dispatchEvent(new Event(sync ? "docs:route" : "docs:nav-pending"));
@@ -180,7 +181,14 @@ addEventListener("docs:lang", () => {
 });
 addEventListener("popstate", event => {
   if (!location.pathname.startsWith(`${getHome()}/`)) { location.reload(); return; }
-  navigate(new URL(location.href), { pop: true, position: event.state?.docScroll ?? 0 });
+  const next = new URL(location.href);
+  const current = new URL(displayed);
+  if (next.pathname === current.pathname && next.search === current.search) {
+    displayed = next.href;
+    scrollToPage(next, event.state?.docScroll ?? 0);
+    return;
+  }
+  navigate(next, { pop: true, position: event.state?.docScroll ?? 0 });
 });
 addEventListener("pagehide", saveScroll);
 history.scrollRestoration = "manual";
