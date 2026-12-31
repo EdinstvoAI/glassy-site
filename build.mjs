@@ -337,21 +337,81 @@ function renderLanding(language) {
   const webglBadge = `<span class="rs-webgl"><img class="webgl-logo" src="${base}/webgl.svg" alt="WebGL" width="76" height="32"></span>`;
 
   const landingDesc = `${copy.leadA}${copy.leadB}${copy.leadC}${copy.leadD}${copy.leadE}`;
+  const landingAbstract = isRu
+    ? "Glassy (@edinstvo/glass) — бесплатная open-source библиотека с нулевыми зависимостями для создания физически достоверного жидкого стекла (liquid glass) в вебе на базе WebGL2. Один нативный веб-компонент <edinstvo-glass> и контейнер слияния <edinstvo-glass-group> работают одинаково в Chrome, Safari, Firefox и Edge на macOS, Windows, Linux, iOS и Android, а также в обычном HTML, React, Vue, Svelte и Next.js. Движок использует один общий WebGL2-контекст с аппаратным преломлением краёв, хроматической дисперсией, гауссовым размытием (frost), направленным и окружающим светом (env-light), интерактивными эффектами по клику (заморозка, трещины, линза, ударная волна, разморозка), пользовательскими темами и ролевыми вариантами (button, card, dock, pill, sheet). Три уровня качества WebGL2 (low, medium, high) и адаптивный CSS-фолбэк с сохранением всех настроек материала обеспечивают стабильные 60 fps."
+    : "Glassy (@edinstvo/glass) is a free, open-source, zero-dependency WebGL2 library for rendering physically based refractive liquid glass in the browser. A single native web component <edinstvo-glass> and liquid merge container <edinstvo-glass-group> render consistently across Chrome, Safari, Firefox, and Edge on macOS, Windows, Linux, iOS, and Android, with first-class support for vanilla HTML, React, Vue, Svelte, and Next.js. Powered by one shared WebGL2 context, Glassy provides edge refraction, chromatic dispersion, true Gaussian frost, directional and environment lighting (env-light), interactive click effects (freeze, crack, magnifier lens, shockwave, defrost), persistent custom themes, role variants (button, card, dock, pill, sheet), three WebGL2 quality tiers (low, medium, high), and a material-synced CSS fallback when WebGL is unavailable.";
+  const landingFeatures = isRu
+    ? [
+        "Один общий WebGL2-контекст для всех стеклянных элементов на странице без лишних контекстов GPU",
+        "Физическое преломление кромки (refraction, IOR, thickness, depth) и хроматическая дисперсия спектра",
+        "Честное гауссово размытие (frost), настройка прозрачности, оттенка (tint) и отражений",
+        "Направленный свет, блики (glint) и динамическое окружающее освещение от фона (env-light)",
+        "Физика слияния капель стекла (<edinstvo-glass-group>) с пружинной динамикой и общим контуром",
+        "Интерактивные оптические эффекты по клику: заморозка (freeze), трещины (crack), лупа (magnifier), ударная волна (prism/ripple) и оттаивание (defrost)",
+        "Пользовательские темы (registerGlassTheme, saveGlassTheme, export/import) и ролевые пресеты (button, card, dock, pill, sheet)",
+        "Три уровня качества WebGL2 (low, medium, high) с плавными переходами и автоматическим восстановлением",
+        "Адаптивный CSS-фолбэк (engine=\"css\" или автофолбэк) с синхронизацией параметров материала",
+        "Нативный веб-компонент <edinstvo-glass>, готовые обёртки для React, Vue и Svelte, встроенный инспектор-дебаггер и нулевые зависимости",
+      ]
+    : [
+        "Single shared WebGL2 context across all glass surfaces on the page with zero runtime dependencies",
+        "Physical edge refraction (IOR, refraction, thickness, depth) and spectral chromatic dispersion",
+        "True Gaussian frost blur, configurable transparency, tint, rim light, and specular reflections",
+        "Directional lighting, specular glint, and real-time backdrop environment lighting (env-light)",
+        "Liquid droplet merge physics (<edinstvo-glass-group>) with spring dynamics and smooth SDF fusion",
+        "Interactive click optics: realistic freeze, refractive crack, magnifier lens, tunable prism/ripple shockwaves, and defrost",
+        "Persistent custom themes (registerGlassTheme, saveGlassTheme, export/import), branded custom tags (defineGlass), and role variants (button, card, dock, pill, sheet)",
+        "Three WebGL2 quality tiers (low, medium, high) with seamless animated transitions and idle auto-recovery",
+        "Material-synced CSS fallback (engine=\"css\" or automatic GPU fallback) with automatic WebGL recovery",
+        "Native <edinstvo-glass> web component plus first-class React, Vue, and Svelte bindings and an interactive live inspector debugger",
+      ];
   const landingLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Glassy (@edinstvo/glass)",
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: "Web, macOS, Windows, Linux, iOS, Android",
-    softwareVersion: version,
-    license: "https://opensource.org/licenses/MIT",
-    url: `${origin}${isRu ? "/ru/" : "/"}`,
-    codeRepository: github,
-    downloadUrl: "https://www.npmjs.com/package/@edinstvo/glass",
-    description: landingDesc,
-    image: ogImage,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    author: { "@type": "Organization", name: "Edinstvo", url: github },
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${origin}${isRu ? "/ru/" : "/"}#software`,
+        name: "Glassy (@edinstvo/glass)",
+        alternateName: ["@edinstvo/glass", "Glassy", "edinstvo-glass"],
+        applicationCategory: "DeveloperApplication",
+        applicationSubCategory: "Web UI & WebGL2 Graphics Library",
+        operatingSystem: "Web, macOS, Windows, Linux, iOS, Android",
+        browserRequirements: "Modern browser with WebGL2 (automatic CSS fallback when unavailable)",
+        softwareVersion: version,
+        releaseNotes: `${origin}${isRu ? "/ru/docs/changelog/" : "/docs/changelog/"}`,
+        license: "https://opensource.org/licenses/MIT",
+        isAccessibleForFree: true,
+        inLanguage: language,
+        url: `${origin}${isRu ? "/ru/" : "/"}`,
+        codeRepository: github,
+        downloadUrl: "https://www.npmjs.com/package/@edinstvo/glass",
+        installUrl: `${origin}${isRu ? "/ru/docs/installation/" : "/docs/installation/"}`,
+        softwareHelp: {
+          "@type": "CreativeWork",
+          name: isRu ? "Документация Glassy" : "Glassy Documentation",
+          url: `${origin}${isRu ? "/ru/docs/" : "/docs/"}`,
+        },
+        description: landingDesc,
+        abstract: landingAbstract,
+        featureList: landingFeatures,
+        keywords: isRu
+          ? "Glassy, @edinstvo/glass, жидкое стекло, liquid glass, WebGL2, веб-компонент, преломление, дисперсия, glassmorphism, React, Vue, Svelte, CSS fallback"
+          : "Glassy, @edinstvo/glass, liquid glass, WebGL2 glass, refractive glass web component, glassmorphism, chromatic dispersion, gaussian frost, React, Vue, Svelte, CSS fallback, zero dependencies",
+        image: ogImage,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        author: { "@type": "Organization", name: "Edinstvo", url: github },
+        publisher: { "@type": "Organization", name: "Edinstvo", url: origin },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        name: "Glassy",
+        url: `${origin}/`,
+        inLanguage: ["en", "ru"],
+        description: landingAbstract,
+        publisher: { "@type": "Organization", name: "Edinstvo", url: github },
+      },
+    ],
   };
 
   return `<!doctype html>
