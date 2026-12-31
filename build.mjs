@@ -198,7 +198,7 @@ ${seoMeta({ title: pageTitle, description: firstParagraph, pathEn, pathRu, langu
 ${fontsLink}
 <link rel="stylesheet" href="${base}/site.css">
 ${themeBoot}
-<script type="module" src="${base}/site.js"></script>
+<script type="module" src="${base}/site.js?v=${version}"></script>
 <script type="module" src="${base}/chrome.js"></script>
 </head>
 <body data-base="${base}" data-home="${home(lang)}" data-version="${version}">
@@ -363,7 +363,7 @@ ${seoMeta({ title: copy.title, description: landingDesc, pathEn: "/", pathRu: "/
 <link rel="icon" href="${base}/icon.png">
 <link rel="stylesheet" href="${base}/landing.css">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="module" src="${base}/landing.js"></script>
+<script type="module" src="${base}/landing.js?v=${version}"></script>
 </head>
 <body class="rs-body" data-base="${base}" data-copied="${t("Copied")}">
 <div class="rs-wrap">

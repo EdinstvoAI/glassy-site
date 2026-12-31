@@ -34,3 +34,25 @@ jobs:
           path: dist
       - id: pages
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow (Yandex & Bing)
+        continue-on-error: true
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const xml = fs.readFileSync("dist/sitemap.xml", "utf8");
+            const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+            const key = "7f3b9c4e2a8d1056b7e4f1a9c3d8e201";
+            fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "content-type": "application/json; charset=utf-8" },
+              body: JSON.stringify({
+                host: "glass.makark.ru",
+                key,
+                keyLocation: `https://glass.makark.ru/${key}.txt`,
+                urlList: urls,
+              }),
+            }).then(async r => {
+              console.log("IndexNow status:", r.status, await r.text());
+              if (r.status >= 400) process.exit(1);
+            });
+          '
