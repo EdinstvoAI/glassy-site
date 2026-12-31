@@ -1,4 +1,5 @@
 import "./router.js";
+import "./snow.js";
 import { resumeDocsWave, switchLanguageSmoothly, toggleThemeWithWave } from "./wave.js";
 import { attachLiquidMetal } from "./metal.js";
 

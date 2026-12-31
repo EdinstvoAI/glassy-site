@@ -11,14 +11,14 @@
   <a href="playground/">Открыть песочницу</a>
   <code>npm i @edinstvo/glass</code>
 </div>
-<h2 data-since="1.2.4">Что нового</h2>
+<h2 data-since="1.2.5">Что нового</h2>
 <table>
   <tr><th>Возможность</th><th>Что это даёт</th></tr>
-  <tr><td>Оптическая лупа (<code>magnify</code>)</td><td>Настоящее увеличение фона (<code>magnify="1.55"</code>) или вогнутая линза (<code>&lt; 1</code>) с плавным переходом к фаске, <code>--glass-magnify</code> и <code>transitionTo()</code>.</td></tr>
-  <tr><td>Эффекты по клику (<code>click-effect</code>)</td><td>Шейдерные <code>freeze</code> (прозрачный байкальский лёд), <code>crack</code> (физический скол осколков), <code>melt</code>, <code>defrost</code>, настраиваемая волна <code>prism</code> и <code>ripple</code> с режимами <code>toggle | hold | pulse | once</code>.</td></tr>
-  <tr><td>Реактивная оптика (<code>reactive</code>)</td><td>Свет, блик, зум и дисперсия живьём реагируют на <code>pointer</code>, <code>proximity</code> или <code>scroll</code> через HTML-атрибуты или <code>glass.bindOptics()</code>.</td></tr>
-  <tr><td>React-адаптер и <code>env-light</code></td><td>SSR-безопасные <code>&lt;Glass&gt;</code> / <code>&lt;GlassGroup&gt;</code> из <code>@edinstvo/glass/react</code>, цветная кромка от окружения (<code>env-light</code>) и переходы <code>transitionTo()</code>.</td></tr>
-  <tr><td>Адаптивное <code>quality</code> и Отладчик</td><td>Авто-масштабирование GPU (<code>quality="auto|low|high"</code>), диагностика <code>glass.inspect()</code> и инспектор в стиле Figma в <code>@edinstvo/glass/debug</code>.</td></tr>
+  <tr><td>Кастомные темы и <code>variant</code></td><td>Сохраняй темы (<code>saveGlassTheme</code>, <code>theme="obsidian"</code>), регистрируй свои теги (<code>defineGlass("brand-glass", { theme, variant })</code>) и используй <code>variant="button | card | dock | pill | sheet"</code>.</td></tr>
+  <tr><td>Средний уровень и <code>engine</code></td><td>Новый WebGL2-уровень <code>quality="medium"</code> (1.5× DPR, 5-tap, на ~40% легче на Retina), плавный 360ms переход, автовозврат в <code>high</code> в простое и <code>engine="auto | webgl | css"</code> на элемент.</td></tr>
+  <tr><td>Синхронный CSS-фолбэк</td><td>CSS-фолбэк повторяет твои <code>frost</code>, <code>tint</code>, <code>transparency</code>, <code>light</code>, <code>rim</code>, <code>shadow</code> и <code>bloom</code>, а WebGL сам восстанавливается после временных ошибок и потери контекста.</td></tr>
+  <tr><td>Эргономика элементов</td><td>Поддержка <code>disabled</code>, автореакция на смену <code>class</code>/<code>aria-*</code>, <code>await el.whenReady()</code>, события <code>glass-ready</code> / <code>glass-fallback</code> / <code>glass-quality</code> и <code>snapTo()</code> для бегущего индикатора табов.</td></tr>
+  <tr><td>Эффекты, лупа и реактивность</td><td>Оптическая лупа <code>magnify</code>, шейдерные <code>click-effect</code> (<code>freeze</code>, <code>crack</code>, <code>melt</code>, <code>defrost</code>, <code>prism</code>, <code>ripple</code>) и <code>reactive</code> / <code>bindOptics()</code>.</td></tr>
 </table>
 <div class="cards">
   <a href="material/"><b>Материал и оптика</b><span>Преломление, 7-точечная дисперсия, гауссово размытие, <code>transitionTo()</code> и пресеты.</span></a>

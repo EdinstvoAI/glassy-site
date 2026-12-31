@@ -1,3 +1,4 @@
+import "./snow.js";
 import { launchDocsWave, prefetchDocs, switchLanguageSmoothly, toggleThemeWithWave, warmPageCapture } from "./wave.js";
 import { attachLiquidMetal } from "./metal.js";
 

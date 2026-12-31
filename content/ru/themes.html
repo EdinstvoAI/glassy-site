@@ -1,0 +1,66 @@
+<p>Создавай переиспользуемые темы стекла, сохраняй их в <code>localStorage</code>, привязывай к собственным HTML-тегам и комбинируй с ролевыми вариантами для кнопок, карточек, доков, капсул и модалок.</p>
+
+<h2 data-since="1.2.5">Ролевые варианты (<code>variant</code>)</h2>
+<p>Атрибут <code>variant</code> задаёт сбалансированную оптику и физику пружин одной строкой. Темы и локальные атрибуты всегда перекрывают вариант.</p>
+<div class="stage" data-stage style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:center; padding:28px;">
+  <edinstvo-glass variant="button" style="border-radius:999px; padding:10px 22px; color:#fff; font-weight:600; cursor:pointer;">Кнопка</edinstvo-glass>
+  <edinstvo-glass variant="pill" style="border-radius:999px; padding:6px 14px; color:#fff; font-size:13px;">Капсула</edinstvo-glass>
+  <edinstvo-glass variant="dock" style="border-radius:28px; padding:10px 20px; color:#fff;">Док-панель</edinstvo-glass>
+  <edinstvo-glass variant="card" style="border-radius:22px; padding:18px 22px; color:#fff;">Карточка</edinstvo-glass>
+  <edinstvo-glass variant="sheet" style="border-radius:24px; padding:18px 24px; color:#fff;">Шторка</edinstvo-glass>
+</div>
+<table>
+  <tr><th>Вариант</th><th>Для чего</th><th>Основные настройки</th></tr>
+  <tr><td><code>button</code></td><td>Кнопки и CTA</td><td>Лёгкая матовость (<code>0.06</code>), живые <code>press</code> и <code>jelly</code></td></tr>
+  <tr><td><code>card</code></td><td>Карточки и виджеты</td><td>Сбалансированный <code>frost</code> (<code>0.14</code>), <code>adaptation="full"</code></td></tr>
+  <tr><td><code>dock</code></td><td>Тулбары и таббары</td><td>Высокое преломление (<code>0.92</code>), <code>env-light="0.45"</code>, <code>merge="24"</code></td></tr>
+  <tr><td><code>pill</code></td><td>Бейджи, чипы и бегунки</td><td>Компактная фаска (<code>depth="9"</code>), отзывчивый блик</td></tr>
+  <tr><td><code>sheet</code></td><td>Модалки, дроуэры и шторки</td><td>Плотный <code>frost</code> (<code>0.26</code>), сильная адаптация, спокойная физика</td></tr>
+</table>
+<pre data-code="html"><edinstvo-glass variant="button">Продолжить</edinstvo-glass>
+<edinstvo-glass variant="dock" theme="obsidian">Панель</edinstvo-glass></pre>
+
+<h2 data-since="1.2.5">Кастомные темы и сохранение</h2>
+<p>Регистрируй именованные темы в памяти или сохраняй в <code>localStorage</code>. Они работают через <code>theme="..."</code>, <code>--glass-theme</code>, <code>transitionTo("obsidian")</code> и глобальный <code>setGlassTheme()</code>.</p>
+<pre data-code="js">import {
+  registerGlassTheme,
+  saveGlassTheme,
+  setGlassTheme,
+  exportGlassThemes,
+  importGlassThemes,
+} from "@edinstvo/glass";
+
+// Сохранить тему в localStorage
+saveGlassTheme("obsidian", {
+  frost: 0.42,
+  tint: "#0f172a",
+  transparency: 0.8,
+  envLight: 0.75,
+  rim: 0.4,
+});
+
+// Применить глобально или на отдельных элементах
+setGlassTheme("obsidian");
+
+// Экспорт / атомарный импорт JSON (с валидацией и защитой от prototype pollution)
+const backup = exportGlassThemes();
+importGlassThemes(backup, true);</pre>
+
+<h2 data-since="1.2.5">Собственные теги (<code>defineGlass</code>)</h2>
+<p>Зарегистрируй свой тег с вшитой темой, вариантом и материалом — автоматически создадутся и <code>&lt;brand-glass&gt;</code>, и <code>&lt;brand-glass-group&gt;</code>.</p>
+<pre data-code="js">import { defineGlass } from "@edinstvo/glass";
+
+defineGlass("brand-glass", {
+  theme: "obsidian",
+  variant: "card",
+  material: { shadow: 0.35 },
+});</pre>
+<pre data-code="html"><brand-glass>Готово из коробки</brand-glass></pre>
+
+<h2 data-since="1.2.5">Эргономика: <code>disabled</code>, <code>whenReady()</code> и <code>snapTo()</code></h2>
+<ul>
+  <li><strong>Автореакция на CSS-состояния:</strong> смена <code>class</code>, <code>style</code>, <code>disabled</code> или <code>aria-*</code> на хосте автоматически перечитывает <code>--glass-*</code> (плюс есть ручной <code>el.refresh()</code>).</li>
+  <li><strong><code>disabled</code> / <code>aria-disabled="true"</code>:</strong> отключает пружины, клик-эффекты и реактивную оптику, приглушает блик и выставляет <code>data-glass-disabled</code>.</li>
+  <li><strong>Жизненный цикл:</strong> <code>await el.whenReady()</code> возвращает <code>"webgl" | "css"</code>; доступны события <code>glass-ready</code>, <code>glass-fallback</code> и <code>glass-quality</code>.</li>
+  <li><strong>Бегущий индикатор табов:</strong> <code>indicator.snapTo(activeTab)</code> или <code>group.moveIndicator(activeTab)</code> плавно перемещает стеклянную капсулу за активной кнопкой.</li>
+</ul>

@@ -1,0 +1,66 @@
+<p>Define reusable glass themes, persist them in <code>localStorage</code>, bind them to branded custom tags, and pair them with role variants for buttons, cards, docks, pills and sheets.</p>
+
+<h2 data-since="1.2.5">Role variants (<code>variant</code>)</h2>
+<p>A <code>variant</code> combines balanced optical defaults with tailored spring motion in one attribute. Themes and local attributes always override the variant cleanly.</p>
+<div class="stage" data-stage style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:center; padding:28px;">
+  <edinstvo-glass variant="button" style="border-radius:999px; padding:10px 22px; color:#fff; font-weight:600; cursor:pointer;">Button</edinstvo-glass>
+  <edinstvo-glass variant="pill" style="border-radius:999px; padding:6px 14px; color:#fff; font-size:13px;">Pill</edinstvo-glass>
+  <edinstvo-glass variant="dock" style="border-radius:28px; padding:10px 20px; color:#fff;">Dock bar</edinstvo-glass>
+  <edinstvo-glass variant="card" style="border-radius:22px; padding:18px 22px; color:#fff;">Card panel</edinstvo-glass>
+  <edinstvo-glass variant="sheet" style="border-radius:24px; padding:18px 24px; color:#fff;">Sheet</edinstvo-glass>
+</div>
+<table>
+  <tr><th>Variant</th><th>Best for</th><th>Key defaults</th></tr>
+  <tr><td><code>button</code></td><td>Interactive buttons &amp; CTAs</td><td>Crisp low frost (<code>0.06</code>), strong tactile <code>press</code> &amp; <code>jelly</code></td></tr>
+  <tr><td><code>card</code></td><td>Content cards &amp; widgets</td><td>Balanced frost (<code>0.14</code>), <code>adaptation="full"</code>, subtle motion</td></tr>
+  <tr><td><code>dock</code></td><td>Floating toolbars &amp; tab bars</td><td>High refraction (<code>0.92</code>), <code>env-light="0.45"</code>, <code>merge="24"</code></td></tr>
+  <tr><td><code>pill</code></td><td>Badges, chips &amp; sliding indicators</td><td>Compact bevel (<code>depth="9"</code>), responsive press &amp; glow</td></tr>
+  <tr><td><code>sheet</code></td><td>Modals, drawers &amp; bottom sheets</td><td>Richer frost (<code>0.26</code>), strong contrast adaptation, calm motion</td></tr>
+</table>
+<pre data-code="html"><edinstvo-glass variant="button">Continue</edinstvo-glass>
+<edinstvo-glass variant="dock" theme="obsidian">Toolbar</edinstvo-glass></pre>
+
+<h2 data-since="1.2.5">Custom themes &amp; persistence</h2>
+<p>Register named themes in memory or persist them in <code>localStorage</code>. Themes work via <code>theme="..."</code>, <code>--glass-theme</code>, <code>transitionTo("obsidian")</code>, and global <code>setGlassTheme()</code>.</p>
+<pre data-code="js">import {
+  registerGlassTheme,
+  saveGlassTheme,
+  setGlassTheme,
+  exportGlassThemes,
+  importGlassThemes,
+} from "@edinstvo/glass";
+
+// Register in memory or persist to localStorage
+saveGlassTheme("obsidian", {
+  frost: 0.42,
+  tint: "#0f172a",
+  transparency: 0.8,
+  envLight: 0.75,
+  rim: 0.4,
+});
+
+// Apply globally or per element
+setGlassTheme("obsidian");
+
+// Export / import JSON (validated, atomic, prototype-safe)
+const backup = exportGlassThemes();
+importGlassThemes(backup, true);</pre>
+
+<h2 data-since="1.2.5">Branded custom tags (<code>defineGlass</code>)</h2>
+<p>Create your own HTML tag with baked-in theme, variant and material defaults — both <code>&lt;brand-glass&gt;</code> and <code>&lt;brand-glass-group&gt;</code> are registered automatically.</p>
+<pre data-code="js">import { defineGlass } from "@edinstvo/glass";
+
+defineGlass("brand-glass", {
+  theme: "obsidian",
+  variant: "card",
+  material: { shadow: 0.35 },
+});</pre>
+<pre data-code="html"><brand-glass>Ready out of the box</brand-glass></pre>
+
+<h2 data-since="1.2.5">Element ergonomics: <code>disabled</code>, <code>whenReady()</code> &amp; <code>snapTo()</code></h2>
+<ul>
+  <li><strong>Reactive CSS states:</strong> changing <code>class</code>, <code>style</code>, <code>disabled</code>, or <code>aria-*</code> on the host automatically re-reads <code>--glass-*</code> tokens (or call <code>el.refresh()</code> manually).</li>
+  <li><strong><code>disabled</code> / <code>aria-disabled="true"</code>:</strong> disables springs, click effects and reactive optics, softens specular glare, and sets <code>data-glass-disabled</code>.</li>
+  <li><strong>Lifecycle:</strong> <code>await el.whenReady()</code> resolves to <code>"webgl" | "css"</code>; listen for <code>glass-ready</code>, <code>glass-fallback</code>, and <code>glass-quality</code> events.</li>
+  <li><strong>Sliding indicators:</strong> <code>indicator.snapTo(activeTab)</code> or <code>group.moveIndicator(activeTab)</code> smoothly glides a glass capsule over active tabs.</li>
+</ul>

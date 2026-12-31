@@ -15,16 +15,18 @@
 <h2>Что даёт нагрузку</h2>
 <p>Движущиеся элементы, крупные площади стекла и источники, меняющиеся каждый кадр (например, видео или <code>live</code>). Статичное стекло почти ничего не стоит, а элементы за пределами экрана пропускаются.</p>
 <p>Самый дорогой случай — стекло поверх другого стекла, потому что приходится перерисовывать нижний слой. За кадр так обновляется до 8 перекрытий; остальные смотрят напрямую в фон, чтобы плотная сцена не тормозила.</p>
-<h2 data-since="1.2.3">Адаптивное качество (<code>quality</code>)</h2>
-<p>По умолчанию каждая поверхность работает в режиме <code>quality="auto"</code>. Glassy измеряет реальное время работы WebGL2-кадра (игнорируя паузы фоновых вкладок). Если 20 активных кадров подряд занимают больше <code>12 мс</code>, движок снижает уровень до <code>low</code>; когда 60 кадров подряд укладываются в <code>5 мс</code>, он автоматически возвращается на <code>high</code>.</p>
+<h2 data-since="1.2.5">3-уровневое качество (<code>quality</code>) и выбор <code>engine</code></h2>
+<p>По умолчанию все стёкла держатся на <code>high</code> в режиме <code>quality="auto"</code>. Снижение включается только при реальной просадке (&gt; <code>28 мс</code> 45 активных кадров подряд) плавно по цепочке <code>high → medium → low</code> с мягким 360 мс оптическим переходом (<code>data-glass-quality-transition</code>), а через 25 быстрых кадров или 1.5 с простоя качество само возвращается в <code>high</code>.</p>
 <table>
-  <tr><th>Уровень</th><th>Лимит DPR</th><th>Дисперсия</th><th>Буфер размытия</th></tr>
-  <tr><td><code>high</code></td><td>Нативный (до 2×)</td><td>7-точечная спектральная</td><td>1024 px</td></tr>
-  <tr><td><code>low</code></td><td>1×</td><td>3-точечная RGB</td><td>512 px</td></tr>
-  <tr><td><code>auto</code></td><td colspan="3">Стартует с <code>high</code>, снижается до <code>low</code> под нагрузкой и сам восстанавливается</td></tr>
+  <tr><th>Уровень</th><th>Лимит DPR</th><th>Дисперсия</th><th>Буфер размытия</th><th>Экономия на Retina</th></tr>
+  <tr><td><code>high</code></td><td>Нативный (до 2×)</td><td>7-точечная спектральная</td><td>1024 px</td><td>База</td></tr>
+  <tr><td><code>medium</code></td><td>1.5× (WebGL2)</td><td>5-точечная спектральная</td><td>768 px</td><td>~35–45% легче GPU</td></tr>
+  <tr><td><code>low</code></td><td>1× (WebGL2)</td><td>3-точечная RGB</td><td>512 px</td><td>~70% легче GPU</td></tr>
+  <tr><td><code>auto</code></td><td colspan="4">Держит <code>high</code>, плавно снижает <code>high → medium → low</code> под нагрузкой и сам восстанавливается в простое</td></tr>
 </table>
-<pre data-code="html"><edinstvo-glass quality="auto"></edinstvo-glass>
-<edinstvo-glass quality="low"></edinstvo-glass></pre>
+<p>Для мелких или второстепенных элементов можно задать <code>quality="medium"</code> или <code>engine="css"</code> точечно. В режиме <code>engine="css"</code> работает <strong>Material-Synced CSS Fallback</strong> — он повторяет твои <code>frost</code>, <code>tint</code>, <code>transparency</code>, <code>light</code>, <code>rim</code> и <code>shadow</code> на чистом CSS.</p>
+<pre data-code="html"><edinstvo-glass quality="medium"></edinstvo-glass>
+<edinstvo-glass engine="css" frost="0.4" tint="#0f172a"></edinstvo-glass></pre>
 <pre data-code="js">import { setGlassQuality } from "@edinstvo/glass";
 
 // Глобальный режим (или точечно через CSS --glass-quality)

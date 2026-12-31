@@ -52,12 +52,14 @@
   <tr><td><code>effect-strength</code> / <code>effect-duration</code> / <code>effect-grain</code></td><td><code>0–1</code> / <code>100–4000</code> ms / <code>0–1</code></td><td>Intensity, duration (<code>1300</code> ms default for <code>melt</code>/<code>defrost</code>), and ice bubble / shard density.</td></tr>
   <tr><td><code>effect-width</code> / <code>effect-spread</code> / <code>effect-tint</code></td><td><code>0.2–2.5</code> / <code>0–2.5</code> / CSS color | <code>auto</code> | <code>none</code></td><td>Wave/thaw ring width, chromatic RGB split strength, and custom wave or ice colour.</td></tr>
   <tr><td><code>reactive</code> / <code>reactive-strength</code></td><td><code>off</code> | <code>pointer</code> | <code>proximity</code> | <code>scroll</code> / <code>0–1</code></td><td>Declarative reactive lighting, glint and refraction driven by pointer, proximity or scroll.</td></tr>
-  <tr><td><code>quality</code></td><td><code>auto</code> | <code>low</code> | <code>high</code> (default <code>auto</code>)</td><td>Adaptive GPU tier (<code>low</code> caps DPR to <code>1</code>, 3-tap dispersion, <code>512px</code> blur cap).</td></tr>
+  <tr><td><code>theme</code> / <code>variant</code></td><td>custom theme / <code>button</code> | <code>card</code> | <code>dock</code> | <code>pill</code> | <code>sheet</code></td><td>Applies a registered/saved custom theme or role variant preset (optics + spring motion).</td></tr>
+  <tr><td><code>engine</code> / <code>disabled</code></td><td><code>auto</code> | <code>webgl</code> | <code>css</code> / boolean</td><td>Per-element renderer override (<code>css</code> uses Material-Synced CSS Fallback); <code>disabled</code> / <code>aria-disabled="true"</code> pauses springs &amp; effects.</td></tr>
+  <tr><td><code>quality</code></td><td><code>auto</code> | <code>low</code> | <code>medium</code> | <code>high</code> (default <code>auto</code>)</td><td>3-tier adaptive WebGL2 quality (<code>medium</code> = 1.5× DPR + 5-tap + 768px blur; <code>low</code> = 1× DPR + 3-tap + 512px blur) with smooth 360ms transitions.</td></tr>
   <tr><td><code>debug</code></td><td><code>off</code> | <code>normals</code> | <code>displacement</code> | <code>bevel</code> | <code>fresnel</code></td><td>Visualises shader diagnostic stages with zero overhead when <code>off</code>.</td></tr>
   <tr><td><code>dispersion-mode</code></td><td><code>artistic</code> | <code>physical</code></td><td>Selects ray-linked 7-tap artistic dispersion or physical Cauchy model.</td></tr>
   <tr><td><code>adaptation</code> / <code>adaptation-strength</code> / <code>adaptation-duration</code> / <code>foreground</code></td><td>mode / <code>0–1</code> / <code>0–2000</code> ms / color</td><td>Smooth backdrop contrast adaptation (default <code>500 ms</code>) and automatic text color.</td></tr>
 </table>
-<h2 data-since="1.2.4" data-kind="updated">Element properties &amp; methods</h2>
+<h2 data-since="1.2.5" data-kind="updated">Element properties &amp; methods</h2>
 <table>
   <tr><th>Member</th><th>Type</th><th>What it does</th></tr>
   <tr><td><code>material</code></td><td>property</td><td>Object of material settings (<code>MaterialLayer</code>). HTML attributes override it.</td></tr>
@@ -65,7 +67,9 @@
   <tr><td><code>source</code></td><td>property</td><td>Selector string, <code>"auto"</code>, or a direct <code>HTMLImageElement</code>, <code>HTMLVideoElement</code> or <code>HTMLCanvasElement</code>.</td></tr>
   <tr><td><code>invalidate()</code></td><td>method</td><td>Forces a backdrop recapture and redraw on the next frame.</td></tr>
   <tr><td><code>show()</code> / <code>hide()</code></td><td>method</td><td>Animates the glass in or out and returns a Promise resolving on completion.</td></tr>
-  <tr><td><code>transitionTo(target, opts?)</code></td><td>method</td><td>Smoothly transitions between <code>"clear"</code>, <code>"regular"</code> or a <code>MaterialLayer</code> (<code>ease</code> | <code>linear</code> | <code>spring</code>).</td></tr>
+  <tr><td><code>transitionTo(target, opts?)</code></td><td>method</td><td>Smoothly transitions between <code>"clear"</code>, <code>"regular"</code>, any custom theme name, or a <code>MaterialLayer</code> (<code>ease</code> | <code>linear</code> | <code>spring</code>).</td></tr>
+  <tr><td><code>whenReady()</code> / <code>refresh()</code></td><td>method</td><td><code>whenReady()</code> resolves to <code>"webgl" | "css"</code> after first frame; <code>refresh()</code> re-reads CSS tokens.</td></tr>
+  <tr><td><code>snapTo(target, opts?)</code> / <code>moveIndicator(target)</code></td><td>method</td><td>Smoothly glides a glass pill indicator to match a target element's bounds (on element / group).</td></tr>
   <tr><td><code>triggerEffect(opts?)</code> / <code>clearEffect()</code> / <code>toggleEffect(opts?)</code></td><td>method</td><td>Programmatically triggers, clears or toggles any click effect (<code>{ x?, y?, effect? }</code>).</td></tr>
   <tr><td><code>freeze(opts?)</code> / <code>unfreeze()</code> / <code>toggleFreeze(opts?)</code></td><td>method</td><td>Convenience methods for the transparent Baikal ice <code>freeze</code> effect.</td></tr>
   <tr><td><code>bindOptics(binding)</code></td><td>method</td><td>Binds <code>pointer</code>, <code>proximity</code> or <code>scroll</code> signals to any numeric material property map; returns an <code>unbind()</code> cleanup function.</td></tr>
@@ -80,7 +84,7 @@ glass.source = document.querySelector("video");
 
 await glass.hide();
 glass.remove();</pre>
-<h2 data-since="1.2.4" data-kind="updated">Runtime data attributes &amp; events</h2>
+<h2 data-since="1.2.5" data-kind="updated">Runtime data attributes &amp; events</h2>
 <table>
   <tr><th>Attribute / Event</th><th>Meaning</th></tr>
   <tr><td><code>data-engine</code></td><td><code>"webgl"</code> when running on WebGL2, or <code>"css"</code> when in CSS <code>backdrop-filter</code> fallback.</td></tr>
@@ -89,12 +93,13 @@ glass.remove();</pre>
   <tr><td><code>data-glass-contrast</code></td><td>Sampled contrast ratio estimate when <code>adaptation</code> is <code>contrast</code> or <code>full</code>.</td></tr>
   <tr><td><code>data-glass-adapting</code></td><td>Present while an adaptive material transition (<code>adaptationDuration</code>) is interpolating.</td></tr>
   <tr><td><code>data-glass-transitioning</code></td><td>Present while <code>transitionTo()</code> is actively interpolating.</td></tr>
-  <tr><td><code>data-glass-quality</code></td><td>Resolved quality tier (<code>"high"</code> or <code>"low"</code>).</td></tr>
+  <tr><td><code>data-glass-quality</code> / <code>data-glass-quality-transition</code></td><td>Resolved quality tier (<code>"high"</code>, <code>"medium"</code> or <code>"low"</code>); transition attribute present during the 360 ms optical crossfade.</td></tr>
+  <tr><td><code>data-glass-disabled</code></td><td>Present when <code>disabled</code> or <code>aria-disabled="true"</code> is active.</td></tr>
   <tr><td><code>data-glass-effect-active</code></td><td>Present while a click optical effect (<code>freeze</code>, <code>crack</code>, <code>melt</code>, <code>defrost</code>, <code>prism</code>) is active.</td></tr>
   <tr><td><code>data-glass-frozen</code></td><td>Present specifically while the <code>freeze</code> effect is active.</td></tr>
-  <tr><td><code>glass-effect</code> (CustomEvent)</td><td>Bubbling event fired when a click effect activates or clears; <code>event.detail</code> is <code>{ effect, active }</code>.</td></tr>
+  <tr><td><code>glass-ready</code> / <code>glass-fallback</code> / <code>glass-quality</code> / <code>glass-effect</code></td><td>Bubbling lifecycle &amp; effect CustomEvents on the host element.</td></tr>
 </table>
-<h2 data-since="1.2.4" data-kind="updated">CSS custom properties</h2>
+<h2 data-since="1.2.5" data-kind="updated">CSS custom properties</h2>
 <p>Prefix any material or motion parameter with <code>--glass-</code> to drive it reactively from CSS — including <code>:hover</code>, <code>:active</code>, <code>:focus</code> and root <code>class</code> / <code>data-theme</code> changes:</p>
 <pre data-code="css">:root {
   --glass-material: regular;
@@ -105,13 +110,14 @@ glass.remove();</pre>
 }</pre>
 <table>
   <tr><th>Variable</th><th>What it controls</th></tr>
-  <tr><td><code>--glass-material</code></td><td>Built-in preset name (<code>regular</code> or <code>clear</code>)</td></tr>
+  <tr><td><code>--glass-material</code> / <code>--glass-theme</code></td><td>Built-in preset (<code>regular</code> / <code>clear</code>) or registered custom theme name</td></tr>
+  <tr><td><code>--glass-variant</code> / <code>--glass-engine</code></td><td>Role variant (<code>button</code> | <code>card</code> | <code>dock</code> | <code>pill</code> | <code>sheet</code>) and per-element engine (<code>auto</code> | <code>webgl</code> | <code>css</code>)</td></tr>
   <tr><td><code>--glass-magnify</code></td><td>Optical lens magnification (<code>0.5</code>–<code>3</code>, default <code>1</code>)</td></tr>
   <tr><td><code>--glass-env-light</code></td><td>Per-pixel backdrop rim colour catching (<code>0</code>–<code>1</code>)</td></tr>
   <tr><td><code>--glass-click-effect</code> / <code>--glass-click-mode</code></td><td>Click effect kind and trigger mode (<code>toggle</code> | <code>hold</code> | <code>pulse</code> | <code>once</code>)</td></tr>
   <tr><td><code>--glass-effect-strength</code> / <code>-duration</code> / <code>-grain</code> / <code>-width</code> / <code>-spread</code> / <code>-tint</code></td><td>Fine-grained CSS controls for click effects and shockwave colour/width/spread</td></tr>
   <tr><td><code>--glass-reactive</code> / <code>--glass-reactive-strength</code></td><td>Declarative reactive optics source (<code>pointer</code> | <code>proximity</code> | <code>scroll</code>) and strength (<code>0</code>–<code>1</code>)</td></tr>
-  <tr><td><code>--glass-quality</code></td><td>Adaptive GPU tier (<code>auto</code> | <code>low</code> | <code>high</code>)</td></tr>
+  <tr><td><code>--glass-quality</code></td><td>Adaptive GPU tier (<code>auto</code> | <code>low</code> | <code>medium</code> | <code>high</code>)</td></tr>
   <tr><td><code>--glass-ripple</code></td><td>Optical click refraction wave intensity (<code>0</code>–<code>1</code>)</td></tr>
   <tr><td><code>--glass-radius</code></td><td>Default corner radius (overridden by CSS <code>border-radius</code>, including 4 asymmetric corners)</td></tr>
   <tr><td><code>--glass-shadow</code></td><td>Shadow intensity for the fragment-shader SDF shadow (or fallback box-shadow before ready)</td></tr>

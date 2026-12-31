@@ -15,16 +15,18 @@
 <h2>What adds load</h2>
 <p>Moving pieces, large areas of glass, and sources that change every frame, such as video or <code>live</code>. Pieces that stand still add almost nothing, and glass off screen is skipped.</p>
 <p>Glass that overlaps other glass is the most expensive case, because it has to redraw what lies under it. Up to 8 such pieces do this per frame. The rest look straight through to the backdrop, so a dense crowd stays smooth.</p>
-<h2 data-since="1.2.3">Adaptive quality (<code>quality</code>)</h2>
-<p>By default, every glass surface runs with <code>quality="auto"</code>. Glassy measures actual WebGL2 <code>update()</code> work time (not wall-clock gaps from idle tabs). If 20 consecutive active frames exceed <code>12 ms</code>, the surface automatically steps down to the <code>low</code> tier; once 60 frames stay below <code>5 ms</code>, it recovers back to <code>high</code>.</p>
+<h2 data-since="1.2.5">3-tier adaptive quality (<code>quality</code>) &amp; per-element <code>engine</code></h2>
+<p>By default, every glass surface stays on <code>high</code> under <code>quality="auto"</code>. Glassy only steps down on sustained overload (&gt; <code>28 ms</code> for 45 consecutive active frames) along <code>high → medium → low</code> with a smooth 360 ms optical transition (<code>data-glass-quality-transition</code>), and automatically recovers back to <code>high</code> after 25 fast frames or 1.5 s of idle time.</p>
 <table>
-  <tr><th>Tier</th><th>DPR cap</th><th>Dispersion</th><th>Blur target</th></tr>
-  <tr><td><code>high</code></td><td>Native (up to 2×)</td><td>7-tap spectral</td><td>1024 px</td></tr>
-  <tr><td><code>low</code></td><td>1×</td><td>3-tap RGB</td><td>512 px</td></tr>
-  <tr><td><code>auto</code></td><td colspan="3">Starts at <code>high</code>, steps down to <code>low</code> under sustained load, recovers automatically</td></tr>
+  <tr><th>Tier</th><th>DPR cap</th><th>Dispersion</th><th>Blur target</th><th>Typical Retina savings</th></tr>
+  <tr><td><code>high</code></td><td>Native (up to 2×)</td><td>7-tap spectral</td><td>1024 px</td><td>Baseline</td></tr>
+  <tr><td><code>medium</code></td><td>1.5× (WebGL2)</td><td>5-tap spectral</td><td>768 px</td><td>~35–45% lighter GPU</td></tr>
+  <tr><td><code>low</code></td><td>1× (WebGL2)</td><td>3-tap RGB</td><td>512 px</td><td>~70% lighter GPU</td></tr>
+  <tr><td><code>auto</code></td><td colspan="4">Holds <code>high</code>, smoothly steps <code>high → medium → low</code> only under real overload, auto-recovers when idle</td></tr>
 </table>
-<pre data-code="html"><edinstvo-glass quality="auto"></edinstvo-glass>
-<edinstvo-glass quality="low"></edinstvo-glass></pre>
+<p>For secondary or static elements, you can also set <code>quality="medium"</code> or <code>engine="css"</code> per element. <code>engine="css"</code> uses Glassy's <strong>Material-Synced CSS Fallback</strong>, mirroring your exact <code>frost</code>, <code>tint</code>, <code>transparency</code>, <code>light</code>, <code>rim</code> and <code>shadow</code> without WebGL.</p>
+<pre data-code="html"><edinstvo-glass quality="medium"></edinstvo-glass>
+<edinstvo-glass engine="css" frost="0.4" tint="#0f172a"></edinstvo-glass></pre>
 <pre data-code="js">import { setGlassQuality } from "@edinstvo/glass";
 
 // Global default for all surfaces (or override per-element via --glass-quality)

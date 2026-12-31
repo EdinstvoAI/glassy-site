@@ -1,9 +1,24 @@
 <p>Полный архив версий <code>@edinstvo/glass</code> — все улучшения оптики, физики и API от <code>v1.0.0</code> до <code>v{{version}}</code>. Любую версию из архива можно поставить командой <code>npm i @edinstvo/glass@&lt;версия&gt;</code>.</p>
 
+<h2>v1.2.5</h2>
+<div class="release-meta">
+  <span class="release-date">31 дек 2026</span>
+  <span class="release-tag is-latest">Актуальная</span>
+  <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.5">npm ↗</a>
+  <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.5">GitHub ↗</a>
+</div>
+<ul>
+  <li><strong>Кастомные темы и свои теги:</strong> <code>registerGlassTheme()</code>, <code>saveGlassTheme()</code> (<code>localStorage</code>), <code>setGlassTheme()</code>, <code>exportGlassThemes()</code>, атомарный <code>importGlassThemes()</code>, <code>theme="..."</code> / <code>--glass-theme</code> и <code>defineGlass(tag, { theme, variant, material })</code>.</li>
+  <li><strong>Ролевые варианты (<code>variant</code>):</strong> <code>variant="button | card | dock | pill | sheet"</code> задаёт сбалансированную оптику и физику пружин одним атрибутом.</li>
+  <li><strong>Средний уровень качества и выбор движка:</strong> новый WebGL2-уровень <code>quality="medium"</code> (1.5× DPR, 5-tap дисперсия, blur 768px — на ~35–45% легче на Retina и визуально почти неотличим от <code>high</code>), бесшовный 360ms переход между <code>high ↔ medium ↔ low</code> (<code>data-glass-quality-transition</code>), автовозврат в <code>high</code> через 1.5с простоя и <code>engine="auto | webgl | css"</code> на элемент.</li>
+  <li><strong>Material-Synced CSS Fallback и автовосстановление:</strong> CSS-фолбэк автоматически повторяет <code>frost</code>, <code>tint</code>, <code>transparency</code>, <code>refraction</code>, <code>light</code>, <code>lightAngle</code>, <code>rim</code>, <code>strokeThickness</code>, <code>shadow</code>, <code>bloom</code> и <code>lift</code>, а WebGL сам восстанавливается после временных ошибок и <code>webglcontextrestored</code>.</li>
+  <li><strong>Эргономика элементов и обновлённый <code>glass.css</code>:</strong> поддержка <code>disabled</code> / <code>aria-disabled="true"</code>, автореакция на смену <code>class</code>/<code>style</code>/<code>aria-*</code>, <code>await el.whenReady()</code>, <code>el.refresh()</code>, <code>el.snapTo()</code> / <code>group.moveIndicator()</code>, события <code>glass-ready</code> / <code>glass-fallback</code> / <code>glass-quality</code> и более лёгкий, реалистичный <code>@edinstvo/glass/glass.css</code>.</li>
+  <li><strong>Глубокая оптимизация и безопасность:</strong> 2-фазный <code>tick()</code>, кеш <code>resolveBackdrop()</code>, общий <code>adoptedStyleSheets</code>, аналитический <code>F0</code> Френель в fast-path шейдера, копирование буфера через <code>globalCompositeOperation="copy"</code>, rAF-коалесинг реактивной оптики, изоляция tainted <code>probeCanvas</code>/<code>canvasPool</code>, 14 фиксов <code>smoothstep</code> в GLSL, фикс двойного ободка на матовом стекле, защита дебаггера от XSS, защита тем от prototype pollution и сброс пропов в React.</li>
+</ul>
+
 <h2>v1.2.4</h2>
 <div class="release-meta">
   <span class="release-date">30 дек 2026</span>
-  <span class="release-tag is-latest">Актуальная</span>
   <a href="https://www.npmjs.com/package/@edinstvo/glass/v/1.2.4">npm ↗</a>
   <a href="https://github.com/EdinstvoAI/glassy/releases/tag/v1.2.4">GitHub ↗</a>
 </div>
